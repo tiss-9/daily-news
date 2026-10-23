@@ -1,4 +1,5 @@
 import os
+import builtins
 import re
 import json
 import time
@@ -8,13 +9,26 @@ import requests
 import feedparser
 from datetime import datetime, timedelta, timezone
 from html import escape
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, quote_plus
 from bs4 import BeautifulSoup
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 import anthropic
 from dotenv import load_dotenv
 from ddgs import DDGS
+
+
+def log_print(*args, **kwargs):
+    """Affiche chaque message de console avec horodatage et niveau."""
+    sep = kwargs.get("sep", " ")
+    message = sep.join(str(arg) for arg in args)
+    normalized = message.lstrip().lower()
+    if normalized.startswith(("erreur", "attention", "warning", "avertissement")):
+        level = "WARNING"
+    else:
+        level = "INFO"
+    timestamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S")
+    builtins.print(f"{timestamp} | {level} | {message}", file=kwargs.get("file", None) or __import__("sys").stdout, flush=kwargs.get("flush", False))
 
 # Import des matrices de sources depuis le fichier ad-hoc dédié
 from sources import MATRICE_FRANCE, MATRICE_INTERNATIONAL
@@ -36,19 +50,19 @@ EMAIL_RECV_FRANCE = [e.strip() for e in os.getenv("EMAIL_RECV_FRANCE", "").split
 EMAIL_RECV_INTERNATIONAL = [e.strip() for e in os.getenv("EMAIL_RECV_INTERNATIONAL", "").split(",") if e.strip()]
 
 if not EMAIL_SENDER or not EMAIL_PASSWORD:
-    print("Erreur : Vos secrets principaux (EMAIL_SENDER, EMAIL_PASSWORD) ne sont pas définis dans le .env !")
+    log_print("Erreur : Vos secrets principaux (EMAIL_SENDER, EMAIL_PASSWORD) ne sont pas définis dans le .env !")
     exit(1)
 
 if LLM_PROVIDER == "anthropic" and not ANTHROPIC_API_KEY:
-    print("Erreur : LLM_PROVIDER=anthropic mais ANTHROPIC_API_KEY n'est pas défini dans le .env !")
+    log_print("Erreur : LLM_PROVIDER=anthropic mais ANTHROPIC_API_KEY n'est pas défini dans le .env !")
     exit(1)
 
 if LLM_PROVIDER == "gemini" and not GEMINI_API_KEY:
-    print("Erreur : LLM_PROVIDER=gemini mais GEMINI_API_KEY n'est pas défini dans le .env !")
+    log_print("Erreur : LLM_PROVIDER=gemini mais GEMINI_API_KEY n'est pas défini dans le .env !")
     exit(1)
 
 if LLM_PROVIDER not in ("anthropic", "gemini"):
-    print(f"Erreur : LLM_PROVIDER '{LLM_PROVIDER}' inconnu (valeurs possibles : gemini, anthropic).")
+    log_print(f"Erreur : LLM_PROVIDER '{LLM_PROVIDER}' inconnu (valeurs possibles : gemini, anthropic).")
     exit(1)
 
 HEADERS = {
@@ -79,19 +93,32 @@ def scrape_web_fallback(url):
     try:
         response = requests.get(url, headers=HEADERS, timeout=10)
         if response.status_code == 200:
-            soup = BeautifulSoup(response.text, 'html.parser')
+            content_type = response.headers.get("Content-Type", "").lower()
+            body_start = response.text.lstrip()[:200].lower()
+            looks_xml = ("xml" in content_type) or body_start.startswith(("<?xml", "<rss", "<feed", "<rdf:rdf"))
+            if looks_xml:
+                # RSS/Atom : laisser feedparser traiter le document XML, sans l'interpréter comme HTML.
+                parsed_feed = feedparser.parse(response.content)
+                articles = []
+                for entry in parsed_feed.entries[:5]:
+                    title = str(entry.get("title", "")).strip()
+                    link = str(entry.get("link", "")).strip()
+                    summary = str(entry.get("summary", entry.get("description", "")))
+                    if title and link:
+                        articles.append({"title": title, "link": link, "summary": BeautifulSoup(summary, "html.parser").get_text(" ", strip=True)[:300]})
+                return articles
+
+            soup = BeautifulSoup(response.text, "html.parser")
             articles = []
-            for item in soup.find_all(['article', 'div'], limit=5):
-                title_tag = item.find(['h2', 'h3', 'a'])
-                if title_tag and title_tag.text.strip():
-                    link_tag = item.find('a')
-                    link = link_tag['href'] if link_tag and link_tag.has_attr('href') else url
-                    if not link.startswith('http'):
-                        link = url.rstrip('/') + '/' + link.lstrip('/')
-                    articles.append({"title": title_tag.text.strip(), "link": link, "summary": ""})
+            for item in soup.find_all(["article", "div"], limit=5):
+                title_tag = item.find(["h2", "h3", "a"])
+                if title_tag and title_tag.get_text(strip=True):
+                    link_tag = item.find("a", href=True)
+                    link = urljoin(response.url, link_tag["href"]) if link_tag else response.url
+                    articles.append({"title": title_tag.get_text(" ", strip=True), "link": link, "summary": ""})
             return articles
     except Exception as e:
-        print(f"Attention : Erreur Scraping Fallback pour {url}: {e}")
+        log_print(f"Attention : Erreur Scraping Fallback pour {url}: {e}")
     return []
 
 def get_article_image(url):
@@ -110,25 +137,77 @@ def get_article_image(url):
             if tag and tag.get("content"):
                 return urljoin(response.url, tag["content"].strip())
     except Exception as e:
-        print(f"Attention : pas d'image pour {url}: {e}")
+        log_print(f"Attention : pas d'image pour {url}: {e}")
     return None
 
-def search_fallback_image(query):
-    """Fallback : recherche d'image par titre si l'article n'a pas d'og:image."""
+def _is_image_url(url, timeout=6):
+    """Vérifie qu'une URL répond réellement avec un contenu image."""
+    if not isinstance(url, str) or not url.lower().startswith("https://"):
+        return False
     try:
-        results = DDGS().images(query, max_results=5)
-        for r in results:
-            img_url = r.get("image")
-            if not img_url or not img_url.lower().startswith("https"):
+        response = requests.get(
+            url, headers=HEADERS, timeout=timeout, allow_redirects=True, stream=True
+        )
+        try:
+            return response.status_code == 200 and response.headers.get("Content-Type", "").lower().startswith("image/")
+        finally:
+            response.close()
+    except requests.RequestException:
+        return False
+
+
+def _search_bing_image_urls(query, limit=8):
+    """Recherche de secours via la page HTML Bing Images, sans clé API."""
+    try:
+        response = requests.get(
+            "https://www.bing.com/images/search",
+            params={"q": query, "form": "HDRSC3"},
+            headers=HEADERS,
+            timeout=10,
+        )
+        response.raise_for_status()
+        # Les résultats Bing exposent souvent les métadonnées dans des attributs m="{...}".
+        soup = BeautifulSoup(response.text, "html.parser")
+        urls = []
+        for tag in soup.select("a.iusc"):
+            metadata = tag.get("m", "")
+            if not metadata:
                 continue
             try:
-                head = requests.head(img_url, headers=HEADERS, timeout=5, allow_redirects=True)
-                if head.status_code == 200 and head.headers.get("Content-Type", "").startswith("image"):
-                    return img_url
-            except Exception:
+                item = json.loads(metadata)
+            except (TypeError, json.JSONDecodeError):
                 continue
-    except Exception as e:
-        print(f"Attention : recherche d'image échouée pour '{query}': {e}")
+            candidate = item.get("murl")
+            if candidate and candidate.startswith("https://") and candidate not in urls:
+                urls.append(candidate)
+                if len(urls) >= limit:
+                    break
+        return urls
+    except Exception as exc:
+        log_print(f"Attention : recherche Bing Images échouée pour '{query}': {exc}")
+        return []
+
+
+def search_fallback_image(query):
+    """Recherche une image d'article : DuckDuckGo d'abord, Bing Images en secours."""
+    # Premier moteur : DDGS. Un échec de bibliothèque ne bloque pas la pipeline.
+    try:
+        results = DDGS().images(query, max_results=8)
+        for result in results:
+            img_url = result.get("image")
+            if _is_image_url(img_url):
+                log_print(f"Image article trouvée via DuckDuckGo : {query}")
+                return img_url
+    except Exception as exc:
+        log_print(f"Attention : DuckDuckGo indisponible pour '{query}': {exc}")
+
+    # Secours indépendant de la bibliothèque DDGS.
+    for img_url in _search_bing_image_urls(query, limit=8):
+        if _is_image_url(img_url):
+            log_print(f"Image article trouvée via Bing Images : {query}")
+            return img_url
+
+    log_print(f"Attention : aucun moteur n'a fourni d'image valide pour '{query}'.")
     return None
 
 def get_photo_of_the_day():
@@ -169,7 +248,7 @@ def get_photo_of_the_day():
                     "link": img.get("file_page") or "https://commons.wikimedia.org/wiki/Commons:Picture_of_the_day",
                 }
             except Exception as e:
-                print(f"Attention : photo du jour indisponible ({lang}) : {e}")
+                log_print(f"Attention : photo du jour indisponible ({lang}) : {e}")
     return None
 
 def _host_matches(url, names):
@@ -241,7 +320,7 @@ def get_artwork_image(artwork):
                 time.sleep(1)
                 results = DDGS().images(query, max_results=20, **opts)
             except Exception as e:
-                print(f"Attention : recherche d'œuvre échouée pour '{query}' ({opts}): {e}")
+                log_print(f"Attention : recherche d'œuvre échouée pour '{query}' ({opts}): {e}")
                 continue
 
             candidates = []
@@ -282,32 +361,73 @@ def get_artwork_image(artwork):
                     "label": "ŒUVRE DU JOUR",
                 }
 
-    print(f"Attention : aucune image pertinente trouvée pour '{title}' ({artist}).")
+    # Dernier recours indépendant de DDGS : Bing Images. On conserve les garde-fous
+    # (domaines blacklistés, correspondance titre/artiste et validation du contenu image).
+    for query in queries:
+        for img_url in _search_bing_image_urls(query, limit=12):
+            if _host_matches(img_url, ART_BLACKLIST):
+                continue
+            if not _is_relevant({"title": "", "url": img_url, "image": img_url}, title, artist):
+                continue
+            if not _is_image_url(img_url):
+                continue
+            caption = f"{title}, {artist}, {year}" if year else f"{title}, {artist}"
+            log_print(f"Œuvre du jour trouvée via Bing Images : {title} — {artist}")
+            return {
+                "image": _wikimedia_thumb(img_url),
+                "caption": escape(caption),
+                "link": img_url,
+                "label": "ŒUVRE DU JOUR",
+            }
+
+    log_print(f"Attention : aucune image pertinente trouvée pour '{title}' ({artist}).")
     return None
 
 def collect_news(scope):
-    """Collecte les articles à partir de la matrice correspondant strictement au scope."""
-    print(f"Debut de la collecte multi-sources pour l'Édition {scope}...")
-    
+    """Collecte les articles et regroupe les avertissements RSS par média."""
+    log_print(f"Debut de la collecte multi-sources pour l'Édition {scope}...")
+
     matrice = MATRICE_FRANCE if scope == "FRANCE" else MATRICE_INTERNATIONAL
     all_articles = []
-    
+    rss_warnings = {}  # média -> liste de problèmes rencontrés sur ses flux
+
+    def add_rss_warning(media_name, message):
+        rss_warnings.setdefault(media_name, []).append(message)
+
     for source in matrice:
         media = source["media"]
         topic = source["topic"]
         url = source["url"]
-        
+
         try:
-            feed = feedparser.parse(url)
-            if feed.entries:
+            # Requête explicite pour récupérer les statuts HTTP que feedparser peut masquer.
+            response = requests.get(
+                url,
+                timeout=15,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; DailyBriefing/1.0)"},
+            )
+
+            if response.status_code >= 400:
+                add_rss_warning(
+                    media,
+                    f"lien : {url} — HTTP {response.status_code} {response.reason}",
+                )
+                feed = None  # Une page d'erreur HTML ne doit pas être signalée en plus comme XML mal formé.
+            else:
+                feed = feedparser.parse(response.content)
+                if getattr(feed, "bozo", False):
+                    parse_error = getattr(feed, "bozo_exception", None)
+                    add_rss_warning(media, f"lien : {url} — flux mal formé : {parse_error}")
+
+            if feed is not None and feed.entries:
                 for entry in feed.entries[:5]:
                     summary = entry.get('summary', entry.get('description', ''))
                     soup_summary = BeautifulSoup(summary, "html.parser").text.strip()
                     all_articles.append({
                         "media": media,
                         "topic": topic,
-                        "title": entry.title,
-                        "link": entry.link,
+                        "title": entry.get('title', ''),
+                        "link": entry.get('link', url),
                         "summary": soup_summary[:300]
                     })
             else:
@@ -321,10 +441,37 @@ def collect_news(scope):
                         "link": wa["link"],
                         "summary": wa["summary"]
                     })
+                if response.status_code < 400 and feed is not None and not feed.entries:
+                    add_rss_warning(
+                        media,
+                        f"lien : {url} — aucun article RSS ; fallback web utilisé",
+                    )
         except Exception as e:
-            print(f"Erreur sur {media} ({url}): {e}")
-            
-    print(f"Total articles bruts collectés ({scope}) : {len(all_articles)}")
+            add_rss_warning(media, f"lien : {url} — {type(e).__name__} : {e}")
+            try:
+                fallback_url = source.get("fallback_web", url)
+                web_articles = scrape_web_fallback(fallback_url)
+                for wa in web_articles:
+                    all_articles.append({
+                        "media": media,
+                        "topic": topic,
+                        "title": wa["title"],
+                        "link": wa["link"],
+                        "summary": wa["summary"]
+                    })
+            except Exception as fallback_error:
+                add_rss_warning(
+                    media,
+                    f"fallback web : {fallback_url} — {type(fallback_error).__name__} : {fallback_error}",
+                )
+
+    # Affiche les avertissements en un seul bloc par média, en conservant l'ordre des sources.
+    for media, messages in rss_warnings.items():
+        log_print(f"Attention : problèmes RSS pour {media} :")
+        for message in messages:
+            log_print(f"  - {message}")
+
+    log_print(f"Total articles bruts collectés ({scope}) : {len(all_articles)}")
     return all_articles
 
 def call_gemini(prompt):
@@ -347,13 +494,13 @@ def call_gemini(prompt):
             return response.text or ""
         except Exception as e:
             last_error = e
-            print(f"Attention : appel Gemini échoué (tentative {attempt}/3) : {e}")
+            log_print(f"Attention : appel Gemini échoué (tentative {attempt}/3) : {e}")
             time.sleep(20 * attempt)
     raise last_error
 
 def generate_newsletter_json(news_data, scope):
     """Envoie la collecte brute au LLM (Gemini ou Claude) pour extraire un JSON structuré avec un ton purement journalistique."""
-    print(f"Traitement et structuration JSON par {LLM_PROVIDER} (Édition {scope})...")
+    log_print(f"Traitement et structuration JSON par {LLM_PROVIDER} (Édition {scope})...")
 
     scope_instructions = (
         "Focus exclusif sur la FRANCE (Économie, Politique, Business, Tech et impact sur les entreprises et ménages français)."
@@ -778,12 +925,12 @@ def send_email(html_content, scope):
     recipients = EMAIL_RECV_FRANCE if scope == "FRANCE" else EMAIL_RECV_INTERNATIONAL
     
     if not recipients:
-        print(f"Erreur : Aucun destinataire trouvé pour l'édition {scope} dans le fichier .env.")
+        log_print(f"Erreur : Aucun destinataire trouvé pour l'édition {scope} dans le fichier .env.")
         return
 
     subject = f"The Daily Briefing • Édition {scope}"
 
-    print(f"Envoi de l'e-mail ({scope}) à {len(recipients)} destinataire(s)...")
+    log_print(f"Envoi de l'e-mail ({scope}) à {len(recipients)} destinataire(s)...")
 
     try:
         with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
@@ -797,39 +944,52 @@ def send_email(html_content, scope):
                 msg.attach(MIMEText(html_content, "html", "utf-8"))
                 
                 server.sendmail(EMAIL_SENDER, recipient, msg.as_string())
-                print(f"   -> Envoyé à : {recipient}")
+                log_print(f"   -> Envoyé à : {recipient}")
                 
-        print(f"E-mails Édition {scope} diffusés avec succès !")
+        log_print(f"E-mails Édition {scope} diffusés avec succès !")
     except Exception as e:
-        print(f"Erreur lors de l'envoi SMTP ({scope}) : {e}")
+        log_print(f"Erreur lors de l'envoi SMTP ({scope}) : {e}")
 
 def run_pipeline_for_scope(scope):
     """Exécute la chaîne complète pour un scope."""
-    print(f"\n--------------------------------------------------")
-    print(f"LANCEMENT DU PIPELINE : ÉDITION {scope}")
-    print(f"--------------------------------------------------")
+    log_print(f"\n--------------------------------------------------")
+    log_print(f"LANCEMENT DU PIPELINE : ÉDITION {scope}")
+    log_print(f"--------------------------------------------------")
     
+    pipeline_started = time.perf_counter()
+    collect_started = time.perf_counter()
     raw_articles = collect_news(scope)
+    log_print(f"Durée collecte {scope} : {time.perf_counter() - collect_started:.1f} s")
     if raw_articles:
+        llm_started = time.perf_counter()
         structured_data = generate_newsletter_json(str(raw_articles), scope)
+        log_print(f"Durée structuration LLM {scope} : {time.perf_counter() - llm_started:.1f} s")
 
-        # Récupération de l'image de chaque article du top 5 (og:image, sinon DuckDuckGo)
+        # Récupération des images d'articles ; les images OG évitent une recherche externe.
+        images_started = time.perf_counter()
         for item in structured_data.get("top_5", []):
-            item["image"] = (
-                get_article_image(item["url"])
-                or search_fallback_image(f"{item['title']} {item['media']}")
-            )
+            article_image_started = time.perf_counter()
+            item["image"] = get_article_image(item["url"])
+            if not item["image"]:
+                item["image"] = search_fallback_image(f"{item['title']} {item['media']}")
+            log_print(f"Durée image article ({item.get('media', 'média inconnu')}) : {time.perf_counter() - article_image_started:.1f} s")
 
-        # Œuvre du jour choisie par le LLM (via DuckDuckGo), sinon photo du jour Wikimedia
+        # Œuvre du jour ; en cas d'échec, utiliser la photo du jour Wikimedia.
+        artwork_started = time.perf_counter()
         structured_data["photo"] = (
             get_artwork_image(structured_data.get("artwork"))
             or get_photo_of_the_day()
         )
+        log_print(f"Durée recherche œuvre/photo {scope} : {time.perf_counter() - artwork_started:.1f} s")
+        log_print(f"Durée totale images {scope} : {time.perf_counter() - images_started:.1f} s")
 
         final_html = build_html_email(structured_data, scope)
+        email_started = time.perf_counter()
         send_email(final_html, scope)
+        log_print(f"Durée envoi e-mail {scope} : {time.perf_counter() - email_started:.1f} s")
+        log_print(f"Durée totale pipeline {scope} : {time.perf_counter() - pipeline_started:.1f} s")
     else:
-        print(f"Aucun article collecté pour l'édition {scope}.")
+        log_print(f"Aucun article collecté pour l'édition {scope}.")
 
 if __name__ == "__main__":
     run_pipeline_for_scope("FRANCE")

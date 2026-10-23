@@ -1,14 +1,17 @@
+
 # =========================================================================
 # MATRICE DES SOURCES : ÉDITION FRANCE (VERSION ENRICHIE ET MASSIVE)
 # =========================================================================
 
 MATRICE_FRANCE = [
     # --- LES ÉCHOS (Référence Économie, Finance & Tech) ---
-    {"media": "Les Échos", "topic": "Économie & Marchés", "url": "https://www.lesechos.fr/rss/rss_economie.xml"},
-    {"media": "Les Échos", "topic": "Tech, AI & Data", "url": "https://www.lesechos.fr/rss/rss_tech.xml"},
-    {"media": "Les Échos", "topic": "Finance & Bourse", "url": "https://www.lesechos.fr/rss/rss_finance.xml"},
-    {"media": "Les Échos", "topic": "Industrie & Services", "url": "https://www.lesechos.fr/rss/rss_industrie.xml"},
-    {"media": "Les Échos", "topic": "Politique & Régulation", "url": "https://www.lesechos.fr/rss/rss_politique.xml"},
+    {"media": "Les Échos", "topic": "Économie & Marchés", "url": "https://services.lesechos.fr/rss/les-echos-economie.xml"},
+    {"media": "Les Échos", "topic": "Tech, AI & Data", "url": "https://services.lesechos.fr/rss/les-echos-tech-medias.xml"},
+    {"media": "Les Échos", "topic": "Mondes", "url": "https://services.lesechos.fr/rss/les-echos-monde.xml"},
+    {"media": "Les Échos", "topic": "Finance & Bourse", "url": "https://services.lesechos.fr/rss/les-echos-finance-marches.xml"},
+    {"media": "Les Échos", "topic": "Entreprises", "url": "https://services.lesechos.fr/rss/les-echos-entreprises.xml"},
+    {"media": "Les Échos", "topic": "Politique & Régulation", "url": "https://services.lesechos.fr/rss/les-echos-politique.xml"},
+    {"media": "Les Échos", "topic": "Elections", "url": "https://services.lesechos.fr/rss/elections.xml"},
 
     # --- LE FIGARO (Business, Politique & Géopolitique) ---
     {"media": "Le Figaro", "topic": "Économie & Entreprises", "url": "https://www.lefigaro.fr/rss/figaro_economie.xml"},
@@ -21,22 +24,29 @@ MATRICE_FRANCE = [
     {"media": "Le Monde", "topic": "Géopolitique & Politique", "url": "https://www.lemonde.fr/international/rss_full.xml"},
 
     # --- L'OPINION (Business & Décideurs) ---
-    {"media": "L'Opinion", "topic": "Politique & Institutions", "url": "https://www.lopinion.fr/politique/rss.xml"},
-    {"media": "L'Opinion", "topic": "Économie & Marchés", "url": "https://www.lopinion.fr/economie/rss.xml"},
-    {"media": "L'Opinion", "topic": "International & Géopolitique", "url": "https://www.lopinion.fr/international/rss.xml"},
+    {"media": "L'Opinion", "topic": "Politique & Institutions", "url": "https://www.lopinion.fr/theme/politique.rss"},
+    {"media": "L'Opinion", "topic": "Économie & Marchés", "url": "https://www.lopinion.fr/theme/economie.rss"},
+    {"media": "L'Opinion", "topic": "International & Géopolitique", "url": "https://www.lopinion.fr/international.rss"},
 
     # --- PRESSE ÉCONOMIQUE, BUSINESS & MAGAZINE ---
-    {"media": "La Tribune", "topic": "Économie & Macro", "url": "https://www.latribune.fr/feed/full.xml"},
+    # URL La Tribune remplacée par une candidate à tester localement.
+    {"media": "La Tribune", "topic": "Économie & Macro", "url": "https://www.latribune.fr/rss/homepage"},
     {"media": "La Tribune", "topic": "Bourse & Finance", "url": "https://www.latribune.fr/rss/rubriques/bourse.xml"},
     {"media": "Challenges", "topic": "Business & Entreprises", "url": "https://www.challenges.fr/rss.xml"},
-    {"media": "Challenges", "topic": "Économie & Macro", "url": "https://www.challenges.fr/economie/rss.xml"},
+    # URL économie remplacée par une candidate à tester localement.
+    {"media": "Challenges", "topic": "Économie & Macro", "url": "https://www.challenges.fr/category/rss/economie"},
     {"media": "L'Express", "topic": "Économie & Macro", "url": "https://www.lexpress.fr/rss/economie.xml"},
+    # URL originale conservée : aucune remplaçante suffisamment confirmée.
     {"media": "Capital", "topic": "Finance & Entreprises", "url": "https://www.capital.fr/rss"},
     {"media": "Le Point", "topic": "Économie & Politique", "url": "https://www.lepoint.fr/economie/rss.xml"},
 
     # --- BOURSE, FINANCE & INVESTISSEMENT ---
-    {"media": "BFM Business", "topic": "Bourse & Marchés", "url": "https://www.bfmtv.com/rss/bfm-business/"},
+    # Candidate BFM à tester ; le flux est orienté entreprises/économie.
+    {"media": "BFM Business", "topic": "Bourse & Marchés", "url": "https://www.bfmtv.com/rss/economie/entreprises/"},
+    # URL conservée : aucune URL RSS de remplacement confirmée.
     {"media": "Boursorama", "topic": "Marchés & Bourse", "url": "https://www.boursorama.com/rss/actualites/"},
+    # URL conservée : l'erreur observée concerne le certificat SSL Python,
+    # elle ne prouve pas que le flux est indisponible. Ne pas désactiver TLS.
     {"media": "Bourse Direct", "topic": "Analyse Financière", "url": "https://www.boursedirect.fr/fr/actualites/rss"},
 
     # --- INDUSTRIE, TECH & INNOVATION ---
@@ -59,6 +69,7 @@ MATRICE_FRANCE = [
 # =========================================================================
 # MATRICE DES SOURCES : ÉDITION INTERNATIONALE
 # =========================================================================
+
 MATRICE_INTERNATIONAL = [
     # --- FINANCIAL TIMES ---
     {"media": "Financial Times", "topic": "Markets & Finance", "url": "https://www.ft.com/markets?format=rss"},
@@ -72,9 +83,12 @@ MATRICE_INTERNATIONAL = [
     {"media": "Bloomberg", "topic": "Technology", "url": "https://feeds.bloomberg.com/technology/news.rss"},
 
     # --- REUTERS ---
-    {"media": "Reuters", "topic": "Markets & Business", "url": "https://www.reutersagency.com/feed/?best-topics=business-finance&post_type=best"},
-    {"media": "Reuters", "topic": "World & Geopolitics", "url": "https://www.reutersagency.com/feed/?best-topics=world-news&post_type=best"},
-    {"media": "Reuters", "topic": "Tech & AI", "url": "https://www.reutersagency.com/feed/?best-topics=tech&post_type=best"},
+    # Remplacement des anciens endpoints Reutersagency par des recherches
+    # Google News limitées au domaine Reuters. Ce ne sont pas des flux officiels
+    # Reuters ; leur contenu et leur disponibilité restent à vérifier.
+    {"media": "Reuters", "topic": "Markets & Business", "url": "https://news.google.com/rss/search?q=when:24h+site:reuters.com/business&ceid=US:en&hl=en-US&gl=US"},
+    {"media": "Reuters", "topic": "World & Geopolitics", "url": "https://news.google.com/rss/search?q=when:24h+site:reuters.com/world&ceid=US:en&hl=en-US&gl=US"},
+    {"media": "Reuters", "topic": "Tech & AI", "url": "https://news.google.com/rss/search?q=when:24h+site:reuters.com/technology&ceid=US:en&hl=en-US&gl=US"},
 
     # --- THE ECONOMIST ---
     {"media": "The Economist", "topic": "Business & Finance", "url": "https://www.economist.com/business-finance/rss.xml"},
@@ -83,8 +97,9 @@ MATRICE_INTERNATIONAL = [
 
     # --- WSJ & CNBC ---
     {"media": "WSJ", "topic": "Global Markets & Economy", "url": "https://feeds.a.dj.com/rss/WSJcomUSBusiness.xml"},
-    {"media": "CNBC", "topic": "Finance & Business", "url": "https://search.cnbc.com/rs/search/combinedrenderer.view?query=finance&partnerId=2000&target=news"},
-    {"media": "CNBC", "topic": "Tech & Innovation", "url": "https://search.cnbc.com/rs/search/combinedrenderer.view?query=technology&partnerId=2000&target=news"},
+    # Flux CNBC dédiés, en remplacement des anciennes URLs qui renvoyaient 0 article.
+    {"media": "CNBC", "topic": "Finance & Business", "url": "https://www.cnbc.com/id/10000664/device/rss/rss.html"},
+    {"media": "CNBC", "topic": "Tech & Innovation", "url": "https://www.cnbc.com/id/19854910/device/rss/rss.html"},
 
     # --- PRESSE & REVUES ANGLO-SAXONNES ---
     {"media": "BBC News", "topic": "World Geopolitics", "url": "http://feeds.bbci.co.uk/news/world/rss.xml"},
@@ -92,7 +107,8 @@ MATRICE_INTERNATIONAL = [
     {"media": "The Guardian", "topic": "Global Economy & Business", "url": "https://www.theguardian.com/business/rss"},
     {"media": "The Guardian", "topic": "Tech", "url": "https://www.theguardian.com/technology/rss"},
     {"media": "The Guardian", "topic": "World Politics", "url": "https://www.theguardian.com/world/rss"},
-    {"media": "The Independent", "topic": "Business", "url": "https://www.independent.co.uk/business/rss"},
+    # URL business remplacée par une candidate à tester localement.
+    {"media": "The Independent", "topic": "Business", "url": "https://www.independent.co.uk/news/business/rss"},
     {"media": "The Independent", "topic": "World News & Politics", "url": "https://www.independent.co.uk/news/world/rss"},
 
     # --- INSTITUTIONS, RÉGULATION & MACRO MONDIALE ---
@@ -112,5 +128,6 @@ MATRICE_INTERNATIONAL = [
     {"media": "Wired", "topic": "Tech Policy & AI", "url": "https://www.wired.com/feed/rss"},
     {"media": "VentureBeat", "topic": "AI & Enterprise Tech", "url": "https://venturebeat.com/feed/"},
     {"media": "Ars Technica", "topic": "Tech & Data Policy", "url": "https://feeds.arstechnica.com/arstechnica/index"},
-    {"media": "Harvard Business Review", "topic": "Strategy & Leadership", "url": "https://hbr.org/rss/topic/strategy"}
+    # FeedBurner proposé en remplacement de l'ancien endpoint HBR en 404.
+    {"media": "Harvard Business Review", "topic": "Strategy & Leadership", "url": "https://feeds.feedburner.com/harvardbusiness"}
 ]
