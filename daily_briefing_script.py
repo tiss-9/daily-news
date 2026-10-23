@@ -30,8 +30,9 @@ def log_print(*args, **kwargs):
     timestamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S")
     builtins.print(f"{timestamp} | {level} | {message}", file=kwargs.get("file", None) or __import__("sys").stdout, flush=kwargs.get("flush", False))
 
-# Import des matrices de sources depuis le fichier ad-hoc dédié
-from sources import MATRICE_FRANCE, MATRICE_INTERNATIONAL
+# La base SQLite est la source unique du catalogue. Pas de fallback vers sources.py.
+from source_store import export_matrices
+MATRICE_FRANCE, MATRICE_INTERNATIONAL = export_matrices()
 
 # Charge les variables d'environnement depuis le fichier .env
 load_dotenv()

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Audit non-destructif des URL RSS définies dans sources.py.
+Audit non-destructif des URL RSS stockées dans sources.db.
 - Ne modifie ni sources.py ni le script de newsletter.
 - Vérifie HTTP, redirections, type de contenu, XML et présence d'articles.
 - Produit un CSV et un JSON horodatés.
@@ -11,7 +11,6 @@ Compatible avec Python 3.10+ (bibliothèque standard uniquement).
 from __future__ import annotations
 
 import csv
-import importlib.util
 import json
 import sys
 import time
@@ -41,42 +40,25 @@ FIELDS = [
 
 
 def load_sources(folder: Path) -> list[dict[str, Any]]:
-    """Charge MATRICE_FRANCE et MATRICE_INTERNATIONAL depuis sources.py."""
-    path = folder / "sources.py"
-    if not path.exists():
-        raise FileNotFoundError(
-            f"Fichier introuvable : {path}\n"
-            "Place audit_rss.py dans le même dossier que sources.py."
-        )
-
-    spec = importlib.util.spec_from_file_location("daily_briefing_sources_for_audit", path)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Impossible de charger {path}")
-
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-
+    """Charge les liens depuis la base SQLite partagée avec le dashboard et le pipeline."""
+    import source_store
+    source_store.initialize_db()
+    media_items = source_store.get_media()
     rows: list[dict[str, Any]] = []
-    for edition, variable in (
-        ("FRANCE", "MATRICE_FRANCE"),
-        ("INTERNATIONAL", "MATRICE_INTERNATIONAL"),
-    ):
-        matrix = getattr(module, variable, None)
-        if not isinstance(matrix, list):
-            print(f"AVERTISSEMENT : {variable} introuvable ou n'est pas une liste.")
-            continue
-        for item in matrix:
-            if not isinstance(item, dict) or not item.get("url"):
+    for media in media_items:
+        for link in media.get("links", []):
+            if not link.get("url"):
                 continue
             rows.append({
-                "edition": edition,
-                "media": str(item.get("media", "")),
-                "topic": str(item.get("topic", "")),
-                "url": str(item["url"]),
+                "edition": str(media.get("type", "")).upper(),
+                "media": str(media.get("media", "")),
+                "topic": str(link.get("topic", "")),
+                "url": str(link["url"]),
             })
-
     if not rows:
-        raise RuntimeError("Aucune URL trouvée dans les matrices de sources.")
+        raise RuntimeError(
+            f"Aucune URL trouvée dans la base SQLite : {source_store.DB_PATH}."
+        )
     return rows
 
 
