@@ -950,6 +950,65 @@ def send_email(html_content, scope):
     except Exception as e:
         log_print(f"Erreur lors de l'envoi SMTP ({scope}) : {e}")
 
+def log_rss_audit_summary():
+    """Teste rapidement les URL RSS et affiche le résumé d'audit au démarrage.
+
+    Audit informatif : n'altère ni les matrices de sources ni la collecte normale.
+    Les erreurs réseau ne bloquent jamais la newsletter.
+    """
+    try:
+        import importlib.util
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        from pathlib import Path
+        from collections import Counter
+
+        audit_path = Path(__file__).resolve().with_name("audit_rss.py")
+        if not audit_path.exists():
+            log_print("Audit RSS : audit_rss.py absent ; résumé ignoré.")
+            return
+        spec = importlib.util.spec_from_file_location("daily_briefing_rss_audit", audit_path)
+        if spec is None or spec.loader is None:
+            log_print("Avertissement : impossible de charger le module d'audit RSS.")
+            return
+        audit = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(audit)
+        sources = audit.load_sources(Path(__file__).resolve().parent)
+
+        # Une requête par URL unique ; délais courts pour limiter l'impact sur le lancement.
+        unique = {}
+        for source in sources:
+            unique.setdefault(source["url"], source)
+        audit.TIMEOUT_SECONDS = 6
+        audit.MAX_WORKERS = 8
+        classifications_by_url = {}
+        with ThreadPoolExecutor(max_workers=audit.MAX_WORKERS) as pool:
+            future_map = {pool.submit(audit.audit_one, source): url
+                          for url, source in unique.items()}
+            for future in as_completed(future_map):
+                url = future_map[future]
+                try:
+                    result = future.result()
+                    classifications_by_url[url] = result.get("classification", "À INVESTIGUER")
+                except Exception:
+                    classifications_by_url[url] = "À INVESTIGUER"
+
+        # Le résumé compte les entrées de la matrice, comme audit_rss.py,
+        # même si une URL partagée n'a été testée qu'une seule fois.
+        counts = Counter(classifications_by_url.get(row["url"], "À INVESTIGUER")
+                         for row in sources)
+        log_print("========== RÉSUMÉ AUDIT RSS ==========")
+        log_print(f"CANDIDAT À REMPLACEMENT: {counts.get('CANDIDAT À REMPLACEMENT', 0)}")
+        log_print(f"PROBABLEMENT VALIDE: {counts.get('PROBABLEMENT VALIDE', 0)}")
+        log_print(f"À CORRIGER / FALLBACK: {counts.get('À CORRIGER / FALLBACK', 0)}")
+        log_print(f"À INVESTIGUER: {counts.get('À INVESTIGUER', 0)}")
+        log_print("À INVESTIGUER (blocage/limite possible): "
+                  f"{counts.get('À INVESTIGUER (blocage/limite possible)', 0)}")
+        log_print(f"Entrées auditées: {len(sources)} | URL uniques testées: {len(unique)}")
+        log_print("Note : 403/429 et erreurs réseau peuvent être temporaires.")
+    except Exception as exc:
+        log_print(f"Avertissement : résumé d'audit RSS indisponible ({type(exc).__name__}: {exc}).")
+
+
 def run_pipeline_for_scope(scope):
     """Exécute la chaîne complète pour un scope."""
     log_print(f"\n--------------------------------------------------")
@@ -992,5 +1051,6 @@ def run_pipeline_for_scope(scope):
         log_print(f"Aucun article collecté pour l'édition {scope}.")
 
 if __name__ == "__main__":
+    log_rss_audit_summary()
     run_pipeline_for_scope("FRANCE")
     run_pipeline_for_scope("INTERNATIONAL")

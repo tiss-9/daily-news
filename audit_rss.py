@@ -205,9 +205,11 @@ def audit_one(source: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> int:
-    folder = Path(__file__).resolve().parent
+    project_folder = Path(__file__).resolve().parent
+    reports_folder = project_folder / "audit_reports"
+    reports_folder.mkdir(parents=True, exist_ok=True)
     try:
-        sources = load_sources(folder)
+        sources = load_sources(project_folder)
     except Exception as exc:
         print(f"ERREUR : {exc}")
         return 1
@@ -259,8 +261,8 @@ def main() -> int:
         results.append(base)
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    csv_path = folder / f"audit_rss_{stamp}.csv"
-    json_path = folder / f"audit_rss_{stamp}.json"
+    csv_path = reports_folder / f"audit_rss_{stamp}.csv"
+    json_path = reports_folder / f"audit_rss_{stamp}.json"
 
     with csv_path.open("w", newline="", encoding="utf-8-sig") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS, extrasaction="ignore")

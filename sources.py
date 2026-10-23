@@ -1,17 +1,19 @@
-
 # =========================================================================
 # MATRICE DES SOURCES : ÉDITION FRANCE (VERSION ENRICHIE ET MASSIVE)
 # =========================================================================
+# Les flux Google Actualités ci-dessous servent de solution de syndication
+# lorsque le flux direct est cassé ou bloque le collecteur. Ils ne sont pas
+# des flux officiels du média ; ils filtrent les résultats par domaine.
 
 MATRICE_FRANCE = [
-    # --- LES ÉCHOS (Référence Économie, Finance & Tech) ---
-    {"media": "Les Échos", "topic": "Économie & Marchés", "url": "https://services.lesechos.fr/rss/les-echos-economie.xml"},
-    {"media": "Les Échos", "topic": "Tech, AI & Data", "url": "https://services.lesechos.fr/rss/les-echos-tech-medias.xml"},
-    {"media": "Les Échos", "topic": "Mondes", "url": "https://services.lesechos.fr/rss/les-echos-monde.xml"},
-    {"media": "Les Échos", "topic": "Finance & Bourse", "url": "https://services.lesechos.fr/rss/les-echos-finance-marches.xml"},
-    {"media": "Les Échos", "topic": "Entreprises", "url": "https://services.lesechos.fr/rss/les-echos-entreprises.xml"},
-    {"media": "Les Échos", "topic": "Politique & Régulation", "url": "https://services.lesechos.fr/rss/les-echos-politique.xml"},
-    {"media": "Les Échos", "topic": "Elections", "url": "https://services.lesechos.fr/rss/elections.xml"},
+    # --- LES ÉCHOS (les 7 flux directs renvoient HTTP 403 dans l'audit local) ---
+    {"media": "Les Échos", "topic": "Économie & Marchés", "url": "https://news.google.com/rss/search?q=site%3Alesechos.fr+economie+OR+marches&hl=fr&gl=FR&ceid=FR%3Afr"},
+    {"media": "Les Échos", "topic": "Tech, AI & Data", "url": "https://news.google.com/rss/search?q=site%3Alesechos.fr+tech+OR+IA+OR+numerique&hl=fr&gl=FR&ceid=FR%3Afr"},
+    {"media": "Les Échos", "topic": "Mondes", "url": "https://news.google.com/rss/search?q=site%3Alesechos.fr+monde+OR+international&hl=fr&gl=FR&ceid=FR%3Afr"},
+    {"media": "Les Échos", "topic": "Finance & Bourse", "url": "https://news.google.com/rss/search?q=site%3Alesechos.fr+finance+OR+bourse+OR+marches&hl=fr&gl=FR&ceid=FR%3Afr"},
+    {"media": "Les Échos", "topic": "Entreprises", "url": "https://news.google.com/rss/search?q=site%3Alesechos.fr+entreprises&hl=fr&gl=FR&ceid=FR%3Afr"},
+    {"media": "Les Échos", "topic": "Politique & Régulation", "url": "https://news.google.com/rss/search?q=site%3Alesechos.fr+politique+OR+regulation&hl=fr&gl=FR&ceid=FR%3Afr"},
+    {"media": "Les Échos", "topic": "Elections", "url": "https://news.google.com/rss/search?q=site%3Alesechos.fr+elections&hl=fr&gl=FR&ceid=FR%3Afr"},
 
     # --- LE FIGARO (Business, Politique & Géopolitique) ---
     {"media": "Le Figaro", "topic": "Économie & Entreprises", "url": "https://www.lefigaro.fr/rss/figaro_economie.xml"},
@@ -29,24 +31,23 @@ MATRICE_FRANCE = [
     {"media": "L'Opinion", "topic": "International & Géopolitique", "url": "https://www.lopinion.fr/international.rss"},
 
     # --- PRESSE ÉCONOMIQUE, BUSINESS & MAGAZINE ---
-    # URL La Tribune remplacée par une candidate à tester localement.
     {"media": "La Tribune", "topic": "Économie & Macro", "url": "https://www.latribune.fr/rss/homepage"},
-    {"media": "La Tribune", "topic": "Bourse & Finance", "url": "https://www.latribune.fr/rss/rubriques/bourse.xml"},
+    # L'ancien flux Bourse renvoie 404 : flux Google News filtré sur La Tribune.
+    {"media": "La Tribune", "topic": "Bourse & Finance", "url": "https://news.google.com/rss/search?q=site%3Alatribune.fr+bourse+OR+finance+OR+marches&hl=fr&gl=FR&ceid=FR%3Afr"},
     {"media": "Challenges", "topic": "Business & Entreprises", "url": "https://www.challenges.fr/rss.xml"},
-    # URL économie remplacée par une candidate à tester localement.
     {"media": "Challenges", "topic": "Économie & Macro", "url": "https://www.challenges.fr/category/rss/economie"},
     {"media": "L'Express", "topic": "Économie & Macro", "url": "https://www.lexpress.fr/rss/economie.xml"},
-    # URL originale conservée : aucune remplaçante suffisamment confirmée.
-    {"media": "Capital", "topic": "Finance & Entreprises", "url": "https://www.capital.fr/rss"},
-    {"media": "Le Point", "topic": "Économie & Politique", "url": "https://www.lepoint.fr/economie/rss.xml"},
+    # Flux Capital corrigé : endpoint Prismamedia documenté pour entreprises/marchés.
+    {"media": "Capital", "topic": "Finance & Entreprises", "url": "https://feed.prismamediadigital.com/v1/cap/rss?sources=capital,polemik,xerfi,capital-avec-agence-france-presse,capital-avec-aof,capital-avec-reuters,capital-avec-optimaretraite&categories=entreprises-marches"},
+    # Le flux direct renvoie 403 dans l'audit local : solution Google News.
+    {"media": "Le Point", "topic": "Économie & Politique", "url": "https://news.google.com/rss/search?q=site%3Alepoint.fr%2Feconomie+economie+OR+politique&hl=fr&gl=FR&ceid=FR%3Afr"},
 
     # --- BOURSE, FINANCE & INVESTISSEMENT ---
-    # Candidate BFM à tester ; le flux est orienté entreprises/économie.
     {"media": "BFM Business", "topic": "Bourse & Marchés", "url": "https://www.bfmtv.com/rss/economie/entreprises/"},
-    # URL conservée : aucune URL RSS de remplacement confirmée.
-    {"media": "Boursorama", "topic": "Marchés & Bourse", "url": "https://www.boursorama.com/rss/actualites/"},
-    # URL conservée : l'erreur observée concerne le certificat SSL Python,
-    # elle ne prouve pas que le flux est indisponible. Ne pas désactiver TLS.
+    # L'ancien flux Boursorama renvoie 404 : résultats de la rubrique Bourse via Google News.
+    {"media": "Boursorama", "topic": "Marchés & Bourse", "url": "https://news.google.com/rss/search?q=site%3Aboursorama.com%2Fbourse%2Factualites+marches+OR+bourse&hl=fr&gl=FR&ceid=FR%3Afr"},
+    # URL conservée : l'erreur est un problème de certificat local Python.
+    # Ne pas désactiver la vérification TLS pour corriger ce problème.
     {"media": "Bourse Direct", "topic": "Analyse Financière", "url": "https://www.boursedirect.fr/fr/actualites/rss"},
 
     # --- INDUSTRIE, TECH & INNOVATION ---
@@ -59,8 +60,10 @@ MATRICE_FRANCE = [
     # --- ANALYSES, REVUES STRATÉGIQUES & IDÉES ---
     {"media": "Courrier International", "topic": "Géopolitique & Regard Mondial", "url": "https://www.courrierinternational.com/feed/all/rss.xml"},
     {"media": "Le Monde Diplo", "topic": "Géopolitique & Stratégie", "url": "https://www.monde-diplomatique.fr/rss/"},
-    {"media": "Contrepoints", "topic": "Économie & Libéralisme", "url": "https://www.contrepoints.org/tag/economie/feed"},
-    {"media": "La Lettre Libérale", "topic": "Politique & Économie", "url": "https://lalettreliberale.fr/"},
+    # L'ancien /tag/economie/feed redirige vers une page HTML : flux de recherche filtré.
+    {"media": "Contrepoints", "topic": "Économie & Libéralisme", "url": "https://news.google.com/rss/search?q=site%3Acontrepoints.org+economie+OR+entreprise+OR+finance&hl=fr&gl=FR&ceid=FR%3Afr"},
+    # Pas de flux RSS natif confirmé : flux de recherche comme solution de repli.
+    {"media": "La Lettre Libérale", "topic": "Politique & Économie", "url": "https://news.google.com/rss/search?q=site%3Alalettreliberale.fr&hl=fr&gl=FR&ceid=FR%3Afr"},
     {"media": "Commentaire", "topic": "Idées & Géopolitique", "url": "https://www.commentaire.fr/", "fallback_web": "https://www.commentaire.fr/"},
     {"media": "Revue Conflits", "topic": "Géopolitique & Défense", "url": "https://www.revueconflits.com/feed/"}
 ]
@@ -69,7 +72,6 @@ MATRICE_FRANCE = [
 # =========================================================================
 # MATRICE DES SOURCES : ÉDITION INTERNATIONALE
 # =========================================================================
-
 MATRICE_INTERNATIONAL = [
     # --- FINANCIAL TIMES ---
     {"media": "Financial Times", "topic": "Markets & Finance", "url": "https://www.ft.com/markets?format=rss"},
@@ -82,22 +84,19 @@ MATRICE_INTERNATIONAL = [
     {"media": "Bloomberg", "topic": "Economics", "url": "https://feeds.bloomberg.com/economics/news.rss"},
     {"media": "Bloomberg", "topic": "Technology", "url": "https://feeds.bloomberg.com/technology/news.rss"},
 
-    # --- REUTERS ---
-    # Remplacement des anciens endpoints Reutersagency par des recherches
-    # Google News limitées au domaine Reuters. Ce ne sont pas des flux officiels
-    # Reuters ; leur contenu et leur disponibilité restent à vérifier.
-    {"media": "Reuters", "topic": "Markets & Business", "url": "https://news.google.com/rss/search?q=when:24h+site:reuters.com/business&ceid=US:en&hl=en-US&gl=US"},
-    {"media": "Reuters", "topic": "World & Geopolitics", "url": "https://news.google.com/rss/search?q=when:24h+site:reuters.com/world&ceid=US:en&hl=en-US&gl=US"},
-    {"media": "Reuters", "topic": "Tech & AI", "url": "https://news.google.com/rss/search?q=when:24h+site:reuters.com/technology&ceid=US:en&hl=en-US&gl=US"},
+    # --- REUTERS (Google News : Reuters a arrêté ses anciens flux RSS publics) ---
+    {"media": "Reuters", "topic": "Markets & Business", "url": "https://news.google.com/rss/search?q=when%3A24h+site%3Areuters.com%2Fbusiness&ceid=US%3Aen&hl=en-US&gl=US"},
+    {"media": "Reuters", "topic": "World & Geopolitics", "url": "https://news.google.com/rss/search?q=when%3A24h+site%3Areuters.com%2Fworld&ceid=US%3Aen&hl=en-US&gl=US"},
+    {"media": "Reuters", "topic": "Tech & AI", "url": "https://news.google.com/rss/search?q=when%3A24h+site%3Areuters.com%2Ftechnology&ceid=US%3Aen&hl=en-US&gl=US"},
 
     # --- THE ECONOMIST ---
-    {"media": "The Economist", "topic": "Business & Finance", "url": "https://www.economist.com/business-finance/rss.xml"},
+    # Business & Finance direct feed renvoie 403 : solution Google News filtrée.
+    {"media": "The Economist", "topic": "Business & Finance", "url": "https://news.google.com/rss/search?q=site%3Aeconomist.com%2Fbusiness-finance&ceid=US%3Aen&hl=en-US&gl=US"},
     {"media": "The Economist", "topic": "Economics", "url": "https://www.economist.com/finance-and-economics/rss.xml"},
     {"media": "The Economist", "topic": "Leaders & Politics", "url": "https://www.economist.com/leaders/rss.xml"},
 
     # --- WSJ & CNBC ---
     {"media": "WSJ", "topic": "Global Markets & Economy", "url": "https://feeds.a.dj.com/rss/WSJcomUSBusiness.xml"},
-    # Flux CNBC dédiés, en remplacement des anciennes URLs qui renvoyaient 0 article.
     {"media": "CNBC", "topic": "Finance & Business", "url": "https://www.cnbc.com/id/10000664/device/rss/rss.html"},
     {"media": "CNBC", "topic": "Tech & Innovation", "url": "https://www.cnbc.com/id/19854910/device/rss/rss.html"},
 
@@ -107,13 +106,14 @@ MATRICE_INTERNATIONAL = [
     {"media": "The Guardian", "topic": "Global Economy & Business", "url": "https://www.theguardian.com/business/rss"},
     {"media": "The Guardian", "topic": "Tech", "url": "https://www.theguardian.com/technology/rss"},
     {"media": "The Guardian", "topic": "World Politics", "url": "https://www.theguardian.com/world/rss"},
-    # URL business remplacée par une candidate à tester localement.
-    {"media": "The Independent", "topic": "Business", "url": "https://www.independent.co.uk/news/business/rss"},
-    {"media": "The Independent", "topic": "World News & Politics", "url": "https://www.independent.co.uk/news/world/rss"},
+    # Les URL Independent répondent avec un XML invalide depuis le collecteur : repli Google News.
+    {"media": "The Independent", "topic": "Business", "url": "https://news.google.com/rss/search?q=site%3Aindependent.co.uk%2Fnews%2Fbusiness&ceid=GB%3Aen&hl=en-GB&gl=GB"},
+    {"media": "The Independent", "topic": "World News & Politics", "url": "https://news.google.com/rss/search?q=site%3Aindependent.co.uk%2Fnews%2Fworld&ceid=GB%3Aen&hl=en-GB&gl=GB"},
 
     # --- INSTITUTIONS, RÉGULATION & MACRO MONDIALE ---
     {"media": "Politico Europe", "topic": "EU Politics & Policy", "url": "https://www.politico.eu/feed/"},
-    {"media": "Politico", "topic": "Tech Policy & Regulation", "url": "https://www.politico.com/rss/technology.xml"},
+    # Le flux Politico US renvoie 403 : solution de syndication Google News.
+    {"media": "Politico", "topic": "Tech Policy & Regulation", "url": "https://news.google.com/rss/search?q=site%3Apolitico.com%2Ftechnology+technology+OR+regulation&ceid=US%3Aen&hl=en-US&gl=US"},
     {"media": "Foreign Affairs", "topic": "Geopolitics & Strategy", "url": "https://www.foreignaffairs.com/rss.xml"},
     {"media": "Foreign Policy", "topic": "World Affairs & Defense", "url": "https://foreignpolicy.com/feed/"},
     {"media": "MarketWatch", "topic": "Top Stories & Markets", "url": "http://feeds.marketwatch.com/marketwatch/topstories/"},
@@ -128,6 +128,5 @@ MATRICE_INTERNATIONAL = [
     {"media": "Wired", "topic": "Tech Policy & AI", "url": "https://www.wired.com/feed/rss"},
     {"media": "VentureBeat", "topic": "AI & Enterprise Tech", "url": "https://venturebeat.com/feed/"},
     {"media": "Ars Technica", "topic": "Tech & Data Policy", "url": "https://feeds.arstechnica.com/arstechnica/index"},
-    # FeedBurner proposé en remplacement de l'ancien endpoint HBR en 404.
     {"media": "Harvard Business Review", "topic": "Strategy & Leadership", "url": "https://feeds.feedburner.com/harvardbusiness"}
 ]
