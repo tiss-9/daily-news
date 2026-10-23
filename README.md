@@ -43,14 +43,3 @@ Cette version reprend la structure HTML et la feuille de style Liquid Glass du p
 - La page Templates e-mail propose trois modèles HTML éditables et persistés en SQLite. Balises prises en charge dans les modèles : `{{ briefing_title }}`, `{{ briefing_date }}`, `{{ briefing_content }}`. L’aperçu utilise un contenu d’exemple ; l’intégration du template choisi dans le pipeline d’envoi réel reste une étape à raccorder au script d’e-mail.
 
 Avant d’activer l’envoi planifié, lancer manuellement `daily_briefing_script.py` et vérifier la configuration SMTP/API dans l’environnement local. Le contrôle RSS peut prendre plusieurs secondes selon le nombre de flux et les délais réseau.
-
-
-## Paramètres d’environnement et e-mail de test
-
-La page **Paramètres → Environnement & clés API** permet de configurer les clés IA, le compte SMTP, les paramètres réseau et l’adresse de réception des tests. Les secrets déjà configurés ne sont jamais renvoyés au navigateur ; un champ secret vide conserve la valeur existante. Le fichier `.env` reste local et ne doit pas être partagé.
-
-Dans **Templates e-mail**, sélectionne un modèle puis utilise **Envoyer le mail test**. Le test utilise du contenu Lorem ipsum et des images distantes de démonstration (`placehold.co`). Il envoie uniquement à `TEST_EMAIL_TO`, jamais aux listes de destinataires de la newsletter.
-
-Variables proposées : `LLM_PROVIDER`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `ANTHROPIC_API_KEY`, `EMAIL_SENDER`, `EMAIL_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USE_SSL`, `SMTP_USE_TLS`, `TEST_EMAIL_TO`, `REQUEST_TIMEOUT`, `MAX_ARTICLES`, `SUMMARY_MAX_TOKENS`. Les destinataires de newsletter restent volontairement hors de cette page.
-
-Les variables SMTP sont maintenant utilisées aussi par le script principal. Pour Gmail, un mot de passe d’application est généralement requis. Le service doit pouvoir joindre le serveur SMTP et les images de démonstration seront chargées par le client mail depuis Internet.

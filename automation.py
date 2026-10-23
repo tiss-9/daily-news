@@ -3,13 +3,16 @@ import json, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 import source_store as store
 DEFAULT_TEMPLATES=[
+{'id':'classic','name':'Classic — The Daily Briefing','description':'Template éditorial historique : fond ivoire, titre serif, séparateurs fins et largeur 730 px. Le contenu JSON est injecté dans {{ briefing_content }}.','html':'<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{{ briefing_title }}</title>\n<style type="text/css">body,table,td,p,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}table{border-collapse:collapse!important}body{margin:0!important;padding:0!important;width:100%!important;background:#fcf5eb;font-family:Arial,sans-serif;color:#291f13}.wrapper{width:730px;max-width:730px}@media only screen and (max-width:599px){.wrapper{width:100%!important;max-width:100%!important}.side{width:15px!important}.pad{padding-left:15px!important;padding-right:15px!important}}</style></head>\n<body style="margin:0;padding:0;background:#fcf5eb;color:#291f13;font-family:Arial,sans-serif"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#fcf5eb"><tr><td align="center"><table role="presentation" class="wrapper" width="730" cellspacing="0" cellpadding="0" bgcolor="#fcf5eb" style="width:730px;max-width:730px">\n<tr><td align="center" style="padding:50px 20px 25px"><div style="font-family:Georgia,\'Times New Roman\',serif;font-size:40px;line-height:1.15;color:#291f13;text-transform:uppercase;letter-spacing:1px">THE DAILY BRIEFING</div><div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#786855;margin-top:12px">{{ briefing_date }}</div></td></tr>\n<tr><td class="pad" style="padding:0 60px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td height="1" bgcolor="#291f13"></td></tr><tr><td align="center" style="padding:15px 10px;font-size:14px;line-height:1.5;letter-spacing:1.2px;text-transform:uppercase;color:#554330">{{ briefing_title }}</td></tr><tr><td height="1" bgcolor="#291f13"></td></tr></table></td></tr>\n<tr><td style="padding:30px 0 10px">{{ briefing_content }}</td></tr>\n<tr><td align="center" style="padding:35px 60px 40px;border-top:1px solid #291f13;font-size:13px;line-height:1.6;color:#786855;text-align:center">Cet e-mail est généré automatiquement, mais tu peux y répondre pour commenter l’actualité et suggérer des améliorations.<br><strong style="display:inline-block;margin-top:8px;color:#554330">— The Daily Briefing</strong></td></tr>\n</table></td></tr></table></body></html>'},
 {'id':'brief-clean','name':'Briefing essentiel','description':'Sobre et compatible avec la plupart des clients mail.','html':'<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#172033"><h1>{{ briefing_title }}</h1><p>{{ briefing_date }}</p><hr><div>{{ briefing_content }}</div><p style="color:#687386;font-size:12px">The Daily Briefing</p></div>'},
 {'id':'brief-dark','name':'Éditorial sombre','description':'Un rendu éditorial contrasté.','html':'<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;background:#101827;color:#eef4ff;padding:28px"><p style="color:#65d8ff;letter-spacing:2px">THE DAILY BRIEFING</p><h1>{{ briefing_title }}</h1><p>{{ briefing_date }}</p><div>{{ briefing_content }}</div></div>'},
 {'id':'brief-minimal','name':'Minimal','description':'Texte compact, priorité au contenu.','html':'<main style="font:16px/1.6 Arial,sans-serif;max-width:640px;margin:auto"><h2>{{ briefing_title }}</h2><small>{{ briefing_date }}</small><section>{{ briefing_content }}</section></main>'}]
 def init():
  store.initialize_db()
  with store._db_session() as c:
-  c.executescript('''CREATE TABLE IF NOT EXISTS app_settings(key TEXT PRIMARY KEY,value TEXT NOT NULL); CREATE TABLE IF NOT EXISTS email_templates(id TEXT PRIMARY KEY,name TEXT NOT NULL,description TEXT NOT NULL DEFAULT '',html TEXT NOT NULL,updated_at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS rss_checks(link_id INTEGER PRIMARY KEY,checked_at TEXT NOT NULL,result TEXT,http_status INTEGER,message TEXT NOT NULL,valid INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS rss_check_runs(id INTEGER PRIMARY KEY AUTOINCREMENT,started_at TEXT NOT NULL,finished_at TEXT,checked INTEGER NOT NULL DEFAULT 0,summary_json TEXT NOT NULL DEFAULT '{}');''')
+  c.executescript('''CREATE TABLE IF NOT EXISTS app_settings(key TEXT PRIMARY KEY,value TEXT NOT NULL); CREATE TABLE IF NOT EXISTS email_templates(id TEXT PRIMARY KEY,name TEXT NOT NULL,description TEXT NOT NULL DEFAULT '',html TEXT NOT NULL,updated_at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS rss_checks(link_id INTEGER PRIMARY KEY,checked_at TEXT NOT NULL,result TEXT,http_status INTEGER,message TEXT NOT NULL,valid INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS rss_check_runs(id INTEGER PRIMARY KEY AUTOINCREMENT,started_at TEXT NOT NULL,finished_at TEXT,checked INTEGER NOT NULL DEFAULT 0,summary_json TEXT NOT NULL DEFAULT '{}'); CREATE TABLE IF NOT EXISTS campaigns(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL UNIQUE,edition TEXT NOT NULL DEFAULT 'France',template_id TEXT NOT NULL DEFAULT 'classic',frequency TEXT NOT NULL DEFAULT 'daily',send_time TEXT NOT NULL DEFAULT '08:00',weekdays TEXT NOT NULL DEFAULT '[]',recipients TEXT NOT NULL DEFAULT '',media_ids TEXT NOT NULL DEFAULT '[]',link_ids TEXT NOT NULL DEFAULT '[]',enabled INTEGER NOT NULL DEFAULT 0,last_run TEXT,last_status TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);''')
+  cols={row['name'] for row in c.execute('PRAGMA table_info(campaigns)')}
+  if 'sent_count' not in cols: c.execute('ALTER TABLE campaigns ADD COLUMN sent_count INTEGER NOT NULL DEFAULT 0')
   c.execute("INSERT OR IGNORE INTO app_settings VALUES('schedule_enabled','false')"); c.execute("INSERT OR IGNORE INTO app_settings VALUES('schedule_time','08:00')")
   for t in DEFAULT_TEMPLATES: c.execute('INSERT OR IGNORE INTO email_templates VALUES(?,?,?,?,?)',(t['id'],t['name'],t['description'],t['html'],datetime.now(timezone.utc).isoformat()))
 def settings():
@@ -46,11 +49,7 @@ def run_rss_check():
  init(); links=[l for m in store.get_media() for l in m['links']]; started=datetime.now(timezone.utc).isoformat(); results=[]
  for link in links:
   x=check_feed(link);results.append(x)
-  # Le statut métier du lien reflète le dernier diagnostic : seul un flux XML valide est validé.
-  with store._db_session() as c:
-   c.execute('INSERT INTO rss_checks VALUES(?,?,?,?,?,?) ON CONFLICT(link_id) DO UPDATE SET checked_at=excluded.checked_at,result=excluded.result,http_status=excluded.http_status,message=excluded.message,valid=excluded.valid',(x['link_id'],x['checked_at'],x['result'],x['http_status'],x['message'],int(x['valid'])))
-   c.execute('UPDATE links SET status=? WHERE id=?',('Validée' if x['valid'] else 'À vérifier',x['link_id']))
-   c.execute("UPDATE media SET status=CASE WHEN EXISTS(SELECT 1 FROM links WHERE media_id=media.id) AND NOT EXISTS(SELECT 1 FROM links WHERE media_id=media.id AND status != 'Validée') THEN 'Validée' ELSE 'À vérifier' END WHERE id=(SELECT media_id FROM links WHERE id=?)",(x['link_id'],))
+  with store._db_session() as c:c.execute('INSERT INTO rss_checks VALUES(?,?,?,?,?,?) ON CONFLICT(link_id) DO UPDATE SET checked_at=excluded.checked_at,result=excluded.result,http_status=excluded.http_status,message=excluded.message,valid=excluded.valid',(x['link_id'],x['checked_at'],x['result'],x['http_status'],x['message'],int(x['valid'])))
  summary={}
  for x in results:summary[x['result']]=summary.get(x['result'],0)+1
  with store._db_session() as c:c.execute('INSERT INTO rss_check_runs(started_at,finished_at,checked,summary_json) VALUES(?,?,?,?)',(started,datetime.now(timezone.utc).isoformat(),len(results),json.dumps(summary)))
@@ -59,90 +58,35 @@ def check_history():
  init()
  with store._db_session() as c:return {r['link_id']:dict(r) for r in c.execute('SELECT * FROM rss_checks')}
 
-import os, smtplib, ssl, re
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
-from pathlib import Path
-ENV_PATH = Path(__file__).resolve().parent / ".env"
-ENV_FIELDS = {
- "LLM_PROVIDER": ("Fournisseur IA", "text", "gemini"),
- "GEMINI_API_KEY": ("Clé API Gemini", "secret", ""),
- "GEMINI_MODEL": ("Modèle Gemini", "text", "gemini-flash-latest"),
- "ANTHROPIC_API_KEY": ("Clé API Anthropic", "secret", ""),
- "EMAIL_SENDER": ("Adresse expéditeur", "email", ""),
- "EMAIL_PASSWORD": ("Mot de passe / clé SMTP", "secret", ""),
- "SMTP_HOST": ("Serveur SMTP", "text", "smtp.gmail.com"),
- "SMTP_PORT": ("Port SMTP", "number", "587"),
- "SMTP_USE_SSL": ("SSL SMTP direct", "boolean", "false"),
- "SMTP_USE_TLS": ("STARTTLS SMTP", "boolean", "true"),
- "TEST_EMAIL_TO": ("Adresse de réception des tests", "email", ""),
- "REQUEST_TIMEOUT": ("Délai réseau (secondes)", "number", "20"),
-}
-def read_env_file():
-    values={}
-    if ENV_PATH.exists():
-        for line in ENV_PATH.read_text(encoding="utf-8").splitlines():
-            line=line.strip()
-            if not line or line.startswith("#") or "=" not in line: continue
-            k,v=line.split("=",1); values[k.strip()]=v.strip().strip('"').strip("'")
-    return values
-def public_env():
-    vals=read_env_file()
-    result=[]
-    for key,(label,kind,default) in ENV_FIELDS.items():
-        val=vals.get(key, os.getenv(key, default))
-        result.append({"key":key,"label":label,"type":kind,"configured":bool(val),"value":("" if kind=="secret" else val)})
-    return result
-def save_env(values):
-    current=read_env_file()
-    for key,value in values.items():
-        if key not in ENV_FIELDS: raise ValueError("Variable non autorisée : "+key)
-        if ENV_FIELDS[key][1]=="secret" and value=="": continue
-        current[key]=str(value).strip()
-    # Preserve unrelated variables, rewrite known keys in place and append missing ones.
-    lines=[]; seen=set()
-    if ENV_PATH.exists():
-        for line in ENV_PATH.read_text(encoding="utf-8").splitlines():
-            if "=" in line and not line.lstrip().startswith("#"):
-                k=line.split("=",1)[0].strip()
-                if k in current:
-                    lines.append(f'{k}="{current[k].replace(chr(34), chr(92)+chr(34))}"'); seen.add(k)
-                else: lines.append(line)
-            else: lines.append(line)
-    for k,v in current.items():
-        if k not in seen: lines.append(f'{k}="{v.replace(chr(34), chr(92)+chr(34))}"')
-    ENV_PATH.write_text("\n".join(lines)+"\n",encoding="utf-8")
-    # Update this process too; script subprocesses load .env independently.
-    for k,v in values.items():
-        if k in ENV_FIELDS and not (ENV_FIELDS[k][1]=="secret" and v==""):
-            os.environ[k]=str(v).strip()
-def render_template(html, title, date, content):
-    replacements={"briefing_title":title,"briefing_date":date,"briefing_content":content}
-    for key,val in replacements.items(): html=html.replace("{{ "+key+" }}",val).replace("{{"+key+"}}",val)
-    return html
-def send_test_email(template_id):
-    from email.utils import formataddr
-    import html as htmlmod
-    cfg=read_env_file()
-    sender=cfg.get("EMAIL_SENDER",""); password=cfg.get("EMAIL_PASSWORD","")
-    recipient=cfg.get("TEST_EMAIL_TO","")
-    if not sender or not password: raise ValueError("Configure EMAIL_SENDER et EMAIL_PASSWORD dans Paramètres.")
-    if not recipient: raise ValueError("Renseigne TEST_EMAIL_TO dans Paramètres.")
-    all_templates=templates()
-    t=next((x for x in all_templates if x["id"]==template_id),None)
-    if not t: raise ValueError("Template introuvable.")
-    lorem="""<h2>À la une</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor.</p><p><img src="https://placehold.co/640x240/png?text=The+Daily+Briefing" alt="Image de démonstration" width="640" style="max-width:100%;height:auto;border-radius:12px"></p><h2>Économie</h2><p>Curabitur ligula sapien, tincidunt non, euismod vitae, posuere imperdiet, leo. Maecenas malesuada. Praesent congue erat at massa.</p><p><img src="https://placehold.co/640x180/jpg?text=Placeholder+image" alt="Illustration de démonstration" width="640" style="max-width:100%;height:auto;border-radius:12px"></p><p>Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi.</p>"""
-    html=render_template(t["html"],"Votre briefing de test",datetime.now().strftime("%d/%m/%Y"),lorem)
-    msg=MIMEMultipart("alternative"); msg["Subject"]="[TEST] The Daily Briefing — aperçu template"; msg["From"]=sender; msg["To"]=recipient
-    msg.attach(MIMEText("Ceci est un e-mail de test de The Daily Briefing.", "plain","utf-8"))
-    msg.attach(MIMEText(html,"html","utf-8"))
-    host=cfg.get("SMTP_HOST","smtp.gmail.com"); port=int(cfg.get("SMTP_PORT","587"))
-    if cfg.get("SMTP_USE_SSL","false").lower()=="true":
-        with smtplib.SMTP_SSL(host,port,timeout=20,context=ssl.create_default_context()) as server:
-            server.login(sender,password); server.send_message(msg)
-    else:
-        with smtplib.SMTP(host,port,timeout=20) as server:
-            server.ehlo()
-            if cfg.get("SMTP_USE_TLS","true").lower()=="true": server.starttls(context=ssl.create_default_context()); server.ehlo()
-            server.login(sender,password); server.send_message(msg)
-    return {"ok":True,"recipient":recipient,"template":t["name"]}
+
+def campaigns():
+ init()
+ with store._db_session() as c:
+  rows=[dict(r) for r in c.execute('SELECT * FROM campaigns ORDER BY name')]
+ for r in rows:
+  for k in ('weekdays','media_ids','link_ids'):
+   try:r[k]=json.loads(r[k])
+   except Exception:r[k]=[]
+  r['enabled']=bool(r['enabled'])
+ return rows
+
+def save_campaign(data, campaign_id=None):
+ init()
+ now=datetime.now(timezone.utc).isoformat()
+ vals=(data['name'].strip(),data.get('edition','France'),data.get('template_id','classic'),data.get('frequency','daily'),data.get('send_time','08:00'),json.dumps(data.get('weekdays',[])),data.get('recipients','').strip(),json.dumps(data.get('media_ids',[])),json.dumps(data.get('link_ids',[])),int(bool(data.get('enabled'))),now)
+ with store._db_session() as c:
+  if campaign_id:
+   cur=c.execute('UPDATE campaigns SET name=?,edition=?,template_id=?,frequency=?,send_time=?,weekdays=?,recipients=?,media_ids=?,link_ids=?,enabled=?,updated_at=? WHERE id=?',(*vals,campaign_id))
+   if not cur.rowcount: raise ValueError('Automatisation introuvable.')
+  else:
+   c.execute('INSERT INTO campaigns(name,edition,template_id,frequency,send_time,weekdays,recipients,media_ids,link_ids,enabled,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(*vals[:-1],now,now))
+ return next(x for x in campaigns() if x['name']==data['name'].strip())
+
+def delete_campaign(campaign_id):
+ init()
+ with store._db_session() as c:
+  cur=c.execute('DELETE FROM campaigns WHERE id=?',(campaign_id,))
+  if not cur.rowcount: raise ValueError('Automatisation introuvable.')
+
+def mark_campaign_test(campaign_id, status):
+ with store._db_session() as c:c.execute('UPDATE campaigns SET last_run=?,last_status=? WHERE id=?',(datetime.now(timezone.utc).isoformat(),status,campaign_id))

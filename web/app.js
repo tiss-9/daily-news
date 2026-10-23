@@ -4,6 +4,9 @@ let allMedia = [];
 let stats = {};
 let expandedIds = new Set();
 let activePage = 'sources';
+let campaignItems = [];
+function campaignsForMedia(media){return campaignItems.filter(c=>(c.media_ids||[]).includes(media.id)||(c.link_ids||[]).some(id=>(media.links||[]).some(l=>l.id===id)));}
+function refreshAutomationFilter(){const el=$('#filter-automation');if(!el)return;const old=el.value;el.innerHTML='<option value="Toutes">Toutes les automatisations</option>'+campaignItems.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old;}
 const escapeHtml = (value='') => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const icon = (name) => {
   const paths = {
@@ -29,8 +32,7 @@ function toast(message, isError=false) {
 }
 function statusClass(status) { return status === 'Validée' ? 'status-valid' : 'status-pending'; }
 function updateStats() {
-  const scope = $('#stats-type').value;
-  const selected = allMedia.filter(m => scope === 'Toutes' || m.type === scope);
+  const selected = allMedia;
   const links = selected.flatMap(m => m.links || []);
   const verified = links.filter(l => l.status === 'Validée').length;
   const pending = links.length - verified;
@@ -45,16 +47,16 @@ function updateStats() {
   $('#verified-percent').textContent = `${percentVerified}%`;
   $('#pending-percent').textContent = `${percentPending}%`;
   $('#nav-count').textContent = allMedia.length;
-  $('#overview-france').textContent = stats.france ?? '—';
-  $('#overview-intl').textContent = stats.international ?? '—';
+  $('#overview-total-media').textContent = allMedia.length;
+  $('#overview-total-links').textContent = allMedia.reduce((n,m)=>n+(m.links||[]).length,0);
   $('#overview-pending-media').textContent = stats.media_pending ?? '—';
 }
 function filteredMedia() {
-  const type = $('#filter-type').value;
+  const automation = $('#filter-automation').value;
   const status = $('#filter-status').value;
   const search = $('#filter-search').value.trim().toLocaleLowerCase('fr');
   return allMedia.filter(m => {
-    if (type !== 'Tous' && m.type !== type) return false;
+    if (automation !== 'Toutes' && !campaignsForMedia(m).some(c=>String(c.id)===automation)) return false;
     if (status !== 'Tous' && m.status !== status) return false;
     if (search) {
       const haystack = [m.media, ...m.links.flatMap(l => [l.url, l.topic || ''])].join(' ').toLocaleLowerCase('fr');
@@ -78,15 +80,17 @@ function renderMedia(media) {
   const pending = media.links.filter(l => l.status !== 'Validée').length;
   const verified = media.links.length - pending;
   const summary = pending ? `${pending} lien${pending>1?'s':''} à vérifier` : `${verified} lien${verified>1?'s':''} vérifié${verified>1?'s':''}`;
-  const flag = media.type === 'France' ? '<span class="flag">●</span>' : '<span class="flag">◈</span>';
+  const assigned = campaignsForMedia(media).map(c=>c.name);
+  const assignmentLabel = assigned.length ? assigned.map(escapeHtml).join(' · ') : 'Aucune automatisation';
+  const flag = assigned.length ? '<span class="flag">✦</span>' : '<span class="flag">○</span>'; 
   return `<article class="media-card ${expanded?'expanded':''}" data-media-id="${media.id}">
     <div class="media-row">
       <button type="button" class="media-title toggle-media" aria-expanded="${expanded}">${icon('chevron')}<span class="media-name">${escapeHtml(media.media)}</span><span class="link-count">· ${media.links.length} lien${media.links.length>1?'s':''}</span></button>
-      <div class="media-type">${flag}${escapeHtml(media.type)}<small>${media.links.length} URL${media.links.length>1?'(s)':'(s)'}</small></div>
+      <div class="media-type">${flag}${assignmentLabel}<small>${media.links.length} URL${media.links.length>1?'(s)':'(s)'}</small></div>
       <div class="media-status"><span class="status-pill ${statusClass(media.status)}">${escapeHtml(media.status)}</span><span class="status-summary">${summary}</span></div>
       <div class="media-actions"><button type="button" class="button delete-media">${icon('trash')} Supprimer média</button></div>
     </div>
-    <div class="media-details"><div class="media-details-head">Type : ${escapeHtml(media.type)} <span>·</span> ${media.links.length} source(s) associée(s)</div>
+    <div class="media-details"><div class="media-details-head">Automatisations : ${assignmentLabel} <span>·</span> ${media.links.length} source(s) associée(s)</div>
       <div class="links-grid">${media.links.map(link=>renderLink(link,media)).join('')}</div>
       <form class="inline-add" data-media-id="${media.id}"><label>Nouvelle URL RSS / Atom<input name="url" type="url" required placeholder="https://…"></label><label>Rubrique (facultatif)<input name="topic" placeholder="Ex. Économie"></label><button class="button button-primary" type="submit">${icon('plus')} Ajouter au média</button></form>
     </div>
@@ -103,7 +107,7 @@ async function refresh() {
   try {
     const data = await api('/api/sources'); allMedia = data.media || []; stats = data.stats || {};
     $('#db-status').textContent = 'Connectée'; $('#db-status').style.color = '#25dba0';
-    updateStats(); renderMediaList();
+    updateStats(); renderMediaList(); if(typeof renderDashboardCampaigns==='function') renderDashboardCampaigns();
   } catch (error) {
     $('#db-status').textContent = 'Erreur de connexion'; $('#db-status').style.color = '#ff9cac';
     $('#media-list').innerHTML = `<div class="empty-state">Impossible de lire SQLite : ${escapeHtml(error.message)}. Vérifie que le serveur est lancé.</div>`;
@@ -120,23 +124,22 @@ function showPage(page) {
   $('#templates-page').classList.toggle('hidden', page !== 'templates');
   const titles = {sources:['Sources','Gérez vos médias et leurs sources. Vérifiez la fiabilité et suivez le statut de chaque lien.'],dashboard:['Tableau de bord','Une vue synthétique de tes sources, directement issue de la base SQLite.'],settings:['Paramètres','Sauvegardez ou restaurez vos sources RSS en toute sécurité.'],automation:['Automatisation','Configurez l’horaire et lancez les contrôles de fiabilité.'],templates:['Templates e-mail','Personnalisez le rendu HTML de vos briefings.']};
   $('#page-title').textContent = titles[page][0]; $('#page-subtitle').textContent = titles[page][1];
-  $('#head-actions').hidden = page === 'settings' || page === 'automation' || page === 'templates';
+  $('#head-actions').hidden = page === 'settings' || page === 'automation' || page === 'templates'; if(page==='automation' && typeof loadCampaigns==='function') loadCampaigns();
 }
 async function downloadBackup() {
   try { const response = await fetch('/api/backup'); if (!response.ok) {const d=await response.json().catch(()=>({}));throw new Error(d.detail||'Échec de la sauvegarde.');}
     const blob = await response.blob(); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='daily_briefing_sources_backup.db'; a.click(); URL.revokeObjectURL(url); toast('Sauvegarde SQLite téléchargée.');
   } catch(e) { toast(e.message,true); }
 }
-function resetFilters(){ $('#filter-type').value='Tous';$('#filter-status').value='Tous';$('#filter-search').value='';$('#stats-type').value='Toutes';updateStats();renderMediaList(); }
+function resetFilters(){ $('#filter-automation').value='Toutes';$('#filter-status').value='Tous';$('#filter-search').value='';updateStats();renderMediaList(); }
 $$('.nav-item').forEach(btn=>btn.addEventListener('click',()=>showPage(btn.dataset.page)));
-['filter-type','filter-status','filter-search'].forEach(id=>$('#'+id).addEventListener(id==='filter-search'?'input':'change',renderMediaList));
-$('#stats-type').addEventListener('change',updateStats);
+['filter-automation','filter-status','filter-search'].forEach(id=>$('#'+id).addEventListener(id==='filter-search'?'input':'change',renderMediaList));
 $('#reset-filters').addEventListener('click',resetFilters);
 $('#open-add').addEventListener('click',()=>$('#add-dialog').showModal());
 $$('[data-close]').forEach(btn=>btn.addEventListener('click',()=>$('#'+btn.dataset.close).close()));
 $('#backup-top').addEventListener('click',downloadBackup); $('#backup-button').addEventListener('click',downloadBackup);
 $('#add-form').addEventListener('submit',async e=>{e.preventDefault();const btn=$('button[type="submit"]',e.currentTarget);btn.disabled=true;
-  try {const result=await api('/api/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:$('#add-url').value,source_type:$('#add-type').value,media:$('#add-media').value,topic:$('#add-topic').value})});$('#add-dialog').close();e.currentTarget.reset();await refresh();toast(`Lien ajouté à ${result.media} · statut initial : À vérifier.`);}
+  try {const result=await api('/api/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:$('#add-url').value,source_type:'France',media:$('#add-media').value,topic:$('#add-topic').value})});$('#add-dialog').close();e.currentTarget.reset();await refresh();toast(`Lien ajouté à ${result.media} · statut initial : À vérifier.`);}
   catch(err){toast(err.message,true)}finally{btn.disabled=false;}
 });
 $('#media-list').addEventListener('click',async e=>{
@@ -166,72 +169,57 @@ $('#restore-button').addEventListener('click',async()=>{const file=$('#restore-f
 });
 
 async function runRssCheck(){
- const buttons=[$('#check-rss'),$('#check-rss-settings')].filter(Boolean);
- buttons.forEach(b=>{b.disabled=true;b.dataset.originalLabel=b.textContent;b.textContent='Contrôle en cours…'});
- const status=$('#rss-last-run'), resultsBox=$('#rss-check-results');
- if(resultsBox) resultsBox.innerHTML='<div class="rss-progress-wrap"><p class="rss-check-loading">Contrôle des flux en cours… Les statuts seront actualisés à la fin.</p><div class="rss-progress-track" role="progressbar" aria-label="Diagnostic RSS en cours"><i></i></div></div>';
+ const buttons=[$('#check-rss'),$('#check-rss-settings')].filter(Boolean);const originalLabels=buttons.map(b=>b.textContent);buttons.forEach(b=>{b.disabled=true;b.textContent='Contrôle en cours…'});
+ const wrap=$('#rss-progress-wrap');wrap?.classList.remove('hidden');
  try{
-  const r=await api('/api/rss/check',{method:'POST'});
-  const summary=r.summary||{};
-  if(status) status.textContent=`Terminé le ${new Date(r.finished_at||Date.now()).toLocaleString('fr-FR')} · ${r.checked??(r.results||[]).length} flux contrôlés · ${summary.ok||0} accessibles`;
-  const labels={ok:'Accessible',http_error:'Erreur HTTP',invalid_feed:'XML invalide',timeout:'Délai dépassé',network_error:'Erreur réseau'};
-  const rows=(r.results||[]).map(item=>`<div class="rss-result-row"><span class="rss-result-status ${item.valid?'is-ok':'is-error'}">${item.valid?'✓':'!' } ${escapeHtml(labels[item.result]||item.result||'Inconnu')}</span><span class="rss-result-message">${escapeHtml(item.message||'Aucun détail')}</span><span class="rss-result-code">${item.http_status?`HTTP ${item.http_status}`:''}</span></div>`).join('');
-  if(resultsBox) resultsBox.innerHTML=`<div class="rss-result-summary"><strong>${r.checked??(r.results||[]).length} flux contrôlés</strong><span>${summary.ok||0} valides</span><span>${Object.entries(summary).filter(([k])=>k!=='ok').reduce((n,[,v])=>n+v,0)} à examiner</span></div><details class="rss-report-details"><summary>Afficher / masquer le rapport détaillé (${(r.results||[]).length} liens)</summary><div class="rss-report-rows">${rows||'<p>Aucun flux RSS trouvé dans la base.</p>'}</div></details>`;
-  await refresh();
-  toast(`Contrôle terminé : ${summary.ok||0}/${r.checked||0} flux valides.`);
- }catch(e){if(status)status.textContent='Le contrôle a échoué.';if(resultsBox)resultsBox.innerHTML=`<p class="rss-check-error">Impossible de terminer le diagnostic : ${escapeHtml(e.message||'Erreur inconnue')}. Vérifie que le serveur est lancé et consulte son terminal pour le détail.</p>`;toast(e.message,true)}
- finally{buttons.forEach(b=>{b.disabled=false;b.textContent=b.dataset.originalLabel||'Lancer un contrôle complet';delete b.dataset.originalLabel})}
+   await api('/api/rss/check',{method:'POST'});
+   let state;
+   do {
+     await new Promise(resolve=>setTimeout(resolve,700));
+     state=await api('/api/rss/check-progress');
+     const total=Number(state.total||0), completed=Number(state.completed||0), pct=total?Math.round(completed/total*100):0;
+     $('#rss-progress-label').textContent=state.running?'Vérification des flux RSS…':(state.error?'Contrôle interrompu':'Contrôle terminé');
+     $('#rss-progress-count').textContent=`${completed} / ${total}`;
+     $('#rss-progress-bar').style.width=`${pct}%`;
+     $('#rss-progress-detail').textContent=total?`${pct}% · ${Math.max(0,total-completed)} source(s) restante(s). Les statuts sont synchronisés avec la liste et le tableau de bord.`:'Préparation de la liste des flux…';
+     await refresh();
+   } while(state.running);
+   if(state.error)throw new Error(state.error);
+   const summary=state.summary||{};
+   $('#rss-last-run').textContent=`Dernier contrôle : ${state.finished_at?new Date(state.finished_at).toLocaleString('fr-FR'):'—'} · ${state.completed} flux vérifiés · ${summary.ok||0} accessibles`;
+   await refresh();toast(`Contrôle terminé : ${summary.ok||0}/${state.completed} flux accessibles.`);
+ }catch(e){toast(e.message,true)}finally{buttons.forEach((b,i)=>{b.disabled=false;b.textContent=originalLabels[i]});}
 }
 $('#check-rss')?.addEventListener('click',runRssCheck);$('#check-rss-settings')?.addEventListener('click',runRssCheck);
-async function loadSchedule(){try{const s=await api('/api/settings');$('#schedule-enabled').checked=s.schedule_enabled==='true';$('#schedule-time').value=s.schedule_time||'08:00';$('#schedule-note').textContent='Configuration enregistrée côté backend.'}catch(e){$('#schedule-note').textContent=e.message}}
-$('#schedule-form')?.addEventListener('submit',async e=>{e.preventDefault();try{const r=await api('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({schedule_enabled:$('#schedule-enabled').checked,schedule_time:$('#schedule-time').value})});$('#schedule-note').textContent=r.note;toast('Horaire enregistré.')}catch(err){toast(err.message,true)}});
 let emailTemplates=[];
 async function loadTemplates(){try{const d=await api('/api/templates');emailTemplates=d.templates||[];$('#template-select').innerHTML=emailTemplates.map(t=>`<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join('');if(emailTemplates.length)fillTemplate(emailTemplates[0].id)}catch(e){toast(e.message,true)}}
 function fillTemplate(id){const t=emailTemplates.find(x=>x.id===id);if(!t)return;$('#template-name').value=t.name;$('#template-description').value=t.description||'';$('#template-html').value=t.html;$('#template-preview-box').classList.add('hidden')}
 $('#template-select')?.addEventListener('change',e=>fillTemplate(e.target.value));
 $('#template-save')?.addEventListener('click',async()=>{const id=$('#template-select').value;if(!id)return;const payload={id,name:$('#template-name').value.trim(),description:$('#template-description').value.trim(),html:$('#template-html').value};try{await api(`/api/templates/${encodeURIComponent(id)}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});await loadTemplates();$('#template-select').value=id;fillTemplate(id);toast('Template enregistré.')}catch(e){toast(e.message,true)}});
 $('#template-preview')?.addEventListener('click',()=>{const sample=$('#template-html').value.replaceAll('{{ briefing_title }}','Votre briefing quotidien').replaceAll('{{ briefing_date }}',new Date().toLocaleDateString('fr-FR')).replaceAll('{{ briefing_content }}','<h2>À retenir</h2><p>Exemple de contenu du briefing pour prévisualiser le rendu.</p>');const box=$('#template-preview-box');box.innerHTML=sample;box.classList.remove('hidden')});
-loadSchedule();loadTemplates();
+
+function campaignPayloadFromForm(){
+ const checkedMedia=[...document.querySelectorAll('.campaign-media-check:checked')].map(x=>Number(x.value));
+ const checkedLinks=[...document.querySelectorAll('.campaign-link-check:checked')].map(x=>Number(x.value));
+ const weekdays=[...document.querySelectorAll('#campaign-weekdays input:checked')].map(x=>Number(x.value));
+ return {name:$('#campaign-name').value.trim(),template_id:$('#campaign-template').value,frequency:$('#campaign-frequency').value,send_time:$('#campaign-time').value,weekdays,recipients:$('#campaign-recipients').value,media_ids:checkedMedia,link_ids:checkedLinks,enabled:$('#campaign-enabled').checked};
+}
+function campaignCard(c){const mediaCount=(c.media_ids||[]).length,linkCount=(c.link_ids||[]).length;const status=c.last_status||'Aucun test effectué';return `<article class="campaign-card glass"><div class="campaign-card-head"><div class="campaign-icon">✦</div><div><h3>${escapeHtml(c.name)}</h3><div class="campaign-card-sub">${escapeHtml((emailTemplates.find(t=>t.id===c.template_id)||{}).name||c.template_id)}</div></div><span class="campaign-state ${c.enabled?'enabled':''}">${c.enabled?'Activée':'Désactivée'}</span></div><div class="campaign-meta"><div><span>Fréquence</span><strong>${({daily:'Tous les jours',weekdays:'Jours ouvrés',weekly:'Chaque semaine',custom:'Jours choisis'})[c.frequency]||c.frequency}</strong></div><div><span>Heure</span><strong>${escapeHtml(c.send_time)}</strong></div><div><span>Sources sélectionnées</span><strong>${mediaCount} média(s) · ${linkCount} lien(s)</strong></div><div><span>Destinataires</span><strong>${(c.recipients||'').split(',').filter(x=>x.trim()).length||0}</strong></div></div><div class="campaign-last-status">${escapeHtml(status)}</div><div class="campaign-actions"><button class="button button-secondary campaign-edit" data-id="${c.id}">Configurer</button><button class="button button-primary campaign-test" data-id="${c.id}">▶ Tester</button><button class="button button-ghost campaign-delete" data-id="${c.id}" aria-label="Supprimer">Supprimer</button></div></article>`}
+async function loadCampaigns(){try{const d=await api('/api/campaigns');campaignItems=d.campaigns||[];refreshAutomationFilter();renderMediaList();$('#campaign-grid').innerHTML=campaignItems.length?campaignItems.map(campaignCard).join(''):'<div class="settings-card glass"><h2>Aucune automatisation</h2><p>Crée ta première campagne avec le bouton +.</p></div>';renderDashboardCampaigns();}catch(e){$('#campaign-grid').innerHTML=`<div class="settings-card glass">${escapeHtml(e.message)}</div>`}}
+function renderDashboardCampaigns(){const box=$('#dashboard-campaign-metrics');if(!box)return;box.innerHTML=campaignItems.length?campaignItems.map(c=>{const selectedMedia=new Set(c.media_ids||[]);const selectedLinks=new Set(c.link_ids||[]);const campaignLinks=allMedia.flatMap(m=>(m.links||[]).filter(l=>selectedLinks.has(l.id)||selectedMedia.has(m.id)));const mediaCount=allMedia.filter(m=>selectedMedia.has(m.id)||(m.links||[]).some(l=>selectedLinks.has(l.id))).length;const linkCount=campaignLinks.length;const verifiedCount=campaignLinks.filter(l=>l.status==='Validée').length;const verifiedPercent=linkCount?Math.round(verifiedCount/linkCount*100):0;const recipientCount=(c.recipients||'').split(',').filter(x=>x.trim()).length;return `<article class="campaign-card glass dashboard-campaign-card"><div class="campaign-card-head"><div class="campaign-icon">✦</div><div><h3>${escapeHtml(c.name)}</h3><div class="campaign-card-sub">${c.enabled?'Automatisation activée':'Automatisation désactivée'}</div></div><span class="campaign-state ${c.enabled?'enabled':''}">${c.enabled?'Activée':'Désactivée'}</span></div><div class="dashboard-campaign-stats"><div><span>Médias sources</span><strong>${mediaCount}</strong></div><div><span>Liens RSS</span><strong>${linkCount}</strong></div><div><span>Destinataires</span><strong>${recipientCount}</strong></div><div><span>Envois effectués</span><strong>${Number(c.sent_count||0)}</strong></div></div><div class="campaign-verification"><div class="campaign-verification-label"><span>Sources vérifiées par l’automatisation</span><strong>${verifiedPercent}% <small>(${verifiedCount}/${linkCount})</small></strong></div><div class="campaign-verification-track"><i style="width:${verifiedPercent}%"></i></div></div><div class="campaign-last-status">${escapeHtml(c.last_status||'Aucun envoi enregistré')}</div></article>`}).join(''):'<div class="settings-card glass"><h2>Aucune campagne</h2><p>Crée une automatisation pour afficher ses indicateurs ici.</p></div>'}
+function populateCampaignSources(campaign=null){const selectedMedia=new Set(campaign?.media_ids||[]),selectedLinks=new Set(campaign?.link_ids||[]);$('#campaign-sources').innerHTML=allMedia.map(m=>`<div class="campaign-source"><div class="campaign-source-head"><input class="campaign-media-check" type="checkbox" value="${m.id}" ${selectedMedia.has(m.id)?'checked':''} aria-label="Sélectionner le média"><span>${escapeHtml(m.media)} <small>· ${m.links.length} lien(s)</small></span><button class="source-expand" type="button" data-source="${m.id}">⌄</button></div><div class="campaign-link-options hidden" data-options="${m.id}">${m.links.map(l=>`<label class="campaign-link-option"><input class="campaign-link-check" type="checkbox" value="${l.id}" ${selectedLinks.has(l.id)?'checked':''}><span>${escapeHtml(l.topic||l.url)}<br><small>${escapeHtml(l.url)}</small></span></label>`).join('')}</div></div>`).join('')||'<p>Aucun média disponible.</p>';}
+function openCampaign(c=null){$('#campaign-form').reset();$('#campaign-id').value=c?.id||'';$('#campaign-dialog-title').textContent=c?'Configurer '+c.name:'Nouvelle automatisation';$('#campaign-name').value=c?.name||'';$('#campaign-template').innerHTML=emailTemplates.map(t=>`<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join('');$('#campaign-template').value=c?.template_id||emailTemplates[0]?.id||'classic';$('#campaign-frequency').value=c?.frequency||'daily';$('#campaign-time').value=c?.send_time||'08:00';$('#campaign-recipients').value=c?.recipients||'';$('#campaign-enabled').checked=!!c?.enabled;$('#campaign-weekdays').classList.toggle('hidden',!['custom','weekly'].includes($('#campaign-frequency').value));$('#campaign-weekdays').querySelectorAll('input').forEach(x=>x.checked=(c?.weekdays||[]).includes(Number(x.value)));populateCampaignSources(c);$('#campaign-note').textContent='';$('#campaign-dialog').showModal();}
+$('#campaign-create')?.addEventListener('click',()=>openCampaign());
+$('#campaign-frequency')?.addEventListener('change',e=>$('#campaign-weekdays').classList.toggle('hidden',!['custom','weekly'].includes(e.target.value)));
+$('#campaign-sources')?.addEventListener('click',e=>{const b=e.target.closest('.source-expand');if(!b)return;const box=$(`#campaign-sources [data-options="${b.dataset.source}"]`);box.classList.toggle('hidden');b.textContent=box.classList.contains('hidden')?'⌄':'⌃'});
+$('#campaign-form')?.addEventListener('submit',async e=>{e.preventDefault();const id=$('#campaign-id').value;const payload=campaignPayloadFromForm();try{const r=await api(id?`/api/campaigns/${id}`:'/api/campaigns',{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});$('#campaign-dialog').close();await loadCampaigns();toast('Automatisation enregistrée.');}catch(err){$('#campaign-note').textContent=err.message;toast(err.message,true)}});
+$('#campaign-grid')?.addEventListener('click',async e=>{const edit=e.target.closest('.campaign-edit'),test=e.target.closest('.campaign-test'),del=e.target.closest('.campaign-delete');if(edit){openCampaign(campaignItems.find(c=>c.id===Number(edit.dataset.id)));return}if(test){test.disabled=true;test.textContent='Test en cours…';try{const r=await api(`/api/campaigns/${test.dataset.id}/test`,{method:'POST'});toast(r.message);await loadCampaigns()}catch(err){toast(err.message,true);await loadCampaigns()}return}if(del&&confirm('Supprimer cette automatisation ?')){try{await api(`/api/campaigns/${del.dataset.id}`,{method:'DELETE'});await loadCampaigns();toast('Automatisation supprimée.')}catch(err){toast(err.message,true)}}});
+
+loadTemplates().then(()=>{loadCampaigns();});
 
 showPage('sources');refresh();
 
-async function loadEnvSettings(){
- try{
-  const data=await api('/api/env'); const box=$('#env-fields'); if(!box)return;
-  box.innerHTML=(data.fields||[]).map(f=>{
-   const type=f.type==='secret'?'password':(f.type==='boolean'?'checkbox':f.type);
-   const value=f.type==='boolean'?(f.value==='true'):(f.value||'');
-   const secret = f.type==='secret';
-   return `<label class="field env-field"><span>${escapeHtml(f.label)} <small>${escapeHtml(f.key)}</small></span><div class="env-input-wrap"><input data-env-key="${escapeHtml(f.key)}" type="${type}" ${f.type==='boolean'?(value?'checked':''):''} value="${f.type==='boolean'?'':escapeHtml(value)}" placeholder="${secret?(f.configured?'••••••••••••  (déjà configuré)':'À renseigner'):''}" ${secret?'autocomplete="new-password" spellcheck="false"':''}>${secret?'<button class="secret-toggle" type="button" aria-label="Afficher le secret" title="Afficher/masquer" data-secret-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>':''}</div></label>`;
-  }).join('');
- }catch(e){$('#env-note').textContent=e.message}
-}
-$('#env-fields')?.addEventListener('click',e=>{
- const button=e.target.closest('[data-secret-toggle]'); if(!button)return;
- const input=button.parentElement.querySelector('input[data-env-key]'); if(!input)return;
- input.type=input.type==='password'?'text':'password';
- button.setAttribute('aria-label',input.type==='password'?'Afficher le secret':'Masquer le secret');
- button.classList.toggle('is-visible',input.type==='text');
-});
-$('#env-form')?.addEventListener('submit',async e=>{
- e.preventDefault(); const values={};
- $('#env-fields').querySelectorAll('[data-env-key]').forEach(input=>{
-  const key=input.dataset.envKey;
-  if(input.type==='checkbox') values[key]=input.checked;
-  else if(input.value.trim()!=='' || input.type!=='password') values[key]=input.value.trim();
- });
- try{await api('/api/env',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({values})});$('#env-note').textContent='Variables enregistrées dans le fichier .env. Elles seront prises en compte par les prochains lancements du script.';toast('Environnement enregistré.');await loadEnvSettings();}
- catch(err){toast(err.message,true);$('#env-note').textContent=err.message}
-});
-async function loadTestTemplateOptions(){
- try{const d=await api('/api/templates');const select=$('#test-template-select');if(select)select.innerHTML=(d.templates||[]).map(t=>`<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join('');}
- catch(e){const r=$('#template-test-result');if(r)r.textContent=e.message}
-}
-$('#template-send-test')?.addEventListener('click',async()=>{
- const button=$('#template-send-test'), result=$('#template-test-result'), id=$('#test-template-select')?.value;
- if(!id)return;button.disabled=true;button.textContent='Envoi en cours…';result.textContent='Connexion au serveur SMTP…';
- try{const r=await api('/api/templates/test-email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({template_id:id})});result.textContent=`E-mail de test envoyé à ${r.recipient} avec le modèle « ${r.template} ».`;toast('E-mail de test envoyé.')}
- catch(e){result.textContent=e.message;toast(e.message,true)}
- finally{button.disabled=false;button.textContent='Envoyer le mail test'}
-});
-loadEnvSettings();loadTestTemplateOptions();
+// Configuration des variables d'environnement (les secrets ne sont jamais renvoyés au navigateur).
+async function loadEnvSettings(){const host=$('#env-fields');if(!host)return;try{const data=await api('/api/env');host.innerHTML=Object.entries(data.fields).map(([key,f])=>`<label class="field env-field"><span>${escapeHtml(f.label)} <small>${escapeHtml(key)}</small></span>${f.type==='boolean'?`<input type="checkbox" name="${key}" ${String(f.value).toLowerCase()==='true'?'checked':''}>`: `<input name="${key}" type="${f.type==='secret'?'password':f.type==='number'?'number':'text'}" value="${escapeHtml(f.value||'')}" placeholder="${f.type==='secret'?(f.configured?'Déjà configuré — vide pour conserver':'Saisir une clé'):'Valeur'}" ${f.type==='secret'?'autocomplete="new-password"':''}>`}</label>`).join('');}catch(e){host.textContent=e.message;}}
+$('#env-form')?.addEventListener('submit',async e=>{e.preventDefault();const values={};$('#env-fields').querySelectorAll('[name]').forEach(el=>values[el.name]=el.type==='checkbox'?el.checked:el.value);try{const r=await api('/api/env',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({values})});$('#env-note').textContent=r.message;toast('Environnement enregistré.');}catch(err){$('#env-note').textContent=err.message;toast(err.message,true)}});
+loadEnvSettings();
