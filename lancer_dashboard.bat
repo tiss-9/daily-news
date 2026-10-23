@@ -1,18 +1,20 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-if not exist ".venv\Scripts\python.exe" (
-  echo Creation de l'environnement Python local...
+if not exist .venv\Scripts\python.exe (
+  echo Creation de l'environnement Python...
   py -m venv .venv
   if errorlevel 1 goto error
 )
-call ".venv\Scripts\python.exe" -m pip install --upgrade pip
-call ".venv\Scripts\python.exe" -m pip install -r requirements-dashboard.txt
+call .venv\Scripts\activate.bat
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dashboard.txt
 if errorlevel 1 goto error
-call ".venv\Scripts\python.exe" -m streamlit run app.py
-if errorlevel 1 goto error
-goto end
-:error
-echo.
-echo Une erreur est survenue. Verifie que Python 3.10+ est installe et accessible avec la commande py.
+start "The Daily Briefing" http://127.0.0.1:8765
+python -m uvicorn server:app --host 127.0.0.1 --port 8765
 pause
-:end
+exit /b 0
+:error
+echo Une erreur est survenue pendant l'installation ou le lancement.
+pause
+exit /b 1

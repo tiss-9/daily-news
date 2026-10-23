@@ -934,7 +934,17 @@ def send_email(html_content, scope):
     log_print(f"Envoi de l'e-mail ({scope}) à {len(recipients)} destinataire(s)...")
 
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+        smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
+        smtp_port = int(os.getenv("SMTP_PORT", "587"))
+        smtp_use_ssl = os.getenv("SMTP_USE_SSL", "false").strip().lower() == "true"
+        smtp_use_tls = os.getenv("SMTP_USE_TLS", "true").strip().lower() == "true"
+        if smtp_use_ssl:
+            smtp_context = smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=30)
+        else:
+            smtp_context = smtplib.SMTP(smtp_host, smtp_port, timeout=30)
+        with smtp_context as server:
+            if not smtp_use_ssl and smtp_use_tls:
+                server.starttls()
             server.login(EMAIL_SENDER, EMAIL_PASSWORD)
             
             for recipient in recipients:

@@ -71,9 +71,17 @@ def get_media() -> list[dict[str, Any]]:
         output = []
         for m in media_rows:
             links = conn.execute("SELECT * FROM links WHERE media_id=? ORDER BY id", (m["id"],)).fetchall()
+            link_items = [dict(l) for l in links]
+            # Le statut du média est toujours dérivé des liens, jamais de media.status.
+            # Toute valeur différente de "Validée" compte comme non vérifiée.
+            media_status = (
+                "Validée"
+                if link_items and all(link.get("status") == "Validée" for link in link_items)
+                else "À vérifier"
+            )
             output.append({
-                "id": m["id"], "media": m["name"], "type": m["type"], "status": m["status"],
-                "links": [dict(l) for l in links],
+                "id": m["id"], "media": m["name"], "type": m["type"], "status": media_status,
+                "links": link_items,
             })
         return output
 
