@@ -1018,6 +1018,9 @@ def run_pipeline_for_scope(scope):
     pipeline_started = time.perf_counter()
     collect_started = time.perf_counter()
     raw_articles = collect_news(scope)
+    # Afficher le résumé après les avertissements RSS émis pendant la collecte France.
+    if scope == "FRANCE":
+        log_rss_audit_summary()
     log_print(f"Durée collecte {scope} : {time.perf_counter() - collect_started:.1f} s")
     if raw_articles:
         llm_started = time.perf_counter()
@@ -1051,6 +1054,5 @@ def run_pipeline_for_scope(scope):
         log_print(f"Aucun article collecté pour l'édition {scope}.")
 
 if __name__ == "__main__":
-    log_rss_audit_summary()
     run_pipeline_for_scope("FRANCE")
     run_pipeline_for_scope("INTERNATIONAL")
