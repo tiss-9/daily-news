@@ -90,9 +90,12 @@ function renderMedia(media) {
       <div class="media-status"><span class="status-pill ${statusClass(media.status)}">${escapeHtml(media.status)}</span><span class="status-summary">${summary}</span></div>
       <div class="media-actions"><button type="button" class="button delete-media">${icon('trash')} Supprimer média</button></div>
     </div>
-    <div class="media-details"><div class="media-details-head">Automatisations : ${assignmentLabel} <span>·</span> ${media.links.length} source(s) associée(s)</div>
-      <div class="links-grid">${media.links.map(link=>renderLink(link,media)).join('')}</div>
-      <form class="inline-add" data-media-id="${media.id}"><label>Nouvelle URL RSS / Atom<input name="url" type="url" required placeholder="https://…"></label><label>Rubrique (facultatif)<input name="topic" placeholder="Ex. Économie"></label><button class="button button-primary" type="submit">${icon('plus')} Ajouter au média</button></form>
+    <div class="media-details" aria-hidden="${!expanded}" ${expanded ? '' : 'inert'}>
+      <div class="media-details-inner">
+        <div class="media-details-head">Automatisations : ${assignmentLabel} <span>·</span> ${media.links.length} source(s) associée(s)</div>
+        <div class="links-grid">${media.links.map(link=>renderLink(link,media)).join('')}</div>
+        <form class="inline-add" data-media-id="${media.id}"><label>Nouvelle URL RSS / Atom<input name="url" type="url" required placeholder="https://…"></label><label>Rubrique (facultatif)<input name="topic" placeholder="Ex. Économie"></label><button class="button button-primary" type="submit">${icon('plus')} Ajouter au média</button></form>
+      </div>
     </div>
   </article>`;
 }
@@ -107,7 +110,7 @@ async function refresh() {
   try {
     const data = await api('/api/sources'); allMedia = data.media || []; stats = data.stats || {};
     $('#db-status').textContent = 'Connectée'; $('#db-status').style.color = '#25dba0';
-    updateStats(); renderMediaList(); if(typeof renderDashboardCampaigns==='function') renderDashboardCampaigns();
+    updateStats(); renderMediaList(); if(typeof renderDashboardCampaigns==='function') renderDashboardCampaigns(); if(typeof refreshCampaignSourceCounts==='function') refreshCampaignSourceCounts();
   } catch (error) {
     $('#db-status').textContent = 'Erreur de connexion'; $('#db-status').style.color = '#ff9cac';
     $('#media-list').innerHTML = `<div class="empty-state">Impossible de lire SQLite : ${escapeHtml(error.message)}. Vérifie que le serveur est lancé.</div>`;
@@ -143,7 +146,20 @@ $('#add-form').addEventListener('submit',async e=>{e.preventDefault();const btn=
   catch(err){toast(err.message,true)}finally{btn.disabled=false;}
 });
 $('#media-list').addEventListener('click',async e=>{
-  const toggle=e.target.closest('.toggle-media'); if(toggle){const card=toggle.closest('.media-card');const id=Number(card.dataset.mediaId);if(expandedIds.has(id))expandedIds.delete(id);else expandedIds.add(id);renderMediaList();return;}
+  const toggle=e.target.closest('.toggle-media');
+  if(toggle){
+    // Garder la carte dans le DOM : la hauteur peut ainsi s'animer sans saut.
+    const card=toggle.closest('.media-card');
+    const details=$('.media-details',card);
+    const id=Number(card.dataset.mediaId);
+    const expanded=!expandedIds.has(id);
+    if(expanded)expandedIds.add(id);else expandedIds.delete(id);
+    card.classList.toggle('expanded',expanded);
+    toggle.setAttribute('aria-expanded',String(expanded));
+    details.setAttribute('aria-hidden',String(!expanded));
+    details.inert=!expanded;
+    return;
+  }
   const save=e.target.closest('.save-link'); if(save){const editor=save.closest('.link-editor');const id=editor.dataset.linkId;save.disabled=true;
     try{await api(`/api/links/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:$('.link-url',editor).value,topic:$('.topic-input',editor).value})});await refresh();expandedIds.add(Number(editor.closest('.media-card').dataset.mediaId));renderMediaList();toast('Lien enregistré.');}
     catch(err){toast(err.message,true)}finally{save.disabled=false;}return;}
@@ -217,8 +233,57 @@ function campaignPayloadFromForm(){
   const weekdays=$$('#campaign-weekdays input:checked').map(x=>Number(x.value));
   return {name:$('#campaign-name').value.trim(),subtitle:$('#campaign-subtitle').value.trim(),template_id:$('#campaign-template').value,frequency:$('#campaign-frequency').value,send_time:$('#campaign-time').value,weekdays,recipients:$('#campaign-recipients').value,media_ids:checkedMedia,link_ids:checkedLinks,enabled:$('#campaign-enabled').checked};
 }
-function campaignCard(c){const mediaCount=(c.media_ids||[]).length,linkCount=(c.link_ids||[]).length;const status=c.last_status||'Aucun test effectué';return `<article class="campaign-card glass"><div class="campaign-card-head"><div class="campaign-icon">✦</div><div><h3>${escapeHtml(c.name)}</h3><div class="campaign-card-sub">${escapeHtml((emailTemplates.find(t=>t.id===c.template_id)||{}).name||c.template_id)}</div></div><span class="campaign-state ${c.enabled?'enabled':''}">${c.enabled?'Activée':'Désactivée'}</span></div><div class="campaign-meta"><div><span>Fréquence</span><strong>${({daily:'Tous les jours',weekdays:'Jours ouvrés',weekly:'Chaque semaine',custom:'Jours choisis'})[c.frequency]||c.frequency}</strong></div><div><span>Heure</span><strong>${escapeHtml(c.send_time)}</strong></div><div><span>Sources sélectionnées</span><strong>${mediaCount} média(s) · ${linkCount} lien(s)</strong></div><div><span>Destinataires</span><strong>${(c.recipients||'').split(',').filter(x=>x.trim()).length||0}</strong></div></div><div class="campaign-last-status">${escapeHtml(status)}</div><div class="campaign-actions"><button class="button button-secondary campaign-edit" data-id="${c.id}">Configurer</button><button class="button button-primary campaign-send" data-id="${c.id}">▶ Lancer manuellement</button><button class="button button-ghost campaign-delete" data-id="${c.id}" aria-label="Supprimer">Supprimer</button></div><div class="campaign-send-progress" data-send-progress="${c.id}" aria-live="polite"><div class="campaign-send-progress-inner"></div></div></article>`}
-async function loadCampaigns(){try{const d=await api('/api/campaigns');campaignItems=d.campaigns||[];refreshAutomationFilter();renderMediaList();$('#campaign-grid').innerHTML=campaignItems.length?campaignItems.map(campaignCard).join(''):'<div class="settings-card glass"><h2>Aucune automatisation</h2><p>Crée ta première campagne avec le bouton +.</p></div>';renderDashboardCampaigns();renderSendJob();}catch(e){$('#campaign-grid').innerHTML=`<div class="settings-card glass">${escapeHtml(e.message)}</div>`}}
+// Compter les flux selectionnes via leur media parent ET via leurs IDs individuels.
+// Une campagne peut stocker 24 media_ids et 0 link_ids : cela ne signifie
+// jamais qu'elle dispose de zero flux RSS.
+function campaignSourceCounts(c){
+  const selectedMedia=new Set((c.media_ids||[]).map(Number));
+  const selectedLinks=new Set((c.link_ids||[]).map(Number));
+  const effectiveLinks=new Set();
+  let effectiveMediaCount=0;
+  for(const media of allMedia){
+    let included=false;
+    for(const link of media.links||[]){
+      if(selectedMedia.has(Number(media.id))||selectedLinks.has(Number(link.id))){
+        effectiveLinks.add(Number(link.id));
+        included=true;
+      }
+    }
+    if(included||selectedMedia.has(Number(media.id)))effectiveMediaCount++;
+  }
+  return {
+    mediaCount: allMedia.length?effectiveMediaCount:selectedMedia.size,
+    linkCount: allMedia.length?effectiveLinks.size:selectedLinks.size
+  };
+}
+function refreshCampaignSourceCounts(){
+  $$('.campaign-card [data-campaign-source-count]').forEach(label=>{
+    const c=campaignItems.find(c=>c.id===Number(label.dataset.campaignSourceCount));
+    if(!c)return;
+    const {mediaCount,linkCount}=campaignSourceCounts(c);
+    label.textContent=`${mediaCount} média(s) · ${linkCount} lien(s)`;
+  });
+}
+function campaignCard(c){const {mediaCount,linkCount}=campaignSourceCounts(c);const status=c.last_status||'Aucun test effectué';return `<article class="campaign-card glass"><div class="campaign-card-head"><div class="campaign-icon">✦</div><div><h3>${escapeHtml(c.name)}</h3><div class="campaign-card-sub">${escapeHtml((emailTemplates.find(t=>t.id===c.template_id)||{}).name||c.template_id)}</div></div><span class="campaign-state ${c.enabled?'enabled':''}">${c.enabled?'Activée':'Désactivée'}</span></div><div class="campaign-meta"><div><span>Fréquence</span><strong>${({daily:'Tous les jours',weekdays:'Jours ouvrés',weekly:'Chaque semaine',custom:'Jours choisis'})[c.frequency]||c.frequency}</strong></div><div><span>Heure</span><strong>${escapeHtml(c.send_time)}</strong></div><div><span>Sources sélectionnées</span><strong data-campaign-source-count="${c.id}">${mediaCount} média(s) · ${linkCount} lien(s)</strong></div><div><span>Destinataires</span><strong>${(c.recipients||'').split(',').filter(x=>x.trim()).length||0}</strong></div></div><div class="campaign-last-status">${escapeHtml(status)}</div><div class="campaign-actions"><button class="button button-secondary campaign-edit" data-id="${c.id}">Configurer</button><button class="button button-primary campaign-send" data-id="${c.id}">▶ Lancer manuellement</button><button class="button button-ghost campaign-delete" data-id="${c.id}" aria-label="Supprimer">Supprimer</button></div><div class="campaign-send-progress" data-send-progress="${c.id}" aria-live="polite"><div class="campaign-send-progress-inner"></div></div></article>`}
+// Maçonnerie : chaque campagne reste dans sa colonne indépendante.
+// Une carte allongée ne réserve jamais une ligne vide sous sa voisine.
+const campaignMobileLayout = window.matchMedia('(max-width: 760px)');
+function renderCampaignColumns(items){
+  const count = campaignMobileLayout.matches ? 1 : 2;
+  const columns = Array.from({length: count}, () => []);
+  items.forEach((campaign, index) => {
+    columns[index % count].push(campaignCard(campaign));
+  });
+  return columns.map((cards, index) => `<div class="campaign-masonry-column" data-campaign-column="${index}">${cards.join('')}</div>`).join('');
+}
+function refreshCampaignColumns(){
+  const grid = $('#campaign-grid');
+  if (!grid || !campaignItems.length) return;
+  grid.innerHTML = renderCampaignColumns(campaignItems);
+  renderSendJob();
+}
+campaignMobileLayout.addEventListener('change', refreshCampaignColumns);
+async function loadCampaigns(){try{const d=await api('/api/campaigns');campaignItems=d.campaigns||[];refreshAutomationFilter();renderMediaList();$('#campaign-grid').innerHTML=campaignItems.length?renderCampaignColumns(campaignItems):'<div class="settings-card glass"><h2>Aucune automatisation</h2><p>Crée ta première campagne avec le bouton +.</p></div>';renderDashboardCampaigns();renderSendJob();}catch(e){$('#campaign-grid').innerHTML=`<div class="settings-card glass">${escapeHtml(e.message)}</div>`}}
 function renderDashboardCampaigns(){const box=$('#dashboard-campaign-metrics');if(!box)return;box.innerHTML=campaignItems.length?campaignItems.map(c=>{const selectedMedia=new Set(c.media_ids||[]);const selectedLinks=new Set(c.link_ids||[]);const campaignLinks=allMedia.flatMap(m=>(m.links||[]).filter(l=>selectedLinks.has(l.id)||selectedMedia.has(m.id)));const mediaCount=allMedia.filter(m=>selectedMedia.has(m.id)||(m.links||[]).some(l=>selectedLinks.has(l.id))).length;const linkCount=campaignLinks.length;const verifiedCount=campaignLinks.filter(l=>l.status==='Validée').length;const verifiedPercent=linkCount?Math.round(verifiedCount/linkCount*100):0;const recipientCount=(c.recipients||'').split(',').filter(x=>x.trim()).length;return `<article class="campaign-card glass dashboard-campaign-card"><div class="campaign-card-head"><div class="campaign-icon">✦</div><div><h3>${escapeHtml(c.name)}</h3><div class="campaign-card-sub">${c.enabled?'Automatisation activée':'Automatisation désactivée'}</div></div><span class="campaign-state ${c.enabled?'enabled':''}">${c.enabled?'Activée':'Désactivée'}</span></div><div class="dashboard-campaign-stats"><div><span>Médias sources</span><strong>${mediaCount}</strong></div><div><span>Liens RSS</span><strong>${linkCount}</strong></div><div><span>Destinataires</span><strong>${recipientCount}</strong></div><div><span>Envois effectués</span><strong>${Number(c.sent_count||0)}</strong></div></div><div class="campaign-verification"><div class="campaign-verification-label"><span>Sources vérifiées par l’automatisation</span><strong>${verifiedPercent}% <small>(${verifiedCount}/${linkCount})</small></strong></div><div class="campaign-verification-track"><i style="width:${verifiedPercent}%"></i></div></div><div class="campaign-last-status">${escapeHtml(c.last_status||'Aucun envoi enregistré')}</div></article>`}).join(''):'<div class="settings-card glass"><h2>Aucune campagne</h2><p>Crée une automatisation pour afficher ses indicateurs ici.</p></div>'}
 function syncCampaignMediaCheckbox(source){
   const mediaCheckbox=$('.campaign-media-check',source);
@@ -272,6 +337,8 @@ $('#env-form')?.addEventListener('submit',async e=>{e.preventDefault();const val
 loadEnvSettings();
 
 // Suivi global : la tâche continue sur le serveur lors des changements d’onglet.
+// La reduction est independante pour chaque campagne et ne stoppe aucun traitement.
+const collapsedCampaignRuns=new Set();
 let lastSendJobs = {};
 let sendJobsInitialized = false;
 function showSendJobDialog(){const d=$('#send-job-dialog');if(d&&!d.open)d.showModal()}
@@ -282,35 +349,65 @@ function isCampaignJobRunning(job){
 }
 function renderSendJob(){
  const jobs=Object.values(lastSendJobs);
- // Un suivi par campagne, dans sa carte et juste sous les boutons.
+ // Un suivi par campagne, uniquement dans sa propre carte.
  document.querySelectorAll('[data-send-progress]').forEach(panel=>{
    const id=Number(panel.dataset.sendProgress),job=lastSendJobs[String(id)];
    const card=panel.closest('.campaign-card');
    const sendButton=card?.querySelector('.campaign-send');
-   if(sendButton){sendButton.disabled=isCampaignJobRunning(job);sendButton.textContent=isCampaignJobRunning(job)?'◈ Envoi en cours':'▶ Lancer manuellement'}
-   if(!job){panel.classList.remove('expanded','is-running');panel.removeAttribute('data-run-state');panel.querySelector('.campaign-send-progress-inner').innerHTML='';return}
-   const isRunning=isCampaignJobRunning(job);
-   panel.classList.toggle('is-running',isRunning);
-   panel.dataset.runState=isRunning?'running':'finished';
-    const pct=Math.max(0,Math.min(100,Number(job.progress||0)));
-   const state=job.cancelled?'Annulé':job.cancel_requested&&isRunning?'Annulation demandée':isRunning?'En cours':job.error?'Échec':'Terminé';
+   const running=isCampaignJobRunning(job);
+   if(sendButton){sendButton.disabled=running;sendButton.textContent=running?'◈ Envoi en cours':'▶ Lancer manuellement';}
+   const inner=panel.querySelector('.campaign-send-progress-inner');
+   if(!job){
+     panel.classList.remove('expanded','is-running','is-collapsed');
+     panel.removeAttribute('data-run-state');inner.innerHTML='';
+     return;
+   }
+   const collapsed=collapsedCampaignRuns.has(id);
+   panel.classList.toggle('expanded',true);
+   panel.classList.toggle('is-running',running);
+   panel.classList.toggle('is-collapsed',collapsed);
+   panel.dataset.runState=running?'running':'finished';
+   const pct=Math.max(0,Math.min(100,Number(job.progress||0)));
+   const state=job.cancelled?'Annulé':job.cancel_requested&&running?'Annulation demandée':running?'En cours':job.error?'Échec':'Terminé';
+   const stage=job.error||job.stage||'Préparation…';
    const runTime=job.started_at?new Date(job.started_at).toLocaleString('fr-FR'):'Date inconnue';
    const origin=job.origin==='scheduled'?'Automatique':'Manuel';
-   const jobGlyph=isRunning?'✦':job.cancelled?'−':job.error?'×':'✓';
-   const inner=panel.querySelector('.campaign-send-progress-inner');
-   // Préserver le DOM et les transitions entre deux interrogations du serveur.
-   if(inner.dataset.state!==state || inner.dataset.stage!==(job.error||job.stage||'') || inner.dataset.pct!==String(pct) || inner.dataset.runTime!==runTime){
-     inner.dataset.state=state;inner.dataset.stage=job.error||job.stage||'';inner.dataset.pct=String(pct);inner.dataset.runTime=runTime;
-     inner.innerHTML=`<div class="campaign-progress-meta">Dernier lancement : ${escapeHtml(runTime)} · ${escapeHtml(origin)}</div><div class="campaign-progress-head"><span class="campaign-progress-orbit" aria-hidden="true">${jobGlyph}</span><span class="campaign-progress-stage">${escapeHtml(job.error||job.stage||'Préparation…')}</span><strong>${pct}%</strong></div><div class="campaign-progress-line"><div class="campaign-progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progression de ${escapeHtml(job.name||'la campagne')}"><i style="width:${pct}%"></i></div>${isRunning?`<button type="button" class="button button-danger campaign-progress-cancel" ${job.cancel_requested?'disabled':''}>${job.cancel_requested?'Arrêt demandé':'Stop'}</button>`:''}</div><div class="campaign-progress-foot"><span>${escapeHtml(state)}</span><span>${escapeHtml(job.finished_at?'Fin : '+new Date(job.finished_at).toLocaleString('fr-FR'):'Traitement en arrière-plan')}</span></div>`;
-     inner.querySelector('.campaign-progress-cancel')?.addEventListener('click',()=>requestSendCancel(id));
+   const glyph=running?'✦':job.cancelled?'−':job.error?'×':'✓';
+   // Ne pas recreer l'animation a chaque polling : mise a jour seulement en cas de changement.
+   const key=JSON.stringify([state,stage,pct,runTime,origin,Boolean(job.cancel_requested),job.finished_at||'',job.name||'']);
+   if(inner.dataset.renderKey!==key){
+     inner.dataset.renderKey=key;
+     inner.innerHTML=`<div class="campaign-progress-summary"><span class="campaign-progress-summary-status">${escapeHtml(state)} · ${pct}%</span><button type="button" class="campaign-progress-toggle" data-progress-toggle="${id}" aria-expanded="${!collapsed}" aria-label="${collapsed?'Développer':'Réduire'} le suivi de ${escapeHtml(job.name||'la campagne')}">${collapsed?'Afficher le suivi ▾':'Réduire ▴'}</button></div><div class="campaign-progress-body"><div class="campaign-progress-content"><div class="campaign-progress-meta">Dernier lancement : ${escapeHtml(runTime)} · ${escapeHtml(origin)}</div><div class="campaign-progress-head"><span class="campaign-progress-orbit" aria-hidden="true">${glyph}</span><span class="campaign-progress-stage">${escapeHtml(stage)}</span><strong>${pct}%</strong></div><div class="campaign-progress-line"><div class="campaign-progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progression de ${escapeHtml(job.name||'la campagne')}"><i style="width:${pct}%"></i></div>${running?`<button type="button" class="button button-danger campaign-progress-cancel" ${job.cancel_requested?'disabled':''}>${job.cancel_requested?'Arrêt demandé':'Stop'}</button>`:''}</div><div class="campaign-progress-foot"><span>${escapeHtml(state)}</span><span>${escapeHtml(job.finished_at?'Fin : '+new Date(job.finished_at).toLocaleString('fr-FR'):'Traitement en arrière-plan')}</span></div></div></div>`;
    }
-   panel.classList.add('expanded');
+   // Le contenu peut avoir ete rerendu a cause de l'etape courante.
+   // Le bouton se synchronise sans remonter/cacher les autres cartes.
+   const toggle=inner.querySelector('.campaign-progress-toggle');
+   if(toggle){
+     toggle.setAttribute('aria-expanded',String(!collapsed));
+     toggle.textContent=collapsed?'Afficher le suivi ▾':'Réduire ▴';
+     toggle.setAttribute('aria-label',`${collapsed?'Développer':'Réduire'} le suivi de ${job.name||'la campagne'}`);
+   }
  });
- // L'indicateur flottant permet de retrouver les campagnes actives depuis les autres pages.
  const widget=$('#send-job-widget');const active=jobs.filter(isCampaignJobRunning);
  if(widget){widget.classList.toggle('hidden',!active.length);if(active.length){widget.innerHTML=`<button class="send-job-chip" type="button">◈ ${active.length} envoi${active.length>1?'s':''} en cours · ${escapeHtml(active.map(j=>j.name).join(', '))}</button>`;widget.querySelector('button').onclick=()=>{document.querySelector('[data-page="automation"]')?.click();};}}
  for(const job of jobs){if(sendJobsInitialized&&job.done&&!job._notified){job._notified=true;if(job.error)toast(`Échec de ${job.name} : ${job.error}`,true);else if(job.cancelled)toast(`Envoi annulé : ${job.name}`);else toast(job.result?.message||`Envoi terminé : ${job.name}`);loadCampaigns();}}
 }
+// Event delegation : les panneaux sont reconstruits apres certains rafraichissements.
+$('#campaign-grid')?.addEventListener('click',e=>{
+  const toggle=e.target.closest('[data-progress-toggle]');
+  if(toggle){
+    const id=Number(toggle.dataset.progressToggle);
+    if(collapsedCampaignRuns.has(id))collapsedCampaignRuns.delete(id);
+    else collapsedCampaignRuns.add(id);
+    renderSendJob();
+    return;
+  }
+  const stop=e.target.closest('.campaign-progress-cancel');
+  if(stop){
+    const id=Number(stop.closest('[data-send-progress]')?.dataset.sendProgress);
+    if(Number.isFinite(id))requestSendCancel(id);
+  }
+});
 async function pollSendJobs(){try{const data=await api('/api/campaigns/send-jobs');for(const [id,j] of Object.entries(data.jobs||{})){if(lastSendJobs[id]?._notified)j._notified=true;}lastSendJobs=data.jobs||{};renderSendJob();sendJobsInitialized=true}catch(e){console.warn('Suivi des envois:',e.message)}}
 async function requestSendCancel(id){try{await api(`/api/campaigns/${id}/cancel`,{method:'POST'});await pollSendJobs()}catch(e){toast(e.message,true)}}
 $('#send-job-close')?.addEventListener('click',()=>$('#send-job-dialog').close());

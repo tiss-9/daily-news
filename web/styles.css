@@ -753,3 +753,110 @@ input::placeholder { color: #7f98b6; }
     animation: none;
   }
 }
+
+
+/* 2026-10 — Les cartes restent independantes en hauteur, meme lorsqu'une autre
+   campagne affiche son suivi complet. */
+.campaign-grid { align-items: start; }
+.campaign-grid > .campaign-card { align-self: start; height: auto; }
+
+/* Suivi reduisible, a l'interieur de CHAQUE campagne, apres ses boutons.
+   La reduction masque uniquement les details : le job continue cote serveur. */
+.campaign-progress-summary {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; min-height: 32px;
+}
+.campaign-progress-summary-status {
+  color: #a7eaff; font-size: 11px; font-weight: 600;
+}
+.campaign-progress-toggle {
+  flex-shrink: 0; cursor: pointer;
+  border: 1px solid rgba(98,219,255,.32);
+  background: rgba(10,38,65,.62); color: #d8f5ff;
+  border-radius: 9px; padding: 6px 10px; font: inherit; font-size: 11px;
+  transition: border-color .2s ease, background .2s ease;
+}
+.campaign-progress-toggle:hover,
+.campaign-progress-toggle:focus-visible {
+  border-color: rgba(98,219,255,.75);
+  background: rgba(20,70,110,.75);
+}
+.campaign-progress-toggle:focus-visible { outline: 2px solid #65dfff; outline-offset: 2px; }
+.campaign-progress-body {
+  display: grid; grid-template-rows: 1fr; opacity: 1;
+  transition: grid-template-rows .46s cubic-bezier(.2,.8,.2,1), opacity .30s ease;
+}
+.campaign-progress-content { min-height: 0; overflow: hidden; padding: 7px 5px 3px; }
+.campaign-send-progress.is-collapsed .campaign-progress-body { grid-template-rows: 0fr; opacity: 0; }
+.campaign-send-progress.is-collapsed .campaign-progress-content { padding-top: 0; padding-bottom: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .campaign-progress-body { transition: none; }
+}
+
+/* Maçonnerie organique : deux piles indépendantes, sans espaces de rangées.
+   Les changements de hauteur d'un suivi n'affectent pas la colonne voisine. */
+.campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.campaign-masonry-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+}
+.campaign-masonry-column > .campaign-card {
+  flex: 0 0 auto;
+  min-width: 0;
+  align-self: stretch;
+  height: auto;
+}
+@media (max-width: 760px) {
+  .campaign-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .campaign-masonry-column { gap: 16px; }
+}
+
+
+/* Sources — déroulé fluide des médias, sans reconstruire toute la liste. */
+.media-card .media-details,
+.media-card.expanded .media-details {
+  display: grid;
+  padding: 0;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  animation: none;
+  transition:
+    grid-template-rows 500ms cubic-bezier(.22, 1, .36, 1),
+    opacity 280ms ease,
+    visibility 500ms;
+}
+.media-card.expanded .media-details {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.media-details-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 4px 22px 24px;
+}
+.media-title > svg:first-child {
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1), color 250ms ease;
+}
+.media-card.expanded .media-title > svg:first-child {
+  transform: rotate(90deg);
+  color: var(--cyan);
+}
+@media (max-width: 760px) {
+  .media-details-inner { padding: 0 8px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-card .media-details,
+  .media-title > svg:first-child { transition: none; }
+}
