@@ -57,14 +57,16 @@ def _log_event(kind, message, details=None):
     return entry
 
 @app.get("/api/activity-logs")
-def get_activity_logs():
+def get_activity_logs(campaign_id: int | None = None):
     path=ROOT / "email_activity.log"
     if not path.exists(): return {"logs":[]}
     rows=[]
-    for line in path.read_text(encoding="utf-8", errors="replace").splitlines()[-250:]:
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines()[-3000:]:
         try: rows.append(json.loads(line))
         except Exception: rows.append({"time":"", "kind":"RAW", "message":line, "details":{}})
-    return {"logs":list(reversed(rows))}
+    if campaign_id is not None:
+        rows = [r for r in rows if str((r.get("details") or {}).get("campaign_id", "")) == str(campaign_id)]
+    return {"logs":list(reversed(rows[-150:]))}
 
 @app.post("/api/env/test-email")
 def send_env_test_email():
@@ -97,8 +99,13 @@ def send_env_test_email():
             raise ValueError("SMTP_PORT doit être un nombre (465 pour SSL ou 587 pour STARTTLS).")
         if not 1 <= port <= 65535:
             raise ValueError("SMTP_PORT doit être compris entre 1 et 65535.")
+        # Comme l'envoi manuel : Gmail sur le port 587 impose STARTTLS,
+        # même si une ancienne configuration contient SMTP_USE_TLS=false.
+        use_tls = use_tls or (port == 587 and not use_ssl)
         if use_ssl and use_tls:
             raise ValueError("Configuration SMTP incohérente : active SSL ou STARTTLS, pas les deux.")
+        if not use_ssl and not use_tls:
+            raise ValueError("SMTP non sécurisé : active STARTTLS (port 587) ou SSL (port 465).")
         stage = "construction du message"
         today = datetime.now().astimezone().strftime("%d/%m/%Y")
         content = '<h2>Test d’envoi — The Daily Briefing</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><img src="https://placehold.co/600x180/10213c/65d8ff?text=The+Daily+Briefing" alt="Image de test" style="max-width:100%;height:auto"><p>Second bloc de contenu pour vérifier le rendu HTML du message.</p><img src="https://placehold.co/600x120/183a64/ffffff?text=Placeholder+image" alt="Image placeholder" style="max-width:100%;height:auto">'
@@ -117,7 +124,9 @@ def send_env_test_email():
         with cls(host, port, timeout=25) as smtp:
             stage = "négociation TLS"
             if use_tls and not use_ssl:
+                smtp.ehlo()
                 smtp.starttls(context=ssl.create_default_context())
+                smtp.ehlo()
             stage = "authentification SMTP"
             smtp.login(sender, password)
             stage = "transmission du message"
@@ -171,6 +180,7 @@ class SettingsPayload(BaseModel):
 
 class CampaignPayload(BaseModel):
     name: str = Field(min_length=1, max_length=120)
+    subtitle: str = Field(default="", max_length=240)
     template_id: str = Field(default="classic", min_length=1, max_length=80)
     frequency: str = Field(default="daily", pattern="^(daily|weekly|weekdays|custom)$")
     send_time: str = Field(default="08:00", pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
@@ -366,27 +376,113 @@ def test_campaign(campaign_id: int):
     _log_event("rss-test",f"{campaign['name']} — {valid}/{len(results)} flux valides",{"campaign_id":campaign_id,"checked":len(results),"valid":valid})
     return {"ok": True, "message": status, "checked": len(results), "valid": valid, "results": results, "template": template["name"]}
 
-@app.post("/api/campaigns/{campaign_id}/send")
-def send_campaign_manually(campaign_id: int):
-    campaign = next((x for x in automation.campaigns() if x["id"] == campaign_id), None)
-    if not campaign: raise HTTPException(404, "Automatisation introuvable.")
+def _ensure_run_table():
+    with store._db_session() as db:
+        db.execute("""CREATE TABLE IF NOT EXISTS campaign_run_state (
+            campaign_id INTEGER PRIMARY KEY, payload TEXT NOT NULL, updated_at TEXT NOT NULL
+        )""")
+
+def _save_run_state(campaign_id):
+    with _send_jobs_lock:
+        job = dict(_send_jobs.get(campaign_id, {}))
+    if not job: return
+    _ensure_run_table()
+    with store._db_session() as db:
+        db.execute("INSERT INTO campaign_run_state(campaign_id,payload,updated_at) VALUES(?,?,?) ON CONFLICT(campaign_id) DO UPDATE SET payload=excluded.payload,updated_at=excluded.updated_at", (campaign_id,json.dumps(job,ensure_ascii=False,default=str),datetime.now().astimezone().isoformat()))
+
+def _stored_runs():
+    _ensure_run_table()
+    with store._db_session() as db:
+        return {str(row['campaign_id']):json.loads(row['payload']) for row in db.execute('SELECT campaign_id,payload FROM campaign_run_state')}
+
+def _start_campaign_job(campaign_id, origin='manual'):
+    campaign = next((x for x in automation.campaigns() if x['id'] == campaign_id), None)
+    if not campaign: raise HTTPException(404, 'Automatisation introuvable.')
     media = store.get_media()
-    selected_links = set(campaign["link_ids"])
-    selected_media = set(campaign["media_ids"])
-    chosen = [link for item in media for link in item["links"] if link["id"] in selected_links or item["id"] in selected_media]
-    if not chosen: raise HTTPException(400, "Sélectionne au moins un média ou un lien RSS.")
-    template = next((t for t in automation.templates() if t["id"] == campaign["template_id"]), None)
-    if not template: raise HTTPException(400, "Le template sélectionné n’existe plus.")
+    selected_links,selected_media = set(campaign['link_ids']),set(campaign['media_ids'])
+    chosen = [link for item in media for link in item['links'] if link['id'] in selected_links or item['id'] in selected_media]
+    if not chosen: raise HTTPException(400, 'Sélectionne au moins un média ou un lien RSS.')
+    template = next((t for t in automation.templates() if t['id'] == campaign['template_id']), None)
+    if not template: raise HTTPException(400, 'Le template sélectionné n’existe plus.')
+    with _send_jobs_lock:
+        if _send_jobs.get(campaign_id,{}).get('running'):
+            return {'ok':True,'started':False,'message':'Envoi déjà en cours.'}
+        _send_cancel_events[campaign_id] = threading.Event()
+        _send_jobs[campaign_id] = {'cancel_requested':False,'cancelled':False,'campaign_id':campaign_id,'name':campaign['name'],'running':True,'done':False,'stage':'Initialisation','progress':3,'error':None,'result':None,'origin':origin,'started_at':datetime.now().astimezone().isoformat(),'finished_at':None}
+    _save_run_state(campaign_id)
+    threading.Thread(target=_run_campaign_send,args=(campaign_id,campaign,chosen,template),daemon=True,name=f'send-campaign-{campaign_id}').start()
+    return {'ok':True,'started':True,'message':'Envoi démarré en arrière-plan.'}
+
+_send_jobs = {}
+_send_jobs_lock = threading.Lock()
+_send_cancel_events = {}
+
+class CampaignSendCancelled(Exception):
+    """Annulation coopérative demandée par l’utilisateur."""
+
+def _run_campaign_send(campaign_id, campaign, chosen, template):
+    def step(name, progress):
+        if _send_cancel_events[campaign_id].is_set():
+            raise CampaignSendCancelled("Envoi arrêté à la demande de l’utilisateur.")
+        with _send_jobs_lock:
+            _send_jobs[campaign_id].update(stage=name, progress=progress)
+        _save_run_state(campaign_id)
     try:
-        result=automation.send_campaign_now(campaign, chosen, template)
-        _log_event("manual-send",result.get("message","Envoi manuel terminé"),{"campaign_id":campaign_id,"recipients":result.get("recipients"),"articles":result.get("articles")})
-        return {"ok": True, **result}
+        step("Collecte RSS et préparation de la newsletter", 12)
+        result = automation.send_campaign_now(campaign, chosen, template, progress_callback=step)
+        _log_event("manual-send", result.get("message", "Envoi manuel terminé"), {"campaign_id": campaign_id, "recipients": result.get("recipients"), "articles": result.get("articles")})
+        with _send_jobs_lock:
+            _send_jobs[campaign_id].update(running=False, done=True, progress=100, stage="Envoi terminé", result=result)
+    except CampaignSendCancelled:
+        automation.mark_campaign_test(campaign_id, "Envoi annulé par l’utilisateur")
+        _log_event("manual-send-cancelled", "Envoi annulé par l’utilisateur", {"campaign_id": campaign_id})
+        with _send_jobs_lock:
+            _send_jobs[campaign_id].update(running=False, done=True, cancelled=True, stage="Envoi annulé", error=None)
     except Exception as exc:
         trace = traceback.format_exc()
         automation.mark_campaign_test(campaign_id, f"Échec de l’envoi manuel : {exc}")
-        _log_event("error-manual-send",f"Échec de l’envoi manuel : {type(exc).__name__}: {exc}",{"campaign_id":campaign_id,"exception_type":type(exc).__name__,"traceback":trace})
+        _log_event("error-manual-send", f"Échec de l’envoi manuel : {type(exc).__name__}: {exc}", {"campaign_id": campaign_id, "exception_type": type(exc).__name__, "traceback": trace})
         logger.error("Échec d’envoi manuel campagne %s — traceback complet :\n%s", campaign_id, trace)
-        raise HTTPException(502, f"{type(exc).__name__}: {exc}")
+        with _send_jobs_lock:
+            _send_jobs[campaign_id].update(running=False, done=True, stage="Échec de l’envoi", error=f"{type(exc).__name__}: {exc}")
+
+    finally:
+        with _send_jobs_lock:
+            if campaign_id in _send_jobs:
+                _send_jobs[campaign_id]['finished_at'] = datetime.now().astimezone().isoformat()
+        _save_run_state(campaign_id)
+
+@app.get("/api/campaigns/send-jobs")
+def campaign_send_jobs():
+    saved = _stored_runs()
+    with _send_jobs_lock:
+        saved.update({str(k):dict(v) for k,v in _send_jobs.items()})
+    # Ne jamais présenter une programmation manquée comme un envoi réussi.
+    now = datetime.now()
+    for camp in automation.campaigns():
+        if not camp.get('enabled') or camp.get('send_time','99:99') >= now.strftime('%H:%M'): continue
+        frequency=camp.get('frequency','daily'); days=camp.get('weekdays') or []
+        if frequency=='weekdays' and now.weekday()>=5: continue
+        if frequency in ('weekly','custom') and now.weekday() not in days: continue
+        job=saved.get(str(camp['id']))
+        if job and job.get('started_at','')[:10]==now.date().isoformat(): continue
+        saved[str(camp['id'])]={'campaign_id':camp['id'],'name':camp['name'],'running':False,'done':True,'stage':'Programmation non exécutée aujourd’hui (serveur potentiellement arrêté)','progress':0,'error':'Aucun lancement enregistré à l’heure prévue','origin':'scheduled','started_at':now.date().isoformat()+'T'+camp['send_time'],'missed':True}
+    return {'jobs':saved}
+
+@app.post("/api/campaigns/{campaign_id}/cancel")
+def cancel_campaign_send(campaign_id: int):
+    with _send_jobs_lock:
+        job = _send_jobs.get(campaign_id)
+        if not job or not job.get("running"):
+            raise HTTPException(409, "Aucun envoi actif pour cette campagne.")
+        _send_cancel_events[campaign_id].set()
+        job.update(cancel_requested=True, stage="Annulation demandée — attente du prochain point de contrôle")
+    _save_run_state(campaign_id)
+    return {"ok": True, "message": "Annulation demandée. Le traitement s’arrêtera au prochain point de contrôle."}
+
+@app.post("/api/campaigns/{campaign_id}/send")
+def send_campaign_manually(campaign_id: int):
+    return _start_campaign_job(campaign_id, 'manual')
 
 @app.get("/api/templates")
 def get_templates(): return {"templates": automation.templates(), "tags": ["{{ briefing_title }}", "{{ briefing_date }}", "{{ briefing_content }}"]}
@@ -463,6 +559,7 @@ _worker_started = False
 def _background_worker():
     last_run_day = None
     last_rss_day = None
+    scheduled_attempts = set()
     # Processus local : doit rester actif pour déclencher les tâches programmées.
     while True:
         try:
@@ -473,6 +570,24 @@ def _background_worker():
                     _log_event("automatic-rss",f"Contrôle RSS automatique : {rss_result.get('checked',0)} flux vérifiés",{"summary":rss_result.get("summary",{})})
                 except Exception as exc: _log_event("error-automatic-rss",f"Échec du contrôle RSS automatique : {exc}")
                 last_rss_day = now.date()
+            # Chaque campagne active suit sa propre programmation.
+            for camp in automation.campaigns():
+                if not camp.get('enabled'): continue
+                day = now.weekday()
+                frequency = camp.get('frequency','daily')
+                days = camp.get('weekdays') or []
+                if frequency == 'weekdays' and day >= 5: continue
+                if frequency in ('weekly','custom') and day not in days: continue
+                if camp.get('send_time') != now.strftime('%H:%M'): continue
+                attempt_key=(camp['id'],now.date().isoformat())
+                if attempt_key in scheduled_attempts: continue
+                previous = _stored_runs().get(str(camp['id']),{})
+                if previous.get('origin') == 'scheduled' and previous.get('started_at','')[:10] == now.date().isoformat(): continue
+                scheduled_attempts.add(attempt_key)
+                try:
+                    _start_campaign_job(camp['id'],'scheduled')
+                except Exception as exc:
+                    _log_event('error-scheduled-send',f"Programmation {camp['name']} : {exc}",{'campaign_id':camp['id']})
             config = automation.settings()
             if config.get("schedule_enabled") == "true" and config.get("schedule_time") == now.strftime("%H:%M") and last_run_day != now.date():
                 script = ROOT / "daily_briefing_script.py"
@@ -488,6 +603,11 @@ def _background_worker():
 def startup_tasks():
     # Initialisation et contrôle réseau en arrière-plan : ne bloque pas le démarrage HTTP.
     automation.init()
+    for key,job in _stored_runs().items():
+        if job.get('running'):
+            job.update(running=False,done=True,error='Serveur redémarré pendant le traitement',stage='Traitement interrompu',finished_at=datetime.now().astimezone().isoformat())
+            with _send_jobs_lock: _send_jobs[int(key)] = job
+            _save_run_state(int(key))
     threading.Thread(target=_background_worker, daemon=True, name="daily-briefing-automation").start()
 
 app.mount("/", StaticFiles(directory=WEB, html=True), name="web")

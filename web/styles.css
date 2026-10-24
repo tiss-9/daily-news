@@ -648,3 +648,41 @@ input::placeholder { color: #7f98b6; }
 /* Logs de diagnostic au format terminal Python */
 .campaign-activity{min-width:0}.activity-log.terminal-log{font-family:Consolas,"Cascadia Code",monospace;background:rgba(2,8,18,.94);border:1px solid rgba(90,190,255,.24);border-left:3px solid #35c9ff;border-radius:6px;padding:9px;box-shadow:inset 0 0 18px rgba(0,0,0,.25)}
 .activity-log.terminal-log.terminal-error{border-left-color:#ff667a;background:rgba(28,5,17,.88)}.terminal-log time{font-family:inherit;color:#7f9dbb;font-size:10px}.terminal-log strong{font-family:inherit;color:#60dcff;font-size:10px}.terminal-log.terminal-error strong{color:#ff8392}.terminal-log pre,.terminal-trace{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.5 Consolas,"Cascadia Code",monospace;color:#d8e8f8;margin:5px 0 0}.terminal-details{color:#91b6d8!important}.terminal-log details{margin-top:7px}.terminal-log summary{cursor:pointer;color:#ff9aa6;font:11px Consolas,monospace}.terminal-log .terminal-trace{max-height:260px;overflow:auto;color:#ffbdc5}.activity-log-list{min-height:180px}
+
+/* Envoi asynchrone — Liquid Glass géométrique */
+.send-job-widget{position:fixed;right:22px;bottom:22px;z-index:1050}.send-job-widget.hidden{display:none}.send-job-chip{border:1px solid #60dfff88;border-radius:16px;padding:13px 19px;background:linear-gradient(130deg,#102d47df,#0c1326eb);color:#d9faff;box-shadow:0 0 30px #06b6d466;cursor:pointer;backdrop-filter:blur(20px)}
+.send-job-dialog{position:fixed;inset:0;margin:auto;width:min(560px,92vw);max-height:90vh;padding:36px 32px;background:linear-gradient(145deg,#182b43ed,#091224f2);color:#e5f6ff;border:1px solid #75d8ff80;border-radius:25px;box-shadow:0 25px 100px #000b, inset 0 1px #ffffff55;overflow:visible;text-align:center}.send-job-dialog::backdrop{background:#03091399;backdrop-filter:blur(7px)}.send-job-dialog .eyebrow{margin-bottom:12px}.send-job-dialog h2{margin:10px 0}.send-job-dialog p{color:#a8d5e9}.send-neon-geometry{height:190px;position:relative;display:grid;place-items:center;isolation:isolate}.send-neon-geometry i{position:absolute;width:118px;height:118px;border:2px solid #56e5ff;border-radius:24px;box-shadow:0 0 20px #23dfff88,inset 0 0 28px #15cfff55;animation:glass-spin 5s linear infinite;transform:rotate(25deg)}.send-neon-geometry i:nth-child(2){width:155px;height:155px;border-color:#8d77ff;animation-duration:8s;animation-direction:reverse;border-radius:50%;box-shadow:0 0 30px #8d77ff88}.send-neon-geometry i:nth-child(3){width:93px;height:93px;border-color:#4ffff0;animation-duration:3s;border-radius:12px}.send-neon-geometry b{font-size:42px;color:#e6ffff;text-shadow:0 0 25px #4defff;z-index:1}.send-job-track{height:10px;border:1px solid #5bbde777;background:#071628;border-radius:99px;overflow:hidden;margin-top:23px}.send-job-track>div{height:100%;width:0;background:linear-gradient(90deg,#188eff,#48fff1,#9b7aff);box-shadow:0 0 18px #5fefff;transition:width .6s ease}.send-job-dialog #send-job-minimize{margin-top:14px}@keyframes glass-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.send-neon-geometry i{animation:none}}
+
+/* Suivi permanent des envois — bandeau Liquid Glass sous les campagnes / pages. */
+.send-job-inline{position:relative;margin:12px 0 24px;padding:22px 25px;border-radius:19px;border:1px solid rgba(93,221,255,.53);background:linear-gradient(120deg,rgba(15,44,71,.83),rgba(11,20,43,.87) 58%,rgba(38,32,77,.69));box-shadow:inset 0 1px rgba(255,255,255,.24),0 14px 48px rgba(0,0,0,.25),0 0 25px rgba(34,204,255,.14);backdrop-filter:blur(22px);overflow:hidden}
+.send-job-inline.hidden{display:none}.send-job-inline:before{content:"";position:absolute;inset:-110% auto auto 60%;width:260px;height:260px;border:1px solid rgba(80,243,255,.24);border-radius:35%;transform:rotate(24deg);pointer-events:none;animation:glass-spin 18s linear infinite}
+.send-inline-head,.send-inline-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative}.send-inline-head h3{font-size:18px;margin:7px 0 4px;color:#e9faff}.send-inline-head p{font-size:12px;color:#acd4e9;margin:0}.send-inline-state{border:1px solid rgba(91,223,255,.4);border-radius:20px;padding:7px 12px;color:#8eeeff;font-size:11px;white-space:nowrap}.send-inline-track{height:10px;margin:20px 0 12px;border:1px solid rgba(92,216,255,.35);border-radius:30px;background:rgba(3,12,29,.8);overflow:hidden}.send-inline-track i{display:block;height:100%;border-radius:30px;background:linear-gradient(90deg,#208dff,#40f8f2,#aa72ff);box-shadow:0 0 18px #54eeff;transition:width .6s ease;position:relative}.send-inline-track i:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,rgba(255,255,255,.55),transparent);animation:send-shimmer 2.2s linear infinite}.send-inline-bottom{font-size:12px;color:#afd8ee}.send-inline-bottom>div{display:flex;gap:9px}.button-danger{background:rgba(104,23,53,.45);border:1px solid rgba(255,125,151,.65);color:#ffe1e8}.button-danger:hover{background:rgba(158,34,71,.7)}@keyframes send-shimmer{from{transform:translateX(-110%)}to{transform:translateX(110%)}}@media(max-width:620px){.send-inline-head,.send-inline-bottom{align-items:flex-start;flex-direction:column}.send-job-inline{padding:17px}}
+
+/* Progression indépendante intégrée sous les actions de chaque campagne. */
+.campaign-send-progress{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .48s cubic-bezier(.2,.8,.2,1),opacity .38s ease;min-width:0}
+.campaign-send-progress.expanded{grid-template-rows:1fr;opacity:1}
+.campaign-send-progress-inner{min-height:0;overflow:hidden;min-width:0}
+.campaign-send-progress.expanded .campaign-send-progress-inner{border-top:1px solid rgba(113,221,255,.24);padding-top:16px}
+.campaign-progress-head{display:flex;align-items:center;gap:10px;color:#d7f7ff;font-size:12px}
+.campaign-progress-head strong{margin-left:auto;color:#80f1ff;font-variant-numeric:tabular-nums}
+.campaign-progress-stage{min-width:0;overflow-wrap:anywhere}
+.campaign-progress-orbit{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border:1px solid #57e5ff88;border-radius:9px;color:#85f9ff;box-shadow:0 0 15px #33cfff55;animation:campaign-orbit 4s ease-in-out infinite}
+.campaign-progress-track{height:9px;margin:13px 0 12px;background:rgba(3,12,29,.8);border:1px solid rgba(93,216,255,.4);border-radius:99px;overflow:hidden}
+.campaign-progress-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#208dff,#40f8f2,#aa72ff);box-shadow:0 0 18px #54eeff;transition:width .65s ease;position:relative}
+.campaign-progress-track i:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,rgba(255,255,255,.55),transparent);animation:send-shimmer 2.2s linear infinite}
+.campaign-progress-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#acd7ec}
+.campaign-progress-cancel{font-size:11px;padding:8px 11px}
+@keyframes campaign-orbit{50%{transform:rotate(45deg);box-shadow:0 0 24px #8e78ff99}}
+@media(prefers-reduced-motion:reduce){.campaign-send-progress,.campaign-progress-track i{transition:none}.campaign-progress-orbit,.campaign-progress-track i:after{animation:none}}
+
+/* Dernier run intégré dans la carte : barre et Stop sur une seule ligne. */
+.campaign-progress-meta{font-size:11px;color:#a8c8dd;margin-bottom:9px}
+.campaign-progress-line{display:flex;align-items:center;gap:12px}
+.campaign-progress-line .campaign-progress-track{flex:1;min-width:0}
+.campaign-progress-line .campaign-progress-cancel{flex-shrink:0}
+
+/* Creation : formulaire seul. Edition : journal propre a la campagne. */
+.campaign-dialog.campaign-is-new{width:min(920px,calc(100vw - 28px))}
+.campaign-dialog.campaign-is-new .campaign-dialog-layout{grid-template-columns:minmax(0,1fr)}
+.campaign-dialog.campaign-is-new .campaign-activity{display:none!important}
+.campaign-dialog:not(.campaign-is-new) #env-test-email,.campaign-dialog:not(.campaign-is-new) #env-test-email-note{display:none}

@@ -12,6 +12,7 @@ def init():
  with store._db_session() as c:
   c.executescript('''CREATE TABLE IF NOT EXISTS app_settings(key TEXT PRIMARY KEY,value TEXT NOT NULL); CREATE TABLE IF NOT EXISTS email_templates(id TEXT PRIMARY KEY,name TEXT NOT NULL,description TEXT NOT NULL DEFAULT '',html TEXT NOT NULL,updated_at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS rss_checks(link_id INTEGER PRIMARY KEY,checked_at TEXT NOT NULL,result TEXT,http_status INTEGER,message TEXT NOT NULL,valid INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS rss_check_runs(id INTEGER PRIMARY KEY AUTOINCREMENT,started_at TEXT NOT NULL,finished_at TEXT,checked INTEGER NOT NULL DEFAULT 0,summary_json TEXT NOT NULL DEFAULT '{}'); CREATE TABLE IF NOT EXISTS campaigns(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL UNIQUE,edition TEXT NOT NULL DEFAULT 'France',template_id TEXT NOT NULL DEFAULT 'classic',frequency TEXT NOT NULL DEFAULT 'daily',send_time TEXT NOT NULL DEFAULT '08:00',weekdays TEXT NOT NULL DEFAULT '[]',recipients TEXT NOT NULL DEFAULT '',media_ids TEXT NOT NULL DEFAULT '[]',link_ids TEXT NOT NULL DEFAULT '[]',enabled INTEGER NOT NULL DEFAULT 0,last_run TEXT,last_status TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);''')
   cols={row['name'] for row in c.execute('PRAGMA table_info(campaigns)')}
+  if 'subtitle' not in cols: c.execute("ALTER TABLE campaigns ADD COLUMN subtitle TEXT NOT NULL DEFAULT ''")
   if 'sent_count' not in cols: c.execute('ALTER TABLE campaigns ADD COLUMN sent_count INTEGER NOT NULL DEFAULT 0')
   c.execute("INSERT OR IGNORE INTO app_settings VALUES('schedule_enabled','false')"); c.execute("INSERT OR IGNORE INTO app_settings VALUES('schedule_time','08:00')")
   for t in DEFAULT_TEMPLATES: c.execute('INSERT OR IGNORE INTO email_templates VALUES(?,?,?,?,?)',(t['id'],t['name'],t['description'],t['html'],datetime.now(timezone.utc).isoformat()))
@@ -73,13 +74,14 @@ def campaigns():
 def save_campaign(data, campaign_id=None):
  init()
  now=datetime.now(timezone.utc).isoformat()
+ subtitle=str(data.get('subtitle') or '').strip()[:240]
  vals=(data['name'].strip(),data.get('edition','France'),data.get('template_id','classic'),data.get('frequency','daily'),data.get('send_time','08:00'),json.dumps(data.get('weekdays',[])),data.get('recipients','').strip(),json.dumps(data.get('media_ids',[])),json.dumps(data.get('link_ids',[])),int(bool(data.get('enabled'))),now)
  with store._db_session() as c:
   if campaign_id:
-   cur=c.execute('UPDATE campaigns SET name=?,edition=?,template_id=?,frequency=?,send_time=?,weekdays=?,recipients=?,media_ids=?,link_ids=?,enabled=?,updated_at=? WHERE id=?',(*vals,campaign_id))
+   cur=c.execute('UPDATE campaigns SET name=?,edition=?,template_id=?,frequency=?,send_time=?,weekdays=?,recipients=?,media_ids=?,link_ids=?,enabled=?,updated_at=?,subtitle=? WHERE id=?',(*vals,subtitle,campaign_id))
    if not cur.rowcount: raise ValueError('Automatisation introuvable.')
   else:
-   c.execute('INSERT INTO campaigns(name,edition,template_id,frequency,send_time,weekdays,recipients,media_ids,link_ids,enabled,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(*vals[:-1],now,now))
+   c.execute('INSERT INTO campaigns(name,edition,template_id,frequency,send_time,weekdays,recipients,media_ids,link_ids,enabled,created_at,updated_at,subtitle) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',(*vals[:-1],now,now,subtitle))
  return next(x for x in campaigns() if x['name']==data['name'].strip())
 
 def delete_campaign(campaign_id):
@@ -92,86 +94,13 @@ def mark_campaign_test(campaign_id, status):
  with store._db_session() as c:c.execute('UPDATE campaigns SET last_run=?,last_status=? WHERE id=?',(datetime.now(timezone.utc).isoformat(),status,campaign_id))
 
 
-def send_campaign_now(campaign, chosen_links, template):
-    """Build and send the selected campaign immediately, independent of its schedule."""
-    import os, smtplib, ssl, html
-    from pathlib import Path
-    from email.mime.multipart import MIMEMultipart
-    from email.mime.text import MIMEText
-    import urllib.request
-    recipients = [x.strip() for x in (campaign.get('recipients') or '').split(',') if x.strip()]
-    if not recipients:
-        raise ValueError("Aucun destinataire n'est configuré pour cette campagne.")
-    # Lire le .env du dossier du projet à chaque envoi : le processus serveur
-    # peut avoir été lancé avant la dernière modification de ce fichier.
-    env_path = Path(__file__).resolve().parent / '.env'
-    file_values = {}
-    if env_path.is_file():
-        for raw_line in env_path.read_text(encoding='utf-8-sig').splitlines():
-            line = raw_line.strip()
-            if not line or line.startswith('#') or '=' not in line:
-                continue
-            key, value = line.split('=', 1)
-            value = value.strip()
-            if len(value) >= 2 and value[0] == value[-1] and value[0] in ('\"', "'"):
-                value = value[1:-1]
-            file_values[key.strip()] = value
-    def config_value(key, default=''):
-        # .env du projet prioritaire, environnement système en solution de repli.
-        return file_values.get(key, os.getenv(key, default)).strip()
-    sender = config_value('EMAIL_SENDER')
-    password = config_value('EMAIL_PASSWORD')
-    host = config_value('SMTP_HOST', 'smtp.gmail.com') or 'smtp.gmail.com'
-    port = int(config_value('SMTP_PORT', '587') or '587')
-    use_ssl = config_value('SMTP_USE_SSL', 'false').lower() == 'true'
-    # SMTP AUTH n'est disponible chez Gmail qu'après STARTTLS sur le port 587.
-    # Forcer STARTTLS sur 587 même si un ancien .env contient SMTP_USE_TLS=false.
-    use_tls = config_value('SMTP_USE_TLS', 'true').lower() == 'true' or (port == 587 and not use_ssl)
-    if use_ssl and use_tls:
-        raise ValueError('Configuration SMTP incohérente : active SSL ou STARTTLS, pas les deux.')
-    if not sender or not password:
-        raise ValueError("Configure EMAIL_SENDER et EMAIL_PASSWORD dans Paramètres avant l'envoi.")
-    articles=[]
-    for link in chosen_links:
-        try:
-            req=urllib.request.Request(link['url'],headers={'User-Agent':'TheDailyBriefing/1.0','Accept':'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'})
-            with urllib.request.urlopen(req, timeout=int(config_value('REQUEST_TIMEOUT', '12') or '12')) as response: body=response.read(1_500_000)
-            root=ET.fromstring(body)
-            for node in root.iter():
-                if node.tag.lower().endswith(('item','entry')):
-                    def child(suffix):
-                        for ch in node:
-                            if ch.tag.lower().endswith(suffix):
-                                return (ch.text or ch.attrib.get('href') or '').strip()
-                        return ''
-                    title=child('title'); url=child('link'); desc=child('description') or child('summary')
-                    if title:
-                        articles.append((title,url or link['url'],desc,link.get('topic') or link.get('url')))
-                    if len(articles)>=60: break
-        except Exception:
-            continue
-        if len(articles)>=60: break
-    if not articles:
-        raise ValueError("Aucun article n'a pu être récupéré depuis les flux sélectionnés. Vérifie les URL RSS.")
-    content='<div style="font-family:Arial,sans-serif">'+''.join(f'<article style="padding:16px 0;border-bottom:1px solid #ddd"><small>{html.escape(str(source))}</small><h2 style="font-size:19px"><a href="{html.escape(url,quote=True)}">{html.escape(title)}</a></h2><p>{html.escape(re.sub("<[^>]+>", " ", desc)[:500])}</p></article>' for title,url,desc,source in articles)+'</div>'
-    date=datetime.now().astimezone().strftime('%d/%m/%Y')
-    body=template['html'].replace('{{ briefing_title }}',html.escape(campaign['name'])).replace('{{ briefing_date }}',date).replace('{{ briefing_content }}',content)
-    message_subject=f"The Daily Briefing — {campaign['name']} — {date}"
-    smtp_cls=smtplib.SMTP_SSL if use_ssl else smtplib.SMTP
-    context=ssl.create_default_context()
-    with smtp_cls(host, port, timeout=30) as server:
-        if use_tls and not use_ssl:
-            server.ehlo()
-            server.starttls(context=context)
-            server.ehlo()
-        # Refuser explicitement une connexion non chiffrée pour éviter un login SMTP en clair.
-        if not use_ssl and not use_tls:
-            raise ValueError('SMTP non sécurisé : active STARTTLS (recommandé, port 587) ou SSL (port 465).')
-        server.login(sender,password)
-        for recipient in recipients:
-            msg=MIMEMultipart('alternative'); msg['Subject']=message_subject; msg['From']=sender; msg['To']=recipient
-            msg.attach(MIMEText(body,'html','utf-8')); server.sendmail(sender,[recipient],msg.as_string())
-    status=f"Envoi manuel réussi : {len(recipients)} destinataire(s), {len(articles)} article(s)."
+def send_campaign_now(campaign, chosen_links, template, progress_callback=None):
+    """Envoi éditorial complet, avec historique d’œuvres par campagne."""
+    from professional_newsletter import send_professional_campaign
+    media_by_link = {link["id"]: media["media"] for media in store.get_media() for link in media["links"]}
+    selected = [{**link, "_media": media_by_link.get(link["id"], "Média")} for link in chosen_links]
+    result = send_professional_campaign(campaign, selected, progress_callback=progress_callback)
     with store._db_session() as c:
-        c.execute('UPDATE campaigns SET last_run=?,last_status=?,sent_count=sent_count+? WHERE id=?',(datetime.now(timezone.utc).isoformat(),status,len(recipients),campaign['id']))
-    return {'message':status,'recipients':len(recipients),'articles':len(articles)}
+        c.execute('UPDATE campaigns SET last_run=?,last_status=?,sent_count=sent_count+? WHERE id=?',
+                  (datetime.now(timezone.utc).isoformat(), result['message'], result['recipients'], campaign['id']))
+    return result
