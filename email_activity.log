@@ -44,3 +44,4 @@
 {"time": "2026-10-24T12:39:13+02:00", "kind": "manual-send", "message": "Newsletter complète envoyée : 1 destinataire(s), 5 analyses, 15 brèves, 1 œuvre du jour.", "details": {"campaign_id": 3, "recipients": 1, "articles": 35}}
 {"time": "2026-10-24T12:44:55+02:00", "kind": "automatic-rss", "message": "Contrôle RSS automatique : 76 flux vérifiés", "details": {"summary": {"ok": 73, "network_error": 1, "invalid_feed": 1, "http_error": 1}}}
 {"time": "2026-10-24T12:50:27+02:00", "kind": "manual-send", "message": "Newsletter complète envoyée : 1 destinataire(s), 5 analyses, 15 brèves, 1 œuvre du jour.", "details": {"campaign_id": 4, "recipients": 1, "articles": 174}}
+{"time": "2026-10-24T13:09:36+02:00", "kind": "automatic-rss", "message": "Contrôle RSS automatique : 76 flux vérifiés", "details": {"summary": {"ok": 73, "network_error": 1, "invalid_feed": 1, "http_error": 1}}}

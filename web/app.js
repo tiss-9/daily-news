@@ -200,18 +200,59 @@ function renderTemplatePreview(){const frame=$('#template-preview-frame');if(!fr
 $('#template-preview')?.addEventListener('click',renderTemplatePreview);$('#template-html')?.addEventListener('input',renderTemplatePreview);
 
 function campaignPayloadFromForm(){
- const checkedMedia=[...document.querySelectorAll('.campaign-media-check:checked')].map(x=>Number(x.value));
- const checkedLinks=[...document.querySelectorAll('.campaign-link-check:checked')].map(x=>Number(x.value));
- const weekdays=[...document.querySelectorAll('#campaign-weekdays input:checked')].map(x=>Number(x.value));
- return {name:$('#campaign-name').value.trim(),subtitle:$('#campaign-subtitle').value.trim(),template_id:$('#campaign-template').value,frequency:$('#campaign-frequency').value,send_time:$('#campaign-time').value,weekdays,recipients:$('#campaign-recipients').value,media_ids:checkedMedia,link_ids:checkedLinks,enabled:$('#campaign-enabled').checked};
+  // Media entier -> media_ids ; selection partielle -> link_ids.
+  // Evite d'inclure des liens decochés via le media parent cote serveur.
+  const checkedMedia=[];
+  const checkedLinks=[];
+  $$('.campaign-source', $('#campaign-sources')).forEach(source=>{
+    const mediaCheckbox=$('.campaign-media-check',source);
+    const links=$$('.campaign-link-check',source);
+    const selected=links.filter(box=>box.checked);
+    if(links.length && selected.length===links.length){
+      checkedMedia.push(Number(mediaCheckbox.value));
+    }else{
+      checkedLinks.push(...selected.map(box=>Number(box.value)));
+    }
+  });
+  const weekdays=$$('#campaign-weekdays input:checked').map(x=>Number(x.value));
+  return {name:$('#campaign-name').value.trim(),subtitle:$('#campaign-subtitle').value.trim(),template_id:$('#campaign-template').value,frequency:$('#campaign-frequency').value,send_time:$('#campaign-time').value,weekdays,recipients:$('#campaign-recipients').value,media_ids:checkedMedia,link_ids:checkedLinks,enabled:$('#campaign-enabled').checked};
 }
 function campaignCard(c){const mediaCount=(c.media_ids||[]).length,linkCount=(c.link_ids||[]).length;const status=c.last_status||'Aucun test effectué';return `<article class="campaign-card glass"><div class="campaign-card-head"><div class="campaign-icon">✦</div><div><h3>${escapeHtml(c.name)}</h3><div class="campaign-card-sub">${escapeHtml((emailTemplates.find(t=>t.id===c.template_id)||{}).name||c.template_id)}</div></div><span class="campaign-state ${c.enabled?'enabled':''}">${c.enabled?'Activée':'Désactivée'}</span></div><div class="campaign-meta"><div><span>Fréquence</span><strong>${({daily:'Tous les jours',weekdays:'Jours ouvrés',weekly:'Chaque semaine',custom:'Jours choisis'})[c.frequency]||c.frequency}</strong></div><div><span>Heure</span><strong>${escapeHtml(c.send_time)}</strong></div><div><span>Sources sélectionnées</span><strong>${mediaCount} média(s) · ${linkCount} lien(s)</strong></div><div><span>Destinataires</span><strong>${(c.recipients||'').split(',').filter(x=>x.trim()).length||0}</strong></div></div><div class="campaign-last-status">${escapeHtml(status)}</div><div class="campaign-actions"><button class="button button-secondary campaign-edit" data-id="${c.id}">Configurer</button><button class="button button-primary campaign-send" data-id="${c.id}">▶ Lancer manuellement</button><button class="button button-ghost campaign-delete" data-id="${c.id}" aria-label="Supprimer">Supprimer</button></div><div class="campaign-send-progress" data-send-progress="${c.id}" aria-live="polite"><div class="campaign-send-progress-inner"></div></div></article>`}
 async function loadCampaigns(){try{const d=await api('/api/campaigns');campaignItems=d.campaigns||[];refreshAutomationFilter();renderMediaList();$('#campaign-grid').innerHTML=campaignItems.length?campaignItems.map(campaignCard).join(''):'<div class="settings-card glass"><h2>Aucune automatisation</h2><p>Crée ta première campagne avec le bouton +.</p></div>';renderDashboardCampaigns();renderSendJob();}catch(e){$('#campaign-grid').innerHTML=`<div class="settings-card glass">${escapeHtml(e.message)}</div>`}}
 function renderDashboardCampaigns(){const box=$('#dashboard-campaign-metrics');if(!box)return;box.innerHTML=campaignItems.length?campaignItems.map(c=>{const selectedMedia=new Set(c.media_ids||[]);const selectedLinks=new Set(c.link_ids||[]);const campaignLinks=allMedia.flatMap(m=>(m.links||[]).filter(l=>selectedLinks.has(l.id)||selectedMedia.has(m.id)));const mediaCount=allMedia.filter(m=>selectedMedia.has(m.id)||(m.links||[]).some(l=>selectedLinks.has(l.id))).length;const linkCount=campaignLinks.length;const verifiedCount=campaignLinks.filter(l=>l.status==='Validée').length;const verifiedPercent=linkCount?Math.round(verifiedCount/linkCount*100):0;const recipientCount=(c.recipients||'').split(',').filter(x=>x.trim()).length;return `<article class="campaign-card glass dashboard-campaign-card"><div class="campaign-card-head"><div class="campaign-icon">✦</div><div><h3>${escapeHtml(c.name)}</h3><div class="campaign-card-sub">${c.enabled?'Automatisation activée':'Automatisation désactivée'}</div></div><span class="campaign-state ${c.enabled?'enabled':''}">${c.enabled?'Activée':'Désactivée'}</span></div><div class="dashboard-campaign-stats"><div><span>Médias sources</span><strong>${mediaCount}</strong></div><div><span>Liens RSS</span><strong>${linkCount}</strong></div><div><span>Destinataires</span><strong>${recipientCount}</strong></div><div><span>Envois effectués</span><strong>${Number(c.sent_count||0)}</strong></div></div><div class="campaign-verification"><div class="campaign-verification-label"><span>Sources vérifiées par l’automatisation</span><strong>${verifiedPercent}% <small>(${verifiedCount}/${linkCount})</small></strong></div><div class="campaign-verification-track"><i style="width:${verifiedPercent}%"></i></div></div><div class="campaign-last-status">${escapeHtml(c.last_status||'Aucun envoi enregistré')}</div></article>`}).join(''):'<div class="settings-card glass"><h2>Aucune campagne</h2><p>Crée une automatisation pour afficher ses indicateurs ici.</p></div>'}
-function populateCampaignSources(campaign=null){const selectedMedia=new Set(campaign?.media_ids||[]),selectedLinks=new Set(campaign?.link_ids||[]);$('#campaign-sources').innerHTML=allMedia.map(m=>`<div class="campaign-source"><div class="campaign-source-head"><input class="campaign-media-check" type="checkbox" value="${m.id}" ${selectedMedia.has(m.id)?'checked':''} aria-label="Sélectionner le média"><span>${escapeHtml(m.media)} <small>· ${m.links.length} lien(s)</small></span><button class="source-expand" type="button" data-source="${m.id}">⌄</button></div><div class="campaign-link-options hidden" data-options="${m.id}">${m.links.map(l=>`<label class="campaign-link-option"><input class="campaign-link-check" type="checkbox" value="${l.id}" ${selectedLinks.has(l.id)?'checked':''}><span>${escapeHtml(l.topic||l.url)}<br><small>${escapeHtml(l.url)}</small></span></label>`).join('')}</div></div>`).join('')||'<p>Aucun média disponible.</p>';}
+function syncCampaignMediaCheckbox(source){
+  const mediaCheckbox=$('.campaign-media-check',source);
+  const links=$$('.campaign-link-check',source);
+  const checkedCount=links.filter(input=>input.checked).length;
+  mediaCheckbox.disabled=links.length===0;
+  mediaCheckbox.checked=links.length>0 && checkedCount===links.length;
+  mediaCheckbox.indeterminate=checkedCount>0 && checkedCount<links.length;
+}
+function populateCampaignSources(campaign=null){
+  const selectedMedia=new Set(campaign?.media_ids||[]);
+  const selectedLinks=new Set(campaign?.link_ids||[]);
+  const host=$('#campaign-sources');
+  host.innerHTML=allMedia.map(m=>{
+    const entireMedia=selectedMedia.has(m.id);
+    return `<div class="campaign-source" data-media-id="${m.id}"><div class="campaign-source-head"><input class="campaign-media-check" type="checkbox" value="${m.id}" ${entireMedia?'checked':''} aria-label="Sélectionner tous les liens de ${escapeHtml(m.media)}"><span>${escapeHtml(m.media)} <small>· ${m.links.length} lien(s)</small></span><button class="source-expand" type="button" data-source="${m.id}">⌄</button></div><div class="campaign-link-options hidden" data-options="${m.id}">${m.links.map(l=>`<label class="campaign-link-option"><input class="campaign-link-check" type="checkbox" value="${l.id}" ${entireMedia||selectedLinks.has(l.id)?'checked':''}><span>${escapeHtml(l.topic||l.url)}<br><small>${escapeHtml(l.url)}</small></span></label>`).join('')}</div></div>`;
+  }).join('')||'<p>Aucun média disponible.</p>';
+  $$('.campaign-source',host).forEach(syncCampaignMediaCheckbox);
+}
 function openCampaign(c=null){$('#campaign-form').reset();$('#campaign-id').value=c?.id||'';$('#campaign-dialog-title').textContent=c?'Configurer '+c.name:'Nouvelle automatisation';$('#campaign-name').value=c?.name||'';$('#campaign-subtitle').value=c?.subtitle||'';$('#campaign-template').innerHTML=emailTemplates.map(t=>`<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join('');$('#campaign-template').value=c?.template_id||emailTemplates[0]?.id||'classic';$('#campaign-frequency').value=c?.frequency||'daily';$('#campaign-time').value=c?.send_time||'08:00';$('#campaign-recipients').value=c?.recipients||'';$('#campaign-enabled').checked=!!c?.enabled;$('#campaign-weekdays').classList.toggle('hidden',!['custom','weekly'].includes($('#campaign-frequency').value));$('#campaign-weekdays').querySelectorAll('input').forEach(x=>x.checked=(c?.weekdays||[]).includes(Number(x.value)));populateCampaignSources(c);$('#campaign-note').textContent='';$('#campaign-dialog').classList.toggle('campaign-is-new',!c);$('#campaign-dialog').showModal();if(c)refreshActivityLogs();else $('#campaign-activity-logs').innerHTML='';}
 $('#campaign-create')?.addEventListener('click',()=>openCampaign());
 $('#campaign-frequency')?.addEventListener('change',e=>$('#campaign-weekdays').classList.toggle('hidden',!['custom','weekly'].includes(e.target.value)));
+// Le parent selectionne tous ses flux ; les liens individuels synchronisent
+// le parent (coché, décoché ou état indéterminé).
+$('#campaign-sources')?.addEventListener('change',e=>{
+  const source=e.target.closest('.campaign-source');
+  if(!source)return;
+  if(e.target.matches('.campaign-media-check')){
+    $$('.campaign-link-check',source).forEach(link=>{link.checked=e.target.checked;});
+  }
+  if(e.target.matches('.campaign-media-check, .campaign-link-check')){
+    syncCampaignMediaCheckbox(source);
+  }
+});
 $('#campaign-sources')?.addEventListener('click',e=>{const b=e.target.closest('.source-expand');if(!b)return;const box=$(`#campaign-sources [data-options="${b.dataset.source}"]`);box.classList.toggle('hidden');b.textContent=box.classList.contains('hidden')?'⌄':'⌃'});
 $('#campaign-form')?.addEventListener('submit',async e=>{e.preventDefault();const id=$('#campaign-id').value;const payload=campaignPayloadFromForm();try{const r=await api(id?`/api/campaigns/${id}`:'/api/campaigns',{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});$('#campaign-dialog').close();await loadCampaigns();toast('Automatisation enregistrée.');}catch(err){$('#campaign-note').textContent=err.message;toast(err.message,true)}});
 $('#campaign-grid')?.addEventListener('click',async e=>{const edit=e.target.closest('.campaign-edit'),send=e.target.closest('.campaign-send'),del=e.target.closest('.campaign-delete');if(edit){openCampaign(campaignItems.find(c=>c.id===Number(edit.dataset.id)));return}if(send){const campaign=campaignItems.find(c=>c.id===Number(send.dataset.id));const count=(campaign?.recipients||'').split(',').filter(x=>x.trim()).length;if(!count){toast('Configure au moins un destinataire avant l’envoi.',true);return}send.disabled=true;try{await api(`/api/campaigns/${send.dataset.id}/send`,{method:'POST'});await pollSendJobs()}catch(err){toast(err.message,true)}finally{if(!lastSendJobs[String(send.dataset.id)]?.running)send.disabled=false}return}if(del&&confirm('Supprimer cette automatisation ?')){try{await api(`/api/campaigns/${del.dataset.id}`,{method:'DELETE'});await loadCampaigns();toast('Automatisation supprimée.')}catch(err){toast(err.message,true)}}});
@@ -234,6 +275,11 @@ loadEnvSettings();
 let lastSendJobs = {};
 let sendJobsInitialized = false;
 function showSendJobDialog(){const d=$('#send-job-dialog');if(d&&!d.open)d.showModal()}
+// Un run termine ne doit jamais relancer les effets geometriques, meme si
+// une ancienne entree de suivi contient encore running=true.
+function isCampaignJobRunning(job){
+ return Boolean(job && job.running === true && job.done !== true && !job.finished_at && !job.cancelled && !job.error);
+}
 function renderSendJob(){
  const jobs=Object.values(lastSendJobs);
  // Un suivi par campagne, dans sa carte et juste sous les boutons.
@@ -241,23 +287,27 @@ function renderSendJob(){
    const id=Number(panel.dataset.sendProgress),job=lastSendJobs[String(id)];
    const card=panel.closest('.campaign-card');
    const sendButton=card?.querySelector('.campaign-send');
-   if(sendButton){sendButton.disabled=!!job?.running;sendButton.textContent=job?.running?'◈ Envoi en cours':'▶ Lancer manuellement'}
-   if(!job){panel.classList.remove('expanded');panel.querySelector('.campaign-send-progress-inner').innerHTML='';return}
-   const pct=Math.max(0,Math.min(100,Number(job.progress||0)));
-   const state=job.cancelled?'Annulé':job.cancel_requested?'Annulation demandée':job.running?'En cours':job.error?'Échec':'Terminé';
+   if(sendButton){sendButton.disabled=isCampaignJobRunning(job);sendButton.textContent=isCampaignJobRunning(job)?'◈ Envoi en cours':'▶ Lancer manuellement'}
+   if(!job){panel.classList.remove('expanded','is-running');panel.removeAttribute('data-run-state');panel.querySelector('.campaign-send-progress-inner').innerHTML='';return}
+   const isRunning=isCampaignJobRunning(job);
+   panel.classList.toggle('is-running',isRunning);
+   panel.dataset.runState=isRunning?'running':'finished';
+    const pct=Math.max(0,Math.min(100,Number(job.progress||0)));
+   const state=job.cancelled?'Annulé':job.cancel_requested&&isRunning?'Annulation demandée':isRunning?'En cours':job.error?'Échec':'Terminé';
    const runTime=job.started_at?new Date(job.started_at).toLocaleString('fr-FR'):'Date inconnue';
    const origin=job.origin==='scheduled'?'Automatique':'Manuel';
+   const jobGlyph=isRunning?'✦':job.cancelled?'−':job.error?'×':'✓';
    const inner=panel.querySelector('.campaign-send-progress-inner');
    // Préserver le DOM et les transitions entre deux interrogations du serveur.
    if(inner.dataset.state!==state || inner.dataset.stage!==(job.error||job.stage||'') || inner.dataset.pct!==String(pct) || inner.dataset.runTime!==runTime){
      inner.dataset.state=state;inner.dataset.stage=job.error||job.stage||'';inner.dataset.pct=String(pct);inner.dataset.runTime=runTime;
-     inner.innerHTML=`<div class="campaign-progress-meta">Dernier lancement : ${escapeHtml(runTime)} · ${escapeHtml(origin)}</div><div class="campaign-progress-head"><span class="campaign-progress-orbit" aria-hidden="true">✦</span><span class="campaign-progress-stage">${escapeHtml(job.error||job.stage||'Préparation…')}</span><strong>${pct}%</strong></div><div class="campaign-progress-line"><div class="campaign-progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progression de ${escapeHtml(job.name||'la campagne')}"><i style="width:${pct}%"></i></div>${job.running?`<button type="button" class="button button-danger campaign-progress-cancel" ${job.cancel_requested?'disabled':''}>${job.cancel_requested?'Arrêt demandé':'Stop'}</button>`:''}</div><div class="campaign-progress-foot"><span>${escapeHtml(state)}</span><span>${escapeHtml(job.finished_at?'Fin : '+new Date(job.finished_at).toLocaleString('fr-FR'):'Traitement en arrière-plan')}</span></div>`;
+     inner.innerHTML=`<div class="campaign-progress-meta">Dernier lancement : ${escapeHtml(runTime)} · ${escapeHtml(origin)}</div><div class="campaign-progress-head"><span class="campaign-progress-orbit" aria-hidden="true">${jobGlyph}</span><span class="campaign-progress-stage">${escapeHtml(job.error||job.stage||'Préparation…')}</span><strong>${pct}%</strong></div><div class="campaign-progress-line"><div class="campaign-progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progression de ${escapeHtml(job.name||'la campagne')}"><i style="width:${pct}%"></i></div>${isRunning?`<button type="button" class="button button-danger campaign-progress-cancel" ${job.cancel_requested?'disabled':''}>${job.cancel_requested?'Arrêt demandé':'Stop'}</button>`:''}</div><div class="campaign-progress-foot"><span>${escapeHtml(state)}</span><span>${escapeHtml(job.finished_at?'Fin : '+new Date(job.finished_at).toLocaleString('fr-FR'):'Traitement en arrière-plan')}</span></div>`;
      inner.querySelector('.campaign-progress-cancel')?.addEventListener('click',()=>requestSendCancel(id));
    }
    panel.classList.add('expanded');
  });
  // L'indicateur flottant permet de retrouver les campagnes actives depuis les autres pages.
- const widget=$('#send-job-widget');const active=jobs.filter(j=>j.running);
+ const widget=$('#send-job-widget');const active=jobs.filter(isCampaignJobRunning);
  if(widget){widget.classList.toggle('hidden',!active.length);if(active.length){widget.innerHTML=`<button class="send-job-chip" type="button">◈ ${active.length} envoi${active.length>1?'s':''} en cours · ${escapeHtml(active.map(j=>j.name).join(', '))}</button>`;widget.querySelector('button').onclick=()=>{document.querySelector('[data-page="automation"]')?.click();};}}
  for(const job of jobs){if(sendJobsInitialized&&job.done&&!job._notified){job._notified=true;if(job.error)toast(`Échec de ${job.name} : ${job.error}`,true);else if(job.cancelled)toast(`Envoi annulé : ${job.name}`);else toast(job.result?.message||`Envoi terminé : ${job.name}`);loadCampaigns();}}
 }
