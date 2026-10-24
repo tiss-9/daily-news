@@ -1,0 +1,8 @@
+requests
+feedparser
+beautifulsoup4
+anthropic
+python-dotenv
+ddgs
+google-genai
+streamlit>=1.38,<2.0

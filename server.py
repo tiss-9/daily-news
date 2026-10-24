@@ -68,27 +68,75 @@ def get_activity_logs():
 
 @app.post("/api/env/test-email")
 def send_env_test_email():
-    cfg=_read_env(); recipient=cfg.get("TEST_EMAIL_TO","").strip(); sender=cfg.get("EMAIL_SENDER","").strip(); password=cfg.get("EMAIL_PASSWORD","").strip()
-    if not recipient: raise HTTPException(400,"Renseigne TEST_EMAIL_TO dans Paramètres.")
-    if not sender or not password: raise HTTPException(400,"Configure EMAIL_SENDER et EMAIL_PASSWORD dans Paramètres.")
-    host=cfg.get("SMTP_HOST","smtp.gmail.com").strip(); port=int(cfg.get("SMTP_PORT","587")); use_ssl=cfg.get("SMTP_USE_SSL","false").lower()=="true"; use_tls=cfg.get("SMTP_USE_TLS","true").lower()=="true"
+    # Toutes les erreurs, y compris les paramètres manquants, doivent apparaître
+    # dans le journal pour éviter les messages génériques côté interface.
+    recipient = sender = host = ""
+    port = None
+    stage = "lecture de la configuration"
     try:
-        today=datetime.now().astimezone().strftime("%d/%m/%Y")
-        content='<h2>Test d’envoi — The Daily Briefing</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><img src="https://placehold.co/600x180/10213c/65d8ff?text=The+Daily+Briefing" alt="Image de test" style="max-width:100%;height:auto"><p>Second bloc de contenu pour vérifier le rendu HTML du message.</p><img src="https://placehold.co/600x120/183a64/ffffff?text=Placeholder+image" alt="Image placeholder" style="max-width:100%;height:auto">'
-        template=next((t for t in automation.templates() if t["id"]=="classic"),automation.templates()[0])
-        body=template["html"].replace("{{ briefing_title }}","Test d’envoi The Daily Briefing").replace("{{ briefing_date }}",today).replace("{{ briefing_content }}",content)
-        msg=MIMEMultipart("alternative"); msg["Subject"]=f"[TEST] The Daily Briefing — {today}"; msg["From"]=sender; msg["To"]=recipient; msg.attach(MIMEText(body,"html","utf-8"))
-        cls=smtplib.SMTP_SSL if use_ssl else smtplib.SMTP
-        with cls(host,port,timeout=25) as smtp:
-            if use_tls and not use_ssl: smtp.starttls(context=ssl.create_default_context())
-            smtp.login(sender,password); smtp.sendmail(sender,[recipient],msg.as_string())
-        message=f"E-mail de test envoyé à {recipient}."; _log_event("test-email",message,{"recipient":recipient,"smtp_host":host})
-        return {"ok":True,"message":message}
+        cfg = _read_env()
+        recipient = cfg.get("TEST_EMAIL_TO", "").strip()
+        sender = cfg.get("EMAIL_SENDER", "").strip()
+        password = cfg.get("EMAIL_PASSWORD", "").strip()
+        host = (cfg.get("SMTP_HOST") or "smtp.gmail.com").strip()
+        stage = "validation de la configuration"
+        if not recipient:
+            raise ValueError("TEST_EMAIL_TO est vide : renseigne le destinataire dans Paramètres.")
+        if not sender:
+            raise ValueError("EMAIL_SENDER est vide : renseigne l'adresse expéditeur dans Paramètres.")
+        if not password:
+            raise ValueError("EMAIL_PASSWORD est vide : renseigne le mot de passe d'application dans Paramètres.")
+        use_ssl = cfg.get("SMTP_USE_SSL", "false").lower() == "true"
+        use_tls = cfg.get("SMTP_USE_TLS", "true").lower() == "true"
+        raw_port = (cfg.get("SMTP_PORT") or "").strip()
+        if not raw_port:
+            raw_port = "465" if use_ssl else "587"
+        try:
+            port = int(raw_port)
+        except (TypeError, ValueError):
+            raise ValueError("SMTP_PORT doit être un nombre (465 pour SSL ou 587 pour STARTTLS).")
+        if not 1 <= port <= 65535:
+            raise ValueError("SMTP_PORT doit être compris entre 1 et 65535.")
+        if use_ssl and use_tls:
+            raise ValueError("Configuration SMTP incohérente : active SSL ou STARTTLS, pas les deux.")
+        stage = "construction du message"
+        today = datetime.now().astimezone().strftime("%d/%m/%Y")
+        content = '<h2>Test d’envoi — The Daily Briefing</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><img src="https://placehold.co/600x180/10213c/65d8ff?text=The+Daily+Briefing" alt="Image de test" style="max-width:100%;height:auto"><p>Second bloc de contenu pour vérifier le rendu HTML du message.</p><img src="https://placehold.co/600x120/183a64/ffffff?text=Placeholder+image" alt="Image placeholder" style="max-width:100%;height:auto">'
+        templates = automation.templates()
+        template = next((t for t in templates if t["id"] == "classic"), templates[0] if templates else None)
+        if not template:
+            raise ValueError("Aucun template e-mail disponible.")
+        body = template["html"].replace("{{ briefing_title }}", "Test d’envoi The Daily Briefing").replace("{{ briefing_date }}", today).replace("{{ briefing_content }}", content)
+        msg = MIMEMultipart("alternative")
+        msg["Subject"] = f"[TEST] The Daily Briefing — {today}"
+        msg["From"] = sender
+        msg["To"] = recipient
+        msg.attach(MIMEText(body, "html", "utf-8"))
+        stage = "connexion SMTP"
+        cls = smtplib.SMTP_SSL if use_ssl else smtplib.SMTP
+        with cls(host, port, timeout=25) as smtp:
+            stage = "négociation TLS"
+            if use_tls and not use_ssl:
+                smtp.starttls(context=ssl.create_default_context())
+            stage = "authentification SMTP"
+            smtp.login(sender, password)
+            stage = "transmission du message"
+            refused = smtp.sendmail(sender, [recipient], msg.as_string())
+            if refused:
+                raise RuntimeError(f"Le serveur SMTP a refusé le destinataire : {refused}")
+        message = f"E-mail de test envoyé à {recipient}."
+        _log_event("test-email", message, {"recipient": recipient, "smtp_host": host, "smtp_port": port, "stage": "terminé"})
+        return {"ok": True, "message": message}
     except Exception as exc:
         trace = traceback.format_exc()
-        _log_event("error-test-email",f"Échec du test e-mail : {type(exc).__name__}: {exc}",{"recipient":recipient,"smtp_host":host,"smtp_port":port,"exception_type":type(exc).__name__,"traceback":trace})
-        logger.error("Échec du test e-mail — traceback complet :\n%s", trace)
-        raise HTTPException(502,f"Échec de l’envoi du test ({type(exc).__name__}) : {exc}")
+        # Ne jamais journaliser le mot de passe ni le contenu complet de la config.
+        details = {"stage": stage, "smtp_host": host, "smtp_port": port, "exception_type": type(exc).__name__, "traceback": trace}
+        if recipient:
+            details["recipient"] = recipient
+        _log_event("error-test-email", f"Échec pendant {stage} : {type(exc).__name__}: {exc}", details)
+        logger.exception("Échec du test e-mail pendant %s", stage)
+        status = 400 if isinstance(exc, ValueError) else 502
+        raise HTTPException(status_code=status, detail=f"Échec pendant {stage} — {type(exc).__name__}: {exc}") from exc
 
 def _env_path(): return ROOT / ".env"
 def _read_env():

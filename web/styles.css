@@ -74,7 +74,7 @@ h1, h2, p { margin-top: 0; }
 
 /* 2. Fond ambiant ---------------------------------------------------------- */
 /* Image de fond : remplace-la par une vraie photo (ex. /assets/ma-photo.jpg) si tu veux. */
-:root { --bg-image: url("/assets/earth-horizon.jpg"); }
+:root { --bg-image: url("/assets/blue-wave-wallpaper.jpg"); }
 .backdrop, .backdrop-shade { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 .backdrop {
   z-index: -2;

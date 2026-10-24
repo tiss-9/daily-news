@@ -934,7 +934,19 @@ def send_email(html_content, scope):
     log_print(f"Envoi de l'e-mail ({scope}) à {len(recipients)} destinataire(s)...")
 
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+        smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com").strip() or "smtp.gmail.com"
+        smtp_port = int(os.getenv("SMTP_PORT", "587").strip() or "587")
+        smtp_use_ssl = os.getenv("SMTP_USE_SSL", "false").strip().lower() == "true"
+        # STARTTLS est requis sur le port 587 pour que Gmail expose AUTH.
+        smtp_use_tls = os.getenv("SMTP_USE_TLS", "true").strip().lower() == "true" or (smtp_port == 587 and not smtp_use_ssl)
+        smtp_class = smtplib.SMTP_SSL if smtp_use_ssl else smtplib.SMTP
+        with smtp_class(smtp_host, smtp_port, timeout=30) as server:
+            if smtp_use_tls and not smtp_use_ssl:
+                server.ehlo()
+                server.starttls(context=ssl.create_default_context())
+                server.ehlo()
+            if not smtp_use_ssl and not smtp_use_tls:
+                raise ValueError("SMTP non sécurisé : active STARTTLS (port 587) ou SSL (port 465).")
             server.login(EMAIL_SENDER, EMAIL_PASSWORD)
             
             for recipient in recipients:

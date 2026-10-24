@@ -1,5 +1,5 @@
 from __future__ import annotations
-import json, urllib.request, urllib.error, xml.etree.ElementTree as ET
+import re, json, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 import source_store as store
 DEFAULT_TEMPLATES=[
@@ -95,25 +95,47 @@ def mark_campaign_test(campaign_id, status):
 def send_campaign_now(campaign, chosen_links, template):
     """Build and send the selected campaign immediately, independent of its schedule."""
     import os, smtplib, ssl, html
+    from pathlib import Path
     from email.mime.multipart import MIMEMultipart
     from email.mime.text import MIMEText
     import urllib.request
     recipients = [x.strip() for x in (campaign.get('recipients') or '').split(',') if x.strip()]
     if not recipients:
         raise ValueError("Aucun destinataire n'est configuré pour cette campagne.")
-    sender = os.getenv('EMAIL_SENDER', '').strip()
-    password = os.getenv('EMAIL_PASSWORD', '').strip()
-    host = os.getenv('SMTP_HOST', 'smtp.gmail.com').strip()
-    port = int(os.getenv('SMTP_PORT', '587'))
-    use_ssl = os.getenv('SMTP_USE_SSL', 'false').lower() == 'true'
-    use_tls = os.getenv('SMTP_USE_TLS', 'true').lower() == 'true'
+    # Lire le .env du dossier du projet à chaque envoi : le processus serveur
+    # peut avoir été lancé avant la dernière modification de ce fichier.
+    env_path = Path(__file__).resolve().parent / '.env'
+    file_values = {}
+    if env_path.is_file():
+        for raw_line in env_path.read_text(encoding='utf-8-sig').splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith('#') or '=' not in line:
+                continue
+            key, value = line.split('=', 1)
+            value = value.strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in ('\"', "'"):
+                value = value[1:-1]
+            file_values[key.strip()] = value
+    def config_value(key, default=''):
+        # .env du projet prioritaire, environnement système en solution de repli.
+        return file_values.get(key, os.getenv(key, default)).strip()
+    sender = config_value('EMAIL_SENDER')
+    password = config_value('EMAIL_PASSWORD')
+    host = config_value('SMTP_HOST', 'smtp.gmail.com') or 'smtp.gmail.com'
+    port = int(config_value('SMTP_PORT', '587') or '587')
+    use_ssl = config_value('SMTP_USE_SSL', 'false').lower() == 'true'
+    # SMTP AUTH n'est disponible chez Gmail qu'après STARTTLS sur le port 587.
+    # Forcer STARTTLS sur 587 même si un ancien .env contient SMTP_USE_TLS=false.
+    use_tls = config_value('SMTP_USE_TLS', 'true').lower() == 'true' or (port == 587 and not use_ssl)
+    if use_ssl and use_tls:
+        raise ValueError('Configuration SMTP incohérente : active SSL ou STARTTLS, pas les deux.')
     if not sender or not password:
         raise ValueError("Configure EMAIL_SENDER et EMAIL_PASSWORD dans Paramètres avant l'envoi.")
     articles=[]
     for link in chosen_links:
         try:
             req=urllib.request.Request(link['url'],headers={'User-Agent':'TheDailyBriefing/1.0','Accept':'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'})
-            with urllib.request.urlopen(req, timeout=int(os.getenv('REQUEST_TIMEOUT','12'))) as response: body=response.read(1_500_000)
+            with urllib.request.urlopen(req, timeout=int(config_value('REQUEST_TIMEOUT', '12') or '12')) as response: body=response.read(1_500_000)
             root=ET.fromstring(body)
             for node in root.iter():
                 if node.tag.lower().endswith(('item','entry')):
@@ -138,7 +160,13 @@ def send_campaign_now(campaign, chosen_links, template):
     smtp_cls=smtplib.SMTP_SSL if use_ssl else smtplib.SMTP
     context=ssl.create_default_context()
     with smtp_cls(host, port, timeout=30) as server:
-        if use_tls and not use_ssl: server.starttls(context=context)
+        if use_tls and not use_ssl:
+            server.ehlo()
+            server.starttls(context=context)
+            server.ehlo()
+        # Refuser explicitement une connexion non chiffrée pour éviter un login SMTP en clair.
+        if not use_ssl and not use_tls:
+            raise ValueError('SMTP non sécurisé : active STARTTLS (recommandé, port 587) ou SSL (port 465).')
         server.login(sender,password)
         for recipient in recipients:
             msg=MIMEMultipart('alternative'); msg['Subject']=message_subject; msg['From']=sender; msg['To']=recipient

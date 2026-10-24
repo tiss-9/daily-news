@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061329"><title>The Daily Briefing · Sources</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=liquid-glass-2">
+</head>
+<body>
+<div class="backdrop"></div><div class="backdrop-shade"></div>
+  <aside class="sidebar glass">
+    <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12 12 2Z"/><path d="m12 7 5 5-5 5-5-5 5-5Z"/></svg></span><span>The Daily Briefing</span></div>
+    <nav class="nav" aria-label="Navigation principale">
+      <button class="nav-item active" data-page="sources"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span>Sources</span><b id="nav-count">47</b></button>
+      <button class="nav-item" data-page="dashboard"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1Z"/></svg><span>Tableau de bord</span></button>
+      <button class="nav-item" data-page="automation"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Automatisation</span></button>
+      <button class="nav-item" data-page="templates"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg><span>Templates e-mail</span></button>
+      <button class="nav-item" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -1)"/></svg><span>Paramètres</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="db-line"><span class="live-dot"></span><div><strong>Base de données</strong><small id="db-status">Connexion…</small></div></div><div class="version">v1.1.0 · Liquid Glass</div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div class="topbar-brand"><span class="mini-brand">✧</span> The Daily Briefing</div></header>
+    <section class="page-head"><div><div class="eyebrow"><span class="eyebrow-dot"></span> CENTRE DE CONTRÔLE / SOURCES</div><h1 id="page-title">Sources</h1><p id="page-subtitle">Gérez vos médias et leurs sources. Vérifiez la fiabilité et suivez le statut de chaque lien.</p></div><div class="head-actions" id="head-actions"><button class="button button-secondary" id="backup-top"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg> Sauvegarder</button></div></section>
+
+    <section class="page-content" id="sources-page">
+      <section class="metrics" id="metrics">
+        <article class="metric-card metric-cyan glass"><div class="metric-icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></div><div class="metric-copy"><span>Médias totaux</span><strong id="metric-media">—</strong><div class="metric-foot"><span>Sources suivies</span><i class="spark cyan"></i></div></div></article>
+        <article class="metric-card metric-blue glass"><div class="metric-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></svg></div><div class="metric-copy"><span>Liens totaux</span><strong id="metric-links">—</strong><div class="metric-foot"><span>Flux RSS enregistrés</span><i class="spark blue"></i></div></div></article>
+        <article class="metric-card metric-green glass"><div class="metric-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div><div class="metric-copy"><span>Liens vérifiés</span><strong id="metric-verified">—</strong><div class="progress-row"><div class="progress"><i id="verified-progress"></i></div><small id="verified-percent">0%</small></div></div></article>
+        <article class="metric-card metric-amber glass"><div class="metric-icon"><svg viewBox="0 0 24 24"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg></div><div class="metric-copy"><span>Liens à vérifier</span><strong id="metric-pending">—</strong><div class="progress-row"><div class="progress amber-progress"><i id="pending-progress"></i></div><small id="pending-percent">0%</small></div></div></article>
+      </section>
+
+      <section class="filter-panel glass">
+        <div class="panel-heading"><div><h2>Filtres</h2><p>Affinez les sources affichées sans modifier les données.</p></div><button class="button button-ghost" id="reset-filters"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.6 6.4M3 4v7h7"/></svg> Réinitialiser</button></div>
+        <div class="filters-grid">
+          <label class="field"><span>Type</span><select id="filter-type"><option value="Tous">Tous</option><option value="France">France</option><option value="International">International</option></select></label>
+          <label class="field"><span>Statut global du média</span><select id="filter-status"><option value="Tous">Tous</option><option value="Validée">Validée</option><option value="À vérifier">À vérifier</option></select></label>
+          <label class="field search-field"><span>Rechercher média / URL</span><div class="search-wrap"><input id="filter-search" type="search" placeholder="Rechercher…"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></div></label>
+          <label class="field dashboard-type"><span>Statistiques</span><select id="stats-type"><option value="Toutes">Toutes les éditions</option><option value="France">France</option><option value="International">International</option></select></label>
+        </div>
+      </section>
+
+      <section class="list-panel glass">
+        <div class="list-heading"><div><h2>Médias et liens</h2><p>Le tableau possède ses propres filtres (ET entre Type et Statut global), indépendants des statistiques.</p></div><button class="button button-secondary" id="check-rss">Vérifier tous les flux</button><button class="button button-primary" id="open-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Ajouter un lien RSS</button></div>
+        <div class="list-meta"><span class="live-dot"></span><strong id="result-count">Chargement des médias…</strong><span class="meta-separator">·</span><span id="result-links">— liens</span></div>
+        <div id="media-list" class="media-list"><div class="loading-card glass"><div class="loader"></div>Connexion à la base SQLite…</div></div>
+      </section>
+    </section>
+
+    <section class="page-content hidden" id="dashboard-page"><section class="welcome-card glass"><div class="welcome-orb"></div><div class="eyebrow">VUE D’ENSEMBLE</div><h2>Votre veille, en un seul regard.</h2><p>Les indicateurs ci-dessous sont calculés directement depuis la base SQLite, sans données de démonstration.</p><div class="overview-grid"><div><span>Sources France</span><strong id="overview-france">—</strong></div><div><span>Sources internationales</span><strong id="overview-intl">—</strong></div><div><span>Médias à vérifier</span><strong id="overview-pending-media">—</strong></div></div></section></section>
+
+    <section class="page-content hidden" id="automation-page"><section class="settings-grid"><article class="settings-card glass"><div class="settings-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h2>Envoi quotidien</h2><p>Configure l’heure souhaitée. Le lancement automatique nécessite que le processus d’ordonnancement reste actif sur cette machine.</p><form id="schedule-form"><label class="field"><span>Heure locale</span><input id="schedule-time" type="time" value="08:00" required></label><label class="verified-toggle"><input id="schedule-enabled" type="checkbox"><span>Activer la programmation</span></label><button class="button button-primary" type="submit">Enregistrer l’horaire</button></form><p id="schedule-note" class="file-name"></p></article><article class="settings-card glass"><div class="settings-icon amber-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8"/></svg></div><h2>Diagnostic RSS</h2><p>Contrôle HTTP + validation XML. Un 403 est rapporté comme résultat observé, sans recommander la suppression automatique.</p><button class="button button-primary" id="check-rss-settings">Lancer un contrôle complet</button><p id="rss-last-run" class="file-name">Aucun contrôle effectué dans cette session.</p></article></section></section>
+
+    <section class="page-content hidden" id="templates-page"><section class="settings-grid"><article class="settings-card glass"><div class="settings-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8"/></svg></div><h2>Bibliothèque HTML</h2><p>Choisis un modèle, personnalise son HTML et enregistre-le. Balises : <code>{{ briefing_title }}</code>, <code>{{ briefing_date }}</code>, <code>{{ briefing_content }}</code>.</p><label class="field"><span>Modèle</span><select id="template-select"></select></label><label class="field"><span>Nom</span><input id="template-name" maxlength="120"></label><label class="field"><span>Description</span><input id="template-description" maxlength="500"></label><label class="field"><span>HTML du template</span><textarea id="template-html" rows="12" spellcheck="false"></textarea></label><div class="dialog-actions"><button class="button button-secondary" id="template-preview" type="button">Aperçu</button><button class="button button-primary" id="template-save" type="button">Enregistrer le template</button></div><div id="template-preview-box" class="template-preview hidden"></div></article></section></section>
+
+    <section class="page-content hidden" id="settings-page"><section class="settings-grid"><article class="settings-card glass"><div class="settings-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></div><h2>Sauvegarde SQLite</h2><p>Télécharge une copie cohérente de la base des médias et des liens.</p><button class="button button-primary" id="backup-button">Télécharger une sauvegarde</button></article><article class="settings-card glass"><div class="settings-icon amber-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></svg></div><h2>Restaurer une base</h2><p>La base chargée est validée avant remplacement. Une copie de sécurité de la base actuelle est créée automatiquement.</p><label class="file-picker"><input type="file" id="restore-file" accept=".db,.sqlite,.sqlite3">Choisir un fichier SQLite</label><div id="restore-file-name" class="file-name">Aucun fichier sélectionné</div><button class="button button-danger" id="restore-button" disabled>Restaurer la base</button></article></section></section>
+    <footer><span>THE DAILY BRIEFING</span><span>LOCAL SQLITE <i class="live-dot"></i></span></footer>
+  </main>
+
+  <dialog id="add-dialog" class="dialog glass"><form id="add-form"><button type="button" class="dialog-close" data-close="add-dialog" aria-label="Fermer">×</button><div class="eyebrow">NOUVELLE SOURCE</div><h2>Ajouter un lien RSS</h2><p>Le média est détecté automatiquement à partir du domaine, sauf si tu renseignes un nom.</p><label class="field"><span>URL du flux RSS / Atom</span><input id="add-url" type="url" placeholder="https://exemple.com/rss" required></label><div class="form-row"><label class="field"><span>Édition</span><select id="add-type"><option>France</option><option>International</option></select></label><label class="field"><span>Nom du média (facultatif)</span><input id="add-media" placeholder="Détection automatique"></label></div><label class="field"><span>Rubrique (facultatif)</span><input id="add-topic" placeholder="Ex. Économie, Politique…"></label><div class="dialog-actions"><button type="button" class="button button-secondary" data-close="add-dialog">Annuler</button><button class="button button-primary" type="submit">Ajouter la source</button></div></form></dialog>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script src="/app.js?v=phase2" defer></script>
+</body></html>
