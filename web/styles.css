@@ -629,3 +629,22 @@ input::placeholder { color: #7f98b6; }
 .campaign-verification-label small{color:#9bb7d2;font-size:10px;font-weight:500}
 .campaign-verification-track{height:7px;overflow:hidden;border-radius:99px;background:rgba(154,190,225,.18);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
 .campaign-verification-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#16d6bd,#28a9ff);box-shadow:0 0 12px rgba(40,169,255,.45);transition:width .35s ease}
+
+/* Bibliothèque de templates : éditeur à gauche, aperçu réel à droite. */
+.template-editor-layout{display:grid;grid-template-columns:minmax(420px,0.92fr) minmax(420px,1fr);gap:18px;align-items:stretch}
+.template-editor-card{min-width:0}
+.template-live-preview-card{min-width:0;display:flex;flex-direction:column;min-height:640px}
+#template-preview-frame{display:block;width:100%;flex:1;min-height:520px;border:1px solid rgba(170,205,235,.35);border-radius:12px;background:#fff}
+@media(max-width:1050px){.template-editor-layout{grid-template-columns:1fr}.template-live-preview-card{min-height:500px}#template-preview-frame{min-height:420px}}
+
+/* Campagne large avec journal de diagnostic intégré à droite */
+.campaign-dialog{width:min(1450px,calc(100vw - 28px));max-width:none;max-height:94vh;overflow:hidden;padding:0}
+.campaign-dialog .campaign-dialog-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.8fr);height:min(88vh,900px);min-height:520px}
+.campaign-dialog #campaign-form{min-width:0;overflow:auto;padding:26px 28px;max-height:100%;}
+.campaign-dialog .campaign-activity{min-width:0;border-left:1px solid rgba(160,205,255,.24);padding:24px 18px;background:rgba(3,12,29,.45);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.campaign-activity h3{margin:0;font-size:17px}.campaign-activity>p,.campaign-activity small{font-size:11px;color:#a9c3df;line-height:1.5;margin:0}.campaign-activity .button{width:100%;justify-content:center}.activity-log-list{overflow:auto;min-height:120px;flex:1;display:flex;flex-direction:column;gap:8px;margin-top:6px;padding-right:4px}.activity-log{border:1px solid rgba(151,194,245,.2);border-radius:9px;padding:10px;background:rgba(5,20,43,.65);overflow-wrap:anywhere}.activity-log time{display:block;font-size:10px;color:#8eaccb}.activity-log strong{display:block;font-size:11px;color:#61d9ff;margin:4px 0;text-transform:uppercase}.activity-log p,.activity-empty{font-size:11px;line-height:1.5;color:#d0e1f4;margin:0}.campaign-dialog .dialog-close{position:sticky;float:right;top:0;z-index:3}
+@media(max-width:900px){.campaign-dialog .campaign-dialog-layout{grid-template-columns:1fr;overflow:auto;height:88vh}.campaign-dialog #campaign-form{overflow:visible}.campaign-dialog .campaign-activity{border-left:0;border-top:1px solid rgba(160,205,255,.24);min-height:300px}.campaign-dialog{overflow:auto}}
+
+/* Logs de diagnostic au format terminal Python */
+.campaign-activity{min-width:0}.activity-log.terminal-log{font-family:Consolas,"Cascadia Code",monospace;background:rgba(2,8,18,.94);border:1px solid rgba(90,190,255,.24);border-left:3px solid #35c9ff;border-radius:6px;padding:9px;box-shadow:inset 0 0 18px rgba(0,0,0,.25)}
+.activity-log.terminal-log.terminal-error{border-left-color:#ff667a;background:rgba(28,5,17,.88)}.terminal-log time{font-family:inherit;color:#7f9dbb;font-size:10px}.terminal-log strong{font-family:inherit;color:#60dcff;font-size:10px}.terminal-log.terminal-error strong{color:#ff8392}.terminal-log pre,.terminal-trace{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.5 Consolas,"Cascadia Code",monospace;color:#d8e8f8;margin:5px 0 0}.terminal-details{color:#91b6d8!important}.terminal-log details{margin-top:7px}.terminal-log summary{cursor:pointer;color:#ff9aa6;font:11px Consolas,monospace}.terminal-log .terminal-trace{max-height:260px;overflow:auto;color:#ffbdc5}.activity-log-list{min-height:180px}

@@ -1,7 +1,11 @@
 from __future__ import annotations
 import re
 import json
-import threading, time, subprocess, sys
+import traceback
+import logging
+import threading, time, subprocess, sys, smtplib, ssl, os, html
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs, unquote
@@ -15,6 +19,8 @@ import automation
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
 app = FastAPI(title="The Daily Briefing API", version="1.0.0")
+logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(name)s | %(message)s")
+logger = logging.getLogger("daily_briefing")
 
 _rss_job = {"running": False, "total": 0, "completed": 0, "results": [], "started_at": None, "finished_at": None, "error": None}
 _rss_job_lock = threading.Lock()
@@ -39,6 +45,50 @@ ENV_FIELDS = {
     "SMTP_USE_SSL": ("Utiliser SSL", "boolean"), "SMTP_USE_TLS": ("Utiliser STARTTLS", "boolean"),
     "TEST_EMAIL_TO": ("Destinataire des e-mails de test", "text"), "REQUEST_TIMEOUT": ("Délai réseau (secondes)", "number")
 }
+
+def _log_event(kind, message, details=None):
+    entry={"time":datetime.now().astimezone().isoformat(timespec="seconds"),"kind":kind,"message":str(message),"details":details or {}}
+    level = logging.ERROR if str(kind).startswith("error") else logging.INFO
+    logger.log(level, "[%s] %s | details=%s", kind, message, json.dumps(details or {}, ensure_ascii=False, default=str))
+    path=ROOT / "email_activity.log"
+    try:
+        with path.open("a",encoding="utf-8") as f: f.write(json.dumps(entry,ensure_ascii=False)+"\n")
+    except Exception: pass
+    return entry
+
+@app.get("/api/activity-logs")
+def get_activity_logs():
+    path=ROOT / "email_activity.log"
+    if not path.exists(): return {"logs":[]}
+    rows=[]
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines()[-250:]:
+        try: rows.append(json.loads(line))
+        except Exception: rows.append({"time":"", "kind":"RAW", "message":line, "details":{}})
+    return {"logs":list(reversed(rows))}
+
+@app.post("/api/env/test-email")
+def send_env_test_email():
+    cfg=_read_env(); recipient=cfg.get("TEST_EMAIL_TO","").strip(); sender=cfg.get("EMAIL_SENDER","").strip(); password=cfg.get("EMAIL_PASSWORD","").strip()
+    if not recipient: raise HTTPException(400,"Renseigne TEST_EMAIL_TO dans Paramètres.")
+    if not sender or not password: raise HTTPException(400,"Configure EMAIL_SENDER et EMAIL_PASSWORD dans Paramètres.")
+    host=cfg.get("SMTP_HOST","smtp.gmail.com").strip(); port=int(cfg.get("SMTP_PORT","587")); use_ssl=cfg.get("SMTP_USE_SSL","false").lower()=="true"; use_tls=cfg.get("SMTP_USE_TLS","true").lower()=="true"
+    try:
+        today=datetime.now().astimezone().strftime("%d/%m/%Y")
+        content='<h2>Test d’envoi — The Daily Briefing</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><img src="https://placehold.co/600x180/10213c/65d8ff?text=The+Daily+Briefing" alt="Image de test" style="max-width:100%;height:auto"><p>Second bloc de contenu pour vérifier le rendu HTML du message.</p><img src="https://placehold.co/600x120/183a64/ffffff?text=Placeholder+image" alt="Image placeholder" style="max-width:100%;height:auto">'
+        template=next((t for t in automation.templates() if t["id"]=="classic"),automation.templates()[0])
+        body=template["html"].replace("{{ briefing_title }}","Test d’envoi The Daily Briefing").replace("{{ briefing_date }}",today).replace("{{ briefing_content }}",content)
+        msg=MIMEMultipart("alternative"); msg["Subject"]=f"[TEST] The Daily Briefing — {today}"; msg["From"]=sender; msg["To"]=recipient; msg.attach(MIMEText(body,"html","utf-8"))
+        cls=smtplib.SMTP_SSL if use_ssl else smtplib.SMTP
+        with cls(host,port,timeout=25) as smtp:
+            if use_tls and not use_ssl: smtp.starttls(context=ssl.create_default_context())
+            smtp.login(sender,password); smtp.sendmail(sender,[recipient],msg.as_string())
+        message=f"E-mail de test envoyé à {recipient}."; _log_event("test-email",message,{"recipient":recipient,"smtp_host":host})
+        return {"ok":True,"message":message}
+    except Exception as exc:
+        trace = traceback.format_exc()
+        _log_event("error-test-email",f"Échec du test e-mail : {type(exc).__name__}: {exc}",{"recipient":recipient,"smtp_host":host,"smtp_port":port,"exception_type":type(exc).__name__,"traceback":trace})
+        logger.error("Échec du test e-mail — traceback complet :\n%s", trace)
+        raise HTTPException(502,f"Échec de l’envoi du test ({type(exc).__name__}) : {exc}")
 
 def _env_path(): return ROOT / ".env"
 def _read_env():
@@ -265,7 +315,30 @@ def test_campaign(campaign_id: int):
     valid = sum(bool(r["valid"]) for r in results)
     status = f"Test des sources terminé : {valid}/{len(results)} flux valides. Aucun e-mail envoyé."
     automation.mark_campaign_test(campaign_id, status)
+    _log_event("rss-test",f"{campaign['name']} — {valid}/{len(results)} flux valides",{"campaign_id":campaign_id,"checked":len(results),"valid":valid})
     return {"ok": True, "message": status, "checked": len(results), "valid": valid, "results": results, "template": template["name"]}
+
+@app.post("/api/campaigns/{campaign_id}/send")
+def send_campaign_manually(campaign_id: int):
+    campaign = next((x for x in automation.campaigns() if x["id"] == campaign_id), None)
+    if not campaign: raise HTTPException(404, "Automatisation introuvable.")
+    media = store.get_media()
+    selected_links = set(campaign["link_ids"])
+    selected_media = set(campaign["media_ids"])
+    chosen = [link for item in media for link in item["links"] if link["id"] in selected_links or item["id"] in selected_media]
+    if not chosen: raise HTTPException(400, "Sélectionne au moins un média ou un lien RSS.")
+    template = next((t for t in automation.templates() if t["id"] == campaign["template_id"]), None)
+    if not template: raise HTTPException(400, "Le template sélectionné n’existe plus.")
+    try:
+        result=automation.send_campaign_now(campaign, chosen, template)
+        _log_event("manual-send",result.get("message","Envoi manuel terminé"),{"campaign_id":campaign_id,"recipients":result.get("recipients"),"articles":result.get("articles")})
+        return {"ok": True, **result}
+    except Exception as exc:
+        trace = traceback.format_exc()
+        automation.mark_campaign_test(campaign_id, f"Échec de l’envoi manuel : {exc}")
+        _log_event("error-manual-send",f"Échec de l’envoi manuel : {type(exc).__name__}: {exc}",{"campaign_id":campaign_id,"exception_type":type(exc).__name__,"traceback":trace})
+        logger.error("Échec d’envoi manuel campagne %s — traceback complet :\n%s", campaign_id, trace)
+        raise HTTPException(502, f"{type(exc).__name__}: {exc}")
 
 @app.get("/api/templates")
 def get_templates(): return {"templates": automation.templates(), "tags": ["{{ briefing_title }}", "{{ briefing_date }}", "{{ briefing_content }}"]}
@@ -347,14 +420,17 @@ def _background_worker():
         try:
             now = datetime.now()
             if last_rss_day != now.date():
-                try: automation.run_rss_check()
-                except Exception: pass
+                try:
+                    rss_result=automation.run_rss_check()
+                    _log_event("automatic-rss",f"Contrôle RSS automatique : {rss_result.get('checked',0)} flux vérifiés",{"summary":rss_result.get("summary",{})})
+                except Exception as exc: _log_event("error-automatic-rss",f"Échec du contrôle RSS automatique : {exc}")
                 last_rss_day = now.date()
             config = automation.settings()
             if config.get("schedule_enabled") == "true" and config.get("schedule_time") == now.strftime("%H:%M") and last_run_day != now.date():
                 script = ROOT / "daily_briefing_script.py"
                 if script.exists():
                     subprocess.Popen([sys.executable, str(script)], cwd=str(ROOT))
+                    _log_event("automatic-send", "Script d’envoi programmé lancé.", {"time":now.strftime("%H:%M")})
                     last_run_day = now.date()
         except Exception:
             pass

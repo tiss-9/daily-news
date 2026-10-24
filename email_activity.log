@@ -1,0 +1,1 @@
+{"time": "2026-10-24T02:04:08+02:00", "kind": "automatic-rss", "message": "Contrôle RSS automatique : 76 flux vérifiés", "details": {"summary": {"ok": 73, "network_error": 1, "invalid_feed": 1, "http_error": 1}}}
