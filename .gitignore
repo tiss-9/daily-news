@@ -4,3 +4,14 @@ venv/
 __pycache__/
 *.pyc
 artwork_history.json
+
+# Donnees locales, bases, journaux et sauvegardes personnelles
+/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+/artwork_history/
+/email_activity.log
+*.log

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Audit non-destructif des URL RSS définies dans sources.py.
-- Ne modifie ni sources.py ni le script de newsletter.
+Audit non-destructif des URL RSS de la base SQLite (ou de l’ancien sources.py).
+- Ne modifie ni la base ni le script de newsletter.
 - Vérifie HTTP, redirections, type de contenu, XML et présence d'articles.
 - Produit un CSV et un JSON horodatés.
 Compatible avec Python 3.10+ (bibliothèque standard uniquement).
@@ -41,29 +41,27 @@ FIELDS = [
 
 
 def load_sources(folder: Path) -> list[dict[str, Any]]:
-    """Charge MATRICE_FRANCE et MATRICE_INTERNATIONAL depuis sources.py."""
+    """Lit SQLite, avec compatibilité pour un ancien fichier sources.py."""
     path = folder / "sources.py"
-    if not path.exists():
-        raise FileNotFoundError(
-            f"Fichier introuvable : {path}\n"
-            "Place audit_rss.py dans le même dossier que sources.py."
+    if path.exists():
+        spec = importlib.util.spec_from_file_location("daily_briefing_sources_for_audit", path)
+        if spec is None or spec.loader is None:
+            raise RuntimeError(f"Impossible de charger {path}")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        matrices = (
+            ("FRANCE", getattr(module, "MATRICE_FRANCE", None)),
+            ("INTERNATIONAL", getattr(module, "MATRICE_INTERNATIONAL", None)),
         )
-
-    spec = importlib.util.spec_from_file_location("daily_briefing_sources_for_audit", path)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Impossible de charger {path}")
-
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    else:
+        from source_store import export_matrices
+        france, international = export_matrices()
+        matrices = (("FRANCE", france), ("INTERNATIONAL", international))
 
     rows: list[dict[str, Any]] = []
-    for edition, variable in (
-        ("FRANCE", "MATRICE_FRANCE"),
-        ("INTERNATIONAL", "MATRICE_INTERNATIONAL"),
-    ):
-        matrix = getattr(module, variable, None)
+    for edition, matrix in matrices:
         if not isinstance(matrix, list):
-            print(f"AVERTISSEMENT : {variable} introuvable ou n'est pas une liste.")
+            print(f"AVERTISSEMENT : matrice {edition} introuvable ou invalide.")
             continue
         for item in matrix:
             if not isinstance(item, dict) or not item.get("url"):
@@ -206,7 +204,8 @@ def audit_one(source: dict[str, Any]) -> dict[str, Any]:
 
 def main() -> int:
     project_folder = Path(__file__).resolve().parent
-    reports_folder = project_folder / "audit_reports"
+    from src.daily_briefing.storage import DATA_DIR
+    reports_folder = DATA_DIR / "reports"
     reports_folder.mkdir(parents=True, exist_ok=True)
     try:
         sources = load_sources(project_folder)

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="x-apple-disable-message-reformatting">
+<title>{{ briefing_title }} — The Daily Briefing</title>
+<style type="text/css">
+body,table,td,p,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+table{border-collapse:collapse!important}img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic}
+@media screen and (max-width:620px){
+ .email-wrap{width:100%!important;max-width:100%!important}
+ .section-pad{padding-left:24px!important;padding-right:24px!important}
+ .header-pad{padding:24px!important}.article-col{display:block!important;width:100%!important;box-sizing:border-box!important}
+ .article-title{padding:0 0 12px!important}.article-summary{padding:0!important}
+ .metric-cell{padding:0 5px!important}.metric-number{font-size:22px!important}
+ .metric-label{font-size:10px!important;letter-spacing:0!important}
+ .metric-image{width:50px!important;height:50px!important}
+}
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f2f2f2;font-family:'Fira Sans',Arial,Helvetica,sans-serif;color:#1b1b1b;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f2f2f2" style="width:100%;background:#f2f2f2;"><tr><td align="center" style="padding:20px 0;">
+<!--[if mso]><table role="presentation" width="600" align="center"><tr><td><![endif]-->
+<table role="presentation" class="email-wrap" width="600" cellpadding="0" cellspacing="0" border="0" align="center" style="width:600px;max-width:600px;background:#ffffff;">
+<tr><td class="header-pad" bgcolor="#1b1b1b" style="background:#1b1b1b;padding:26px 40px;">
+ <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+  <td style="font-family:'Fira Sans',Arial,sans-serif;font-size:16px;line-height:21px;font-weight:700;letter-spacing:.5px;color:#ffffff;"><span style="color:#ffffff;font-weight:700;"><font color="#ffffff">THE DAILY BRIEFING</font></span></td>
+  <td align="right" style="font-family:'Fira Sans',Arial,sans-serif;font-size:12px;line-height:18px;color:#d8d8d8;white-space:nowrap;">{{ briefing_date }}</td>
+ </tr></table>
+</td></tr>
+<tr><td class="section-pad" style="padding:30px 40px 22px;">
+ <div style="font-family:'Fira Sans',Arial,sans-serif;font-size:28px;line-height:34px;font-weight:700;color:#151515;">{{ briefing_title }}</div>
+ <div style="font-family:'Fira Sans',Arial,sans-serif;font-size:12px;line-height:18px;letter-spacing:.7px;text-transform:uppercase;color:#5f6862;padding-top:8px;">{{ briefing_subtitle }}</div>
+</td></tr>
+{{ hero_image_block }}
+<tr><td class="section-pad" style="padding:38px 40px 16px;">
+ <div style="font-family:'Fira Sans',Arial,sans-serif;font-size:24px;line-height:30px;font-weight:700;color:#151515;text-align:center;">Les chiffres à retenir.</div>
+ <div style="font-family:'Fira Sans',Arial,sans-serif;font-size:14px;line-height:21px;color:#66716a;text-align:center;padding-top:8px;">Trois repères pour comprendre l’actualité.</div>
+</td></tr>
+<tr><td class="section-pad" style="padding:8px 40px 38px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;table-layout:fixed;"><tr>
+<td class="metric-cell" width="33%" align="center" valign="top" style="width:33.33%;padding:0 9px;text-align:center;">
+ <img class="metric-image" src="{{ design_icon_1 }}" width="74" height="74" alt="" style="display:block;width:74px;height:74px;margin:0 auto 12px;border:0;">
+ <div class="metric-number" style="font-family:'Fira Sans',Arial,sans-serif;font-size:26px;line-height:31px;font-weight:700;color:#151515;overflow-wrap:anywhere;">{{ metric_1_number }}</div>
+ <div class="metric-label" style="font-family:'Fira Sans',Arial,sans-serif;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#5d6961;padding-top:7px;">{{ metric_1_label }}</div>
+</td><td class="metric-cell" width="33%" align="center" valign="top" style="width:33.33%;padding:0 9px;text-align:center;">
+ <img class="metric-image" src="{{ design_icon_2 }}" width="74" height="74" alt="" style="display:block;width:74px;height:74px;margin:0 auto 12px;border:0;">
+ <div class="metric-number" style="font-family:'Fira Sans',Arial,sans-serif;font-size:26px;line-height:31px;font-weight:700;color:#151515;overflow-wrap:anywhere;">{{ metric_2_number }}</div>
+ <div class="metric-label" style="font-family:'Fira Sans',Arial,sans-serif;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#5d6961;padding-top:7px;">{{ metric_2_label }}</div>
+</td><td class="metric-cell" width="33%" align="center" valign="top" style="width:33.33%;padding:0 9px;text-align:center;">
+ <img class="metric-image" src="{{ design_icon_3 }}" width="74" height="74" alt="" style="display:block;width:74px;height:74px;margin:0 auto 12px;border:0;">
+ <div class="metric-number" style="font-family:'Fira Sans',Arial,sans-serif;font-size:26px;line-height:31px;font-weight:700;color:#151515;overflow-wrap:anywhere;">{{ metric_3_number }}</div>
+ <div class="metric-label" style="font-family:'Fira Sans',Arial,sans-serif;font-size:11px;line-height:16px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#5d6961;padding-top:7px;">{{ metric_3_label }}</div>
+</td></tr></table></td></tr>
+<tr><td class="section-pad" style="padding:5px 40px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #e3e7e4;padding-top:28px;font-family:'Fira Sans',Arial,sans-serif;font-size:24px;line-height:30px;font-weight:700;color:#151515;">À la une.</td></tr></table></td></tr>
+<tr><td class="section-pad" style="padding:28px 40px 34px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+ <tr><td style="font-family:'Fira Sans',Arial,sans-serif;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#288e50;padding-bottom:14px;">{{ article_1_media }} &nbsp;·&nbsp; {{ article_1_topic }}</td></tr>
+ {{ article_1_image_block }}
+ <tr><td style="padding-top:18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+ <td class="article-col article-title" width="46%" valign="top" style="width:46%;padding:0 18px 0 0;font-family:'Fira Sans',Arial,sans-serif;font-size:23px;line-height:30px;font-weight:700;color:#151515;">{{ article_1_title }}</td>
+ <td class="article-col article-summary" width="54%" valign="top" style="width:54%;padding:0 0 0 18px;font-family:'Fira Sans',Arial,sans-serif;font-size:16px;line-height:24px;color:#4d5650;">{{ article_1_summary }}</td>
+ </tr></table></td></tr>
+ <tr><td style="padding:18px 0 0;"><a href="{{ article_1_url }}" style="font-family:'Fira Sans',Arial,sans-serif;font-size:13px;line-height:20px;font-weight:700;color:#25864a;text-decoration:none;">Lire l’article&nbsp; →</a></td></tr>
+ <tr><td style="padding-top:28px;border-bottom:1px solid #e3e7e4;font-size:1px;line-height:1px;">&nbsp;</td></tr>
+</table></td></tr>
+<tr><td class="section-pad" style="padding:28px 40px 34px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+ <tr><td style="font-family:'Fira Sans',Arial,sans-serif;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#288e50;padding-bottom:14px;">{{ article_2_media }} &nbsp;·&nbsp; {{ article_2_topic }}</td></tr>
+ {{ article_2_image_block }}
+ <tr><td style="padding-top:18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+ <td class="article-col article-title" width="46%" valign="top" style="width:46%;padding:0 18px 0 0;font-family:'Fira Sans',Arial,sans-serif;font-size:23px;line-height:30px;font-weight:700;color:#151515;">{{ article_2_title }}</td>
+ <td class="article-col article-summary" width="54%" valign="top" style="width:54%;padding:0 0 0 18px;font-family:'Fira Sans',Arial,sans-serif;font-size:16px;line-height:24px;color:#4d5650;">{{ article_2_summary }}</td>
+ </tr></table></td></tr>
+ <tr><td style="padding:18px 0 0;"><a href="{{ article_2_url }}" style="font-family:'Fira Sans',Arial,sans-serif;font-size:13px;line-height:20px;font-weight:700;color:#25864a;text-decoration:none;">Lire l’article&nbsp; →</a></td></tr>
+ <tr><td style="padding-top:28px;border-bottom:1px solid #e3e7e4;font-size:1px;line-height:1px;">&nbsp;</td></tr>
+</table></td></tr>
+<tr><td class="section-pad" style="padding:28px 40px 34px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+ <tr><td style="font-family:'Fira Sans',Arial,sans-serif;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#288e50;padding-bottom:14px;">{{ article_3_media }} &nbsp;·&nbsp; {{ article_3_topic }}</td></tr>
+ {{ article_3_image_block }}
+ <tr><td style="padding-top:18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+ <td class="article-col article-title" width="46%" valign="top" style="width:46%;padding:0 18px 0 0;font-family:'Fira Sans',Arial,sans-serif;font-size:23px;line-height:30px;font-weight:700;color:#151515;">{{ article_3_title }}</td>
+ <td class="article-col article-summary" width="54%" valign="top" style="width:54%;padding:0 0 0 18px;font-family:'Fira Sans',Arial,sans-serif;font-size:16px;line-height:24px;color:#4d5650;">{{ article_3_summary }}</td>
+ </tr></table></td></tr>
+ <tr><td style="padding:18px 0 0;"><a href="{{ article_3_url }}" style="font-family:'Fira Sans',Arial,sans-serif;font-size:13px;line-height:20px;font-weight:700;color:#25864a;text-decoration:none;">Lire l’article&nbsp; →</a></td></tr>
+ <tr><td style="padding-top:28px;border-bottom:1px solid #e3e7e4;font-size:1px;line-height:1px;">&nbsp;</td></tr>
+</table></td></tr>
+<tr><td class="section-pad" style="padding:28px 40px 34px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+ <tr><td style="font-family:'Fira Sans',Arial,sans-serif;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#288e50;padding-bottom:14px;">{{ article_4_media }} &nbsp;·&nbsp; {{ article_4_topic }}</td></tr>
+ {{ article_4_image_block }}
+ <tr><td style="padding-top:18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+ <td class="article-col article-title" width="46%" valign="top" style="width:46%;padding:0 18px 0 0;font-family:'Fira Sans',Arial,sans-serif;font-size:23px;line-height:30px;font-weight:700;color:#151515;">{{ article_4_title }}</td>
+ <td class="article-col article-summary" width="54%" valign="top" style="width:54%;padding:0 0 0 18px;font-family:'Fira Sans',Arial,sans-serif;font-size:16px;line-height:24px;color:#4d5650;">{{ article_4_summary }}</td>
+ </tr></table></td></tr>
+ <tr><td style="padding:18px 0 0;"><a href="{{ article_4_url }}" style="font-family:'Fira Sans',Arial,sans-serif;font-size:13px;line-height:20px;font-weight:700;color:#25864a;text-decoration:none;">Lire l’article&nbsp; →</a></td></tr>
+ <tr><td style="padding-top:28px;border-bottom:1px solid #e3e7e4;font-size:1px;line-height:1px;">&nbsp;</td></tr>
+</table></td></tr>
+<tr><td class="section-pad" style="padding:28px 40px 34px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+ <tr><td style="font-family:'Fira Sans',Arial,sans-serif;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#288e50;padding-bottom:14px;">{{ article_5_media }} &nbsp;·&nbsp; {{ article_5_topic }}</td></tr>
+ {{ article_5_image_block }}
+ <tr><td style="padding-top:18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+ <td class="article-col article-title" width="46%" valign="top" style="width:46%;padding:0 18px 0 0;font-family:'Fira Sans',Arial,sans-serif;font-size:23px;line-height:30px;font-weight:700;color:#151515;">{{ article_5_title }}</td>
+ <td class="article-col article-summary" width="54%" valign="top" style="width:54%;padding:0 0 0 18px;font-family:'Fira Sans',Arial,sans-serif;font-size:16px;line-height:24px;color:#4d5650;">{{ article_5_summary }}</td>
+ </tr></table></td></tr>
+ <tr><td style="padding:18px 0 0;"><a href="{{ article_5_url }}" style="font-family:'Fira Sans',Arial,sans-serif;font-size:13px;line-height:20px;font-weight:700;color:#25864a;text-decoration:none;">Lire l’article&nbsp; →</a></td></tr>
+ <tr><td style="padding-top:28px;border-bottom:1px solid #e3e7e4;font-size:1px;line-height:1px;">&nbsp;</td></tr>
+</table></td></tr>
+<tr><td class="section-pad" style="padding:8px 40px 10px;"><div style="font-family:'Fira Sans',Arial,sans-serif;font-size:24px;line-height:30px;font-weight:700;color:#151515;">En bref.</div><div style="font-family:'Fira Sans',Arial,sans-serif;font-size:14px;line-height:21px;color:#66716a;padding-top:7px;">15 nouvelles à suivre.</div></td></tr>
+<tr><td class="section-pad" style="padding:5px 40px 38px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_1_media }}</strong> · {{ brief_1_text }} <a href="{{ brief_1_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_2_media }}</strong> · {{ brief_2_text }} <a href="{{ brief_2_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_3_media }}</strong> · {{ brief_3_text }} <a href="{{ brief_3_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_4_media }}</strong> · {{ brief_4_text }} <a href="{{ brief_4_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_5_media }}</strong> · {{ brief_5_text }} <a href="{{ brief_5_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_6_media }}</strong> · {{ brief_6_text }} <a href="{{ brief_6_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_7_media }}</strong> · {{ brief_7_text }} <a href="{{ brief_7_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_8_media }}</strong> · {{ brief_8_text }} <a href="{{ brief_8_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_9_media }}</strong> · {{ brief_9_text }} <a href="{{ brief_9_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_10_media }}</strong> · {{ brief_10_text }} <a href="{{ brief_10_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_11_media }}</strong> · {{ brief_11_text }} <a href="{{ brief_11_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_12_media }}</strong> · {{ brief_12_text }} <a href="{{ brief_12_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_13_media }}</strong> · {{ brief_13_text }} <a href="{{ brief_13_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_14_media }}</strong> · {{ brief_14_text }} <a href="{{ brief_14_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr>
+<tr><td width="16" valign="top" style="width:16px;padding:10px 6px 10px 0;color:#288e50;font-size:16px;line-height:23px;">&#8226;</td><td style="padding:10px 0;border-bottom:1px solid #edf0ed;font-family:'Fira Sans',Arial,sans-serif;font-size:15px;line-height:23px;color:#3e4841;"><strong style="font-weight:700;color:#151515;">{{ brief_15_media }}</strong> · {{ brief_15_text }} <a href="{{ brief_15_url }}" style="font-weight:700;color:#25864a;text-decoration:none;white-space:nowrap;">Lire →</a></td></tr></table></td></tr>
+<tr><td class="section-pad" bgcolor="#1b1b1b" style="background:#1b1b1b;padding:28px 40px;font-family:'Fira Sans',Arial,sans-serif;font-size:13px;line-height:20px;color:#c7ceca;">
+ <strong style="font-weight:700;color:#ffffff;">THE DAILY BRIEFING</strong><br>Vous pouvez répondre à cet e-mail pour partager vos commentaires.
+</td></tr>
+</table><!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table></body></html>

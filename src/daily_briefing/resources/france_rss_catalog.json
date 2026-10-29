@@ -1,0 +1,6259 @@
+{
+  "catalog_name": "The Daily Briefing — Sources France",
+  "catalog_date": "2026-10-29",
+  "validation": "Les URL non existantes en base sont « À vérifier ». Validations réseau individuelles à exécuter dans l’application.",
+  "media": [
+    {
+      "name": "Le Monde",
+      "domain": "lemonde.fr"
+    },
+    {
+      "name": "Le Figaro",
+      "domain": "lefigaro.fr"
+    },
+    {
+      "name": "Libération",
+      "domain": "liberation.fr"
+    },
+    {
+      "name": "Le Parisien",
+      "domain": "leparisien.fr"
+    },
+    {
+      "name": "20 Minutes",
+      "domain": "20minutes.fr"
+    },
+    {
+      "name": "Franceinfo",
+      "domain": "francetvinfo.fr"
+    },
+    {
+      "name": "France 24",
+      "domain": "france24.com"
+    },
+    {
+      "name": "RFI",
+      "domain": "rfi.fr"
+    },
+    {
+      "name": "TV5MONDE Info",
+      "domain": "information.tv5monde.com"
+    },
+    {
+      "name": "BFMTV",
+      "domain": "bfmtv.com"
+    },
+    {
+      "name": "CNEWS",
+      "domain": "cnews.fr"
+    },
+    {
+      "name": "Europe 1",
+      "domain": "europe1.fr"
+    },
+    {
+      "name": "RTL",
+      "domain": "rtl.fr"
+    },
+    {
+      "name": "France Inter",
+      "domain": "radiofrance.fr/franceinter"
+    },
+    {
+      "name": "France Culture",
+      "domain": "radiofrance.fr/franceculture"
+    },
+    {
+      "name": "L'Obs",
+      "domain": "nouvelobs.com"
+    },
+    {
+      "name": "L'Express",
+      "domain": "lexpress.fr"
+    },
+    {
+      "name": "Le Point",
+      "domain": "lepoint.fr"
+    },
+    {
+      "name": "Le JDD",
+      "domain": "lejdd.fr"
+    },
+    {
+      "name": "Mediapart",
+      "domain": "mediapart.fr"
+    },
+    {
+      "name": "La Croix",
+      "domain": "la-croix.com"
+    },
+    {
+      "name": "L'Humanité",
+      "domain": "humanite.fr"
+    },
+    {
+      "name": "Marianne",
+      "domain": "marianne.net"
+    },
+    {
+      "name": "Politis",
+      "domain": "politis.fr"
+    },
+    {
+      "name": "Blast",
+      "domain": "blast-info.fr"
+    },
+    {
+      "name": "StreetPress",
+      "domain": "streetpress.com"
+    },
+    {
+      "name": "Les Jours",
+      "domain": "lesjours.fr"
+    },
+    {
+      "name": "Disclose",
+      "domain": "disclose.ngo"
+    },
+    {
+      "name": "Forbidden Stories",
+      "domain": "forbiddenstories.org/fr"
+    },
+    {
+      "name": "Le Média",
+      "domain": "lemediatv.fr"
+    },
+    {
+      "name": "Contexte",
+      "domain": "contexte.com"
+    },
+    {
+      "name": "La Lettre",
+      "domain": "lalettre.fr"
+    },
+    {
+      "name": "Arrêt sur images",
+      "domain": "arretsurimages.net"
+    },
+    {
+      "name": "Courrier International",
+      "domain": "courrierinternational.com"
+    },
+    {
+      "name": "Le Monde Diplo",
+      "domain": "monde-diplomatique.fr"
+    },
+    {
+      "name": "Contrepoints",
+      "domain": "contrepoints.org"
+    },
+    {
+      "name": "Revue Conflits",
+      "domain": "revueconflits.com"
+    },
+    {
+      "name": "Jeune Afrique",
+      "domain": "jeuneafrique.com"
+    },
+    {
+      "name": "Euronews France",
+      "domain": "fr.euronews.com"
+    },
+    {
+      "name": "Euractiv France",
+      "domain": "euractiv.fr"
+    },
+    {
+      "name": "Le Grand Continent",
+      "domain": "legrandcontinent.eu"
+    },
+    {
+      "name": "Les Échos",
+      "domain": "lesechos.fr"
+    },
+    {
+      "name": "La Tribune",
+      "domain": "latribune.fr"
+    },
+    {
+      "name": "Challenges",
+      "domain": "challenges.fr"
+    },
+    {
+      "name": "Capital",
+      "domain": "capital.fr"
+    },
+    {
+      "name": "BFM Business",
+      "domain": "bfmtv.com/economie"
+    },
+    {
+      "name": "L'Opinion",
+      "domain": "lopinion.fr"
+    },
+    {
+      "name": "Le Revenu",
+      "domain": "lerevenu.com"
+    },
+    {
+      "name": "Boursorama",
+      "domain": "boursorama.com"
+    },
+    {
+      "name": "Bourse Direct",
+      "domain": "boursedirect.fr"
+    },
+    {
+      "name": "Investir",
+      "domain": "investir.lesechos.fr"
+    },
+    {
+      "name": "Zonebourse",
+      "domain": "zonebourse.com"
+    },
+    {
+      "name": "MoneyVox",
+      "domain": "moneyvox.fr"
+    },
+    {
+      "name": "Xerfi",
+      "domain": "xerfi.com"
+    },
+    {
+      "name": "Alternatives Économiques",
+      "domain": "alternatives-economiques.fr"
+    },
+    {
+      "name": "Novethic",
+      "domain": "novethic.fr"
+    },
+    {
+      "name": "La Finance pour tous",
+      "domain": "lafinancepourtous.com"
+    },
+    {
+      "name": "Usine Nouvelle",
+      "domain": "usinenouvelle.com"
+    },
+    {
+      "name": "Usine Digitale",
+      "domain": "usine-digitale.fr"
+    },
+    {
+      "name": "Maddyness",
+      "domain": "maddyness.com"
+    },
+    {
+      "name": "Journal du Net",
+      "domain": "journaldunet.com"
+    },
+    {
+      "name": "Numerama",
+      "domain": "numerama.com"
+    },
+    {
+      "name": "Frandroid",
+      "domain": "frandroid.com"
+    },
+    {
+      "name": "01net",
+      "domain": "01net.com"
+    },
+    {
+      "name": "Clubic",
+      "domain": "clubic.com"
+    },
+    {
+      "name": "Next",
+      "domain": "next.ink"
+    },
+    {
+      "name": "Les Numériques",
+      "domain": "lesnumeriques.com"
+    },
+    {
+      "name": "Journal du Geek",
+      "domain": "journaldugeek.com"
+    },
+    {
+      "name": "Siècle Digital",
+      "domain": "siecledigital.fr"
+    },
+    {
+      "name": "Silicon",
+      "domain": "silicon.fr"
+    },
+    {
+      "name": "ZDNet France",
+      "domain": "zdnet.fr"
+    },
+    {
+      "name": "Developpez.com",
+      "domain": "developpez.com"
+    },
+    {
+      "name": "Presse-citron",
+      "domain": "presse-citron.net"
+    },
+    {
+      "name": "FrenchWeb",
+      "domain": "frenchweb.fr"
+    },
+    {
+      "name": "L'ADN",
+      "domain": "ladn.eu"
+    },
+    {
+      "name": "Reporterre",
+      "domain": "reporterre.net"
+    },
+    {
+      "name": "Vert",
+      "domain": "vert.eco"
+    },
+    {
+      "name": "Bon Pote",
+      "domain": "bonpote.com"
+    },
+    {
+      "name": "Basta!",
+      "domain": "basta.media"
+    },
+    {
+      "name": "Actu-Environnement",
+      "domain": "actu-environnement.com"
+    },
+    {
+      "name": "Natura Sciences",
+      "domain": "natura-sciences.com"
+    },
+    {
+      "name": "Réseau Action Climat",
+      "domain": "reseauactionclimat.org"
+    },
+    {
+      "name": "WWF France",
+      "domain": "wwf.fr"
+    },
+    {
+      "name": "France Nature Environnement",
+      "domain": "fne.asso.fr"
+    },
+    {
+      "name": "Greenpeace France",
+      "domain": "greenpeace.fr"
+    },
+    {
+      "name": "Ouest-France",
+      "domain": "ouest-france.fr"
+    },
+    {
+      "name": "Sud Ouest",
+      "domain": "sudouest.fr"
+    },
+    {
+      "name": "La Voix du Nord",
+      "domain": "lavoixdunord.fr"
+    },
+    {
+      "name": "La Dépêche du Midi",
+      "domain": "ladepeche.fr"
+    },
+    {
+      "name": "Le Télégramme",
+      "domain": "letelegramme.fr"
+    },
+    {
+      "name": "Le Progrès",
+      "domain": "leprogres.fr"
+    },
+    {
+      "name": "Le Dauphiné Libéré",
+      "domain": "ledauphine.com"
+    },
+    {
+      "name": "Dernières Nouvelles d'Alsace",
+      "domain": "dna.fr"
+    },
+    {
+      "name": "L'Alsace",
+      "domain": "lalsace.fr"
+    },
+    {
+      "name": "La Montagne",
+      "domain": "lamontagne.fr"
+    },
+    {
+      "name": "Le Populaire du Centre",
+      "domain": "lepopulaire.fr"
+    },
+    {
+      "name": "Midi Libre",
+      "domain": "midilibre.fr"
+    },
+    {
+      "name": "Nice-Matin",
+      "domain": "nicematin.com"
+    },
+    {
+      "name": "Var-Matin",
+      "domain": "varmatin.com"
+    },
+    {
+      "name": "La Provence",
+      "domain": "laprovence.com"
+    },
+    {
+      "name": "Corse-Matin",
+      "domain": "corsematin.com"
+    },
+    {
+      "name": "La Nouvelle République",
+      "domain": "lanouvellerepublique.fr"
+    },
+    {
+      "name": "Paris-Normandie",
+      "domain": "paris-normandie.fr"
+    },
+    {
+      "name": "Le Républicain Lorrain",
+      "domain": "republicain-lorrain.fr"
+    },
+    {
+      "name": "L'Est Républicain",
+      "domain": "estrepublicain.fr"
+    },
+    {
+      "name": "Vosges Matin",
+      "domain": "vosgesmatin.fr"
+    },
+    {
+      "name": "Le Journal de Saône-et-Loire",
+      "domain": "lejsl.com"
+    },
+    {
+      "name": "Le Bien Public",
+      "domain": "bienpublic.com"
+    },
+    {
+      "name": "La République du Centre",
+      "domain": "larep.fr"
+    },
+    {
+      "name": "L'Union",
+      "domain": "lunion.fr"
+    },
+    {
+      "name": "Actu.fr",
+      "domain": "actu.fr"
+    },
+    {
+      "name": "L’Équipe",
+      "domain": "lequipe.fr"
+    },
+    {
+      "name": "RMC Sport",
+      "domain": "rmcsport.bfmtv.com"
+    },
+    {
+      "name": "Eurosport France",
+      "domain": "eurosport.fr"
+    },
+    {
+      "name": "Foot Mercato",
+      "domain": "footmercato.net"
+    },
+    {
+      "name": "So Foot",
+      "domain": "sofoot.com"
+    },
+    {
+      "name": "Rugbyrama",
+      "domain": "rugbyrama.fr"
+    },
+    {
+      "name": "Télérama",
+      "domain": "telerama.fr"
+    },
+    {
+      "name": "Les Inrockuptibles",
+      "domain": "lesinrocks.com"
+    },
+    {
+      "name": "France Musique",
+      "domain": "radiofrance.fr/francemusique"
+    },
+    {
+      "name": "Beaux Arts Magazine",
+      "domain": "beauxarts.com"
+    },
+    {
+      "name": "Connaissance des Arts",
+      "domain": "connaissancedesarts.com"
+    },
+    {
+      "name": "ActuaLitté",
+      "domain": "actualitte.com"
+    },
+    {
+      "name": "CNRS",
+      "domain": "cnrs.fr"
+    },
+    {
+      "name": "Inria",
+      "domain": "inria.fr"
+    },
+    {
+      "name": "Sciences et Avenir",
+      "domain": "sciencesetavenir.fr"
+    },
+    {
+      "name": "Science & Vie",
+      "domain": "science-et-vie.com"
+    },
+    {
+      "name": "Futura",
+      "domain": "futura-sciences.com"
+    },
+    {
+      "name": "Pour la Science",
+      "domain": "pourlascience.fr"
+    },
+    {
+      "name": "The Conversation France",
+      "domain": "theconversation.com/fr"
+    },
+    {
+      "name": "Santé publique France",
+      "domain": "santepubliquefrance.fr"
+    },
+    {
+      "name": "Service Public",
+      "domain": "service-public.gouv.fr"
+    },
+    {
+      "name": "Vie-publique",
+      "domain": "vie-publique.fr"
+    },
+    {
+      "name": "Sénat",
+      "domain": "senat.fr"
+    },
+    {
+      "name": "Assemblée nationale",
+      "domain": "assemblee-nationale.fr"
+    },
+    {
+      "name": "INSEE",
+      "domain": "insee.fr"
+    },
+    {
+      "name": "Banque de France",
+      "domain": "banque-france.fr"
+    },
+    {
+      "name": "Ministère de l'Économie",
+      "domain": "economie.gouv.fr"
+    },
+    {
+      "name": "Ministère de la Transition écologique",
+      "domain": "ecologie.gouv.fr"
+    },
+    {
+      "name": "ADEME",
+      "domain": "ademe.fr"
+    },
+    {
+      "name": "AMF",
+      "domain": "amf-france.org"
+    },
+    {
+      "name": "Arcep",
+      "domain": "arcep.fr"
+    },
+    {
+      "name": "CNIL",
+      "domain": "cnil.fr"
+    },
+    {
+      "name": "Cour des comptes",
+      "domain": "ccomptes.fr"
+    },
+    {
+      "name": "France Stratégie",
+      "domain": "strategie.gouv.fr"
+    },
+    {
+      "name": "Météo-France",
+      "domain": "meteofrance.com"
+    },
+    {
+      "name": "Défenseur des droits",
+      "domain": "defenseurdesdroits.fr"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Généralistes France",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Actualité générale"
+      ]
+    },
+    {
+      "name": "Politique et institutions",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Politique",
+        "Institution"
+      ]
+    },
+    {
+      "name": "Économie et finance",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Économie",
+        "Finance"
+      ]
+    },
+    {
+      "name": "Entreprises et industrie",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Entreprises",
+        "Industrie",
+        "Start-up"
+      ]
+    },
+    {
+      "name": "Technologie et IA",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Technologie",
+        "Cybersécurité"
+      ]
+    },
+    {
+      "name": "Enquêtes et investigations",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Enquêtes"
+      ]
+    },
+    {
+      "name": "International et Europe",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "International",
+        "Europe",
+        "Afrique",
+        "Défense"
+      ]
+    },
+    {
+      "name": "Environnement et énergie",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Écologie",
+        "Climat",
+        "Énergie",
+        "Biodiversité"
+      ]
+    },
+    {
+      "name": "Santé et sciences",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Santé",
+        "Sciences"
+      ]
+    },
+    {
+      "name": "Société et justice",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Société",
+        "Justice",
+        "Éducation"
+      ]
+    },
+    {
+      "name": "Culture et médias",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Culture",
+        "Médias"
+      ]
+    },
+    {
+      "name": "Sport",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Sport"
+      ]
+    },
+    {
+      "name": "Presse régionale",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Régions"
+      ]
+    },
+    {
+      "name": "Hauts-de-France",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Hauts-de-France"
+      ]
+    },
+    {
+      "name": "Île-de-France",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Île-de-France"
+      ]
+    },
+    {
+      "name": "Bretagne et Normandie",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Bretagne",
+        "Normandie"
+      ]
+    },
+    {
+      "name": "Grand Est",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Grand Est"
+      ]
+    },
+    {
+      "name": "Auvergne-Rhône-Alpes",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Auvergne-Rhône-Alpes"
+      ]
+    },
+    {
+      "name": "Occitanie",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Occitanie"
+      ]
+    },
+    {
+      "name": "Nouvelle-Aquitaine",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Nouvelle-Aquitaine"
+      ]
+    },
+    {
+      "name": "Grand Ouest",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Pays de la Loire",
+        "Bretagne",
+        "Normandie"
+      ]
+    },
+    {
+      "name": "Méditerranée",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Provence-Alpes-Côte d’Azur",
+        "Corse"
+      ]
+    },
+    {
+      "name": "Politiques publiques",
+      "description": "Groupe de sources indépendant des campagnes",
+      "categories": [
+        "Institution"
+      ]
+    },
+    {
+      "name": "Presse de gauche",
+      "description": "Sélection éditoriale indicative de médias, personnalisable via un groupe personnel."
+    },
+    {
+      "name": "Presse de droite",
+      "description": "Sélection éditoriale indicative de médias, personnalisable via un groupe personnel."
+    },
+    {
+      "name": "Business et marchés",
+      "description": "Sélection éditoriale indicative de médias, personnalisable via un groupe personnel."
+    },
+    {
+      "name": "Médias politiques",
+      "description": "Sélection éditoriale indicative de médias, personnalisable via un groupe personnel."
+    }
+  ],
+  "feeds": [
+    {
+      "media": "Le Monde",
+      "topic": "À la une",
+      "url": "https://www.lemonde.fr/rss/une.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Économie",
+      "url": "https://www.lemonde.fr/economie/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Politique",
+      "url": "https://www.lemonde.fr/politique/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "International",
+      "url": "https://www.lemonde.fr/international/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Société",
+      "url": "https://www.lemonde.fr/societe/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Société et justice",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Décodeurs",
+      "url": "https://www.lemonde.fr/les-decodeurs/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "Enquêtes et investigations",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Planète",
+      "url": "https://www.lemonde.fr/planete/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Environnement et énergie",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Climat",
+      "url": "https://www.lemonde.fr/climat/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Environnement et énergie",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Pixels / Numérique",
+      "url": "https://www.lemonde.fr/pixels/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "Technologie et IA",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Sciences",
+      "url": "https://www.lemonde.fr/sciences/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Santé et sciences",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Culture",
+      "url": "https://www.lemonde.fr/culture/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Culture et médias",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Sport",
+      "url": "https://www.lemonde.fr/sport/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Sport",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Entreprises",
+      "url": "https://www.lemonde.fr/entreprises/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Industrie",
+      "url": "https://www.lemonde.fr/industrie/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Emploi",
+      "url": "https://www.lemonde.fr/emploi/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Argent",
+      "url": "https://www.lemonde.fr/argent/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Immobilier",
+      "url": "https://www.lemonde.fr/immobilier/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Éducation",
+      "url": "https://www.lemonde.fr/education/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Société et justice",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Justice",
+      "url": "https://www.lemonde.fr/justice/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Société et justice",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Médias",
+      "url": "https://www.lemonde.fr/actualite-medias/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Culture et médias",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Santé",
+      "url": "https://www.lemonde.fr/sante/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Santé et sciences",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Arts",
+      "url": "https://www.lemonde.fr/arts/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Culture et médias",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Livres",
+      "url": "https://www.lemonde.fr/livres/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Culture et médias",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Football",
+      "url": "https://www.lemonde.fr/football/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Sport",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Environnement",
+      "url": "https://www.lemonde.fr/environnement/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Environnement et énergie",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Analyses",
+      "url": "https://www.lemonde.fr/analyses/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Tribunes",
+      "url": "https://www.lemonde.fr/idees-tribunes/rss_full.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lemonde.fr/le-monde-et-vous/article/2025/07/14/les-flux-rss-du-monde-fr_5498778_3237.html",
+      "confidence": "publisher_pattern"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Actualités",
+      "url": "https://www.lefigaro.fr/rss/figaro_actualites.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Flash Actu",
+      "url": "https://www.lefigaro.fr/rss/figaro_flash-actu.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Économie",
+      "url": "https://www.lefigaro.fr/rss/figaro_economie.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Politique",
+      "url": "https://www.lefigaro.fr/rss/figaro_politique.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "International",
+      "url": "https://www.lefigaro.fr/rss/figaro_international.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "France",
+      "url": "https://www.lefigaro.fr/rss/figaro_actualite-france.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Société et justice",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Sciences et environnement",
+      "url": "https://www.lefigaro.fr/rss/figaro_sciences.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Santé et sciences",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Culture",
+      "url": "https://www.lefigaro.fr/rss/figaro_culture.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Culture et médias",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Livres",
+      "url": "https://www.lefigaro.fr/rss/figaro_livres.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Culture et médias",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Médias",
+      "url": "https://www.lefigaro.fr/rss/figaro_medias.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Culture et médias",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Opinions",
+      "url": "https://www.lefigaro.fr/rss/figaro_vox.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Cinéma",
+      "url": "https://www.lefigaro.fr/rss/figaro_cinema.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Culture et médias",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Immobilier",
+      "url": "https://www.lefigaro.fr/rss/figaro_immobilier.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Santé",
+      "url": "https://www.lefigaro.fr/rss/figaro_sante.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Santé et sciences",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "High-tech",
+      "url": "https://www.lefigaro.fr/rss/figaro_secteur_high-tech.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "Technologie et IA",
+        "International et Europe",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Football",
+      "url": "https://www.lefigaro.fr/rss/figaro_football.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Sport",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Finances personnelles",
+      "url": "https://www.lefigaro.fr/rss/figaro_finances-perso.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/site/lefigaro.fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Parisien",
+      "topic": "À la une",
+      "url": "https://feeds.leparisien.fr/leparisien/rss",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Société et justice",
+        "Île-de-France"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.leparisien.fr/services/rss/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Parisien",
+      "topic": "Politique",
+      "url": "https://feeds.leparisien.fr/leparisien/rss/politique",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Société et justice",
+        "Île-de-France"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.leparisien.fr/services/rss/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Parisien",
+      "topic": "Économie",
+      "url": "https://feeds.leparisien.fr/leparisien/rss/economie",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Économie et finance",
+        "Société et justice",
+        "Île-de-France"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.leparisien.fr/services/rss/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Parisien",
+      "topic": "Faits divers",
+      "url": "https://feeds.leparisien.fr/leparisien/rss/faits-divers",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Société et justice",
+        "Île-de-France"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.leparisien.fr/services/rss/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Parisien",
+      "topic": "International",
+      "url": "https://feeds.leparisien.fr/leparisien/rss/international",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "International et Europe",
+        "Société et justice",
+        "Île-de-France"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.leparisien.fr/services/rss/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Parisien",
+      "topic": "Sports",
+      "url": "https://feeds.leparisien.fr/leparisien/rss/sports",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Société et justice",
+        "Sport",
+        "Île-de-France"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.leparisien.fr/services/rss/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Rapports",
+      "url": "https://www.senat.fr/rss/rapports.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Textes de loi",
+      "url": "https://www.senat.fr/rss/textes.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Communiqués",
+      "url": "https://www.senat.fr/rss/presse.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Budget",
+      "url": "https://www.senat.fr/themes/rss/therss10.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Économie et finances",
+      "url": "https://www.senat.fr/themes/rss/therss17.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Entreprises",
+      "url": "https://www.senat.fr/themes/rss/therss33.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Entreprises et industrie",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Énergie",
+      "url": "https://www.senat.fr/themes/rss/therss32.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Environnement et énergie",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Environnement",
+      "url": "https://www.senat.fr/themes/rss/therss7.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Environnement et énergie",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Recherches et sciences",
+      "url": "https://www.senat.fr/themes/rss/therss15.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Santé et sciences",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Questions sociales",
+      "url": "https://www.senat.fr/themes/rss/therss20.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Société et justice",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Affaires étrangères",
+      "url": "https://www.senat.fr/themes/rss/therss4.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "International et Europe",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Union européenne",
+      "url": "https://www.senat.fr/themes/rss/therss8.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "International et Europe",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Travail",
+      "url": "https://www.senat.fr/themes/rss/therss22.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Transports",
+      "url": "https://www.senat.fr/themes/rss/therss21.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Entreprises et industrie",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Agriculture",
+      "url": "https://www.senat.fr/themes/rss/therss2.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Environnement et énergie",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Éducation",
+      "url": "https://www.senat.fr/themes/rss/therss24.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Société et justice",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Justice",
+      "url": "https://www.senat.fr/themes/rss/therss14.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Société et justice",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.senat.fr/flux-rss.html",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Libération",
+      "topic": "À la une",
+      "url": "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Société et justice",
+        "Presse de gauche",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/88a47d6538/liberation-fr",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Franceinfo",
+      "topic": "À la une",
+      "url": "https://www.francetvinfo.fr/titres.rss",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.francetvinfo.fr/rss/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Franceinfo",
+      "topic": "Politique",
+      "url": "https://www.francetvinfo.fr/politique.rss",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/fr/discover/0d061cdbe9/francetvinfo-fr-politique",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Franceinfo",
+      "topic": "Médias",
+      "url": "https://www.franceinfo.fr/economie/medias.rss",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "International et Europe",
+        "Culture et médias",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://atlasflux.saynete.com/atlas_des_flux_rss_fra_media.htm",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Franceinfo",
+      "topic": "Vrai ou Fake",
+      "url": "https://www.franceinfo.fr/vrai-ou-fake.rss",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Enquêtes et investigations",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://atlasflux.saynete.com/atlas_des_flux_rss_fra_media.htm",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "France 24",
+      "topic": "À la une",
+      "url": "https://www.france24.com/fr/rss",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "International et Europe"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/discover/france",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "France 24",
+      "topic": "Observateurs",
+      "url": "https://observers.france24.com/fr/rss",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "Enquêtes et investigations",
+        "International et Europe"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://atlasflux.saynete.com/atlas_des_flux_rss_fra_media.htm",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "L'Obs",
+      "topic": "À la une",
+      "url": "https://www.nouvelobs.com/a-la-une/rss.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Société et justice"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.nouvelobs.com/rss",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Mediapart",
+      "topic": "Articles",
+      "url": "https://www.mediapart.fr/articles/feed",
+      "groups": [
+        "Enquêtes",
+        "Politique et institutions",
+        "Économie et finance",
+        "Enquêtes et investigations",
+        "Presse de gauche",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.mediapart.fr/articles/feed",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "20 Minutes",
+      "topic": "À la une",
+      "url": "https://www.20minutes.fr/feeds/rss-une.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Société et justice",
+        "Sport"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://feeder.co/discover/france",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Ouest-France",
+      "topic": "En continu",
+      "url": "https://www.ouest-france.fr/rss-en-continu.xml",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Bretagne et Normandie",
+        "Grand Ouest"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.ouest-france.fr/services/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Sud Ouest",
+      "topic": "L’essentiel",
+      "url": "https://www.sudouest.fr/essentiel/rss.xml",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Nouvelle-Aquitaine"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.sudouest.fr/rss/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "La Dépêche du Midi",
+      "topic": "À la une",
+      "url": "https://www.ladepeche.fr/rss.xml",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Occitanie"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.ladepeche.fr/rss.xml",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Progrès",
+      "topic": "France et monde",
+      "url": "https://www.leprogres.fr/france-monde/rss",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Auvergne-Rhône-Alpes"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.leprogres.fr/flux-rss",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Progrès",
+      "topic": "Économie",
+      "url": "https://www.leprogres.fr/economie/rss",
+      "groups": [
+        "Régions",
+        "Économie et finance",
+        "Presse régionale",
+        "Auvergne-Rhône-Alpes"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.leprogres.fr/flux-rss",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Journal de Saône-et-Loire",
+      "topic": "France et monde",
+      "url": "https://www.lejsl.com/france-monde/rss",
+      "groups": [
+        "Régions",
+        "Presse régionale"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://atlasflux.saynete.com/atlas_des_flux_rss_fra_presse_standard.htm",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Journal de Saône-et-Loire",
+      "topic": "Faits divers",
+      "url": "https://www.lejsl.com/faits-divers-justice/rss",
+      "groups": [
+        "Régions",
+        "Société et justice",
+        "Presse régionale"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://atlasflux.saynete.com/atlas_des_flux_rss_fra_presse_standard.htm",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Usine Nouvelle",
+      "topic": "Industrie",
+      "url": "https://www.usinenouvelle.com/rss",
+      "groups": [
+        "Industrie",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Environnement et énergie"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.usinenouvelle.com/rss",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Usine Digitale",
+      "topic": "Numérique",
+      "url": "https://www.usine-digitale.fr/rss",
+      "groups": [
+        "Technologie",
+        "Entreprises et industrie",
+        "Technologie et IA"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.usine-digitale.fr/rss",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Maddyness",
+      "topic": "Start-up",
+      "url": "https://www.maddyness.com/feed/",
+      "groups": [
+        "Technologie",
+        "Entreprises et industrie",
+        "Technologie et IA"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.maddyness.com/feed/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Journal du Net",
+      "topic": "Technologie",
+      "url": "https://www.journaldunet.com/rss/",
+      "groups": [
+        "Technologie",
+        "Entreprises et industrie",
+        "Technologie et IA"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.journaldunet.com/rss/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Numerama",
+      "topic": "Technologie",
+      "url": "https://www.numerama.com/feed/",
+      "groups": [
+        "Technologie",
+        "Technologie et IA",
+        "Santé et sciences"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.numerama.com/feed/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Frandroid",
+      "topic": "Technologie",
+      "url": "https://www.frandroid.com/feed",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.frandroid.com/feed",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Journal du Geek",
+      "topic": "Technologie",
+      "url": "https://www.journaldugeek.com/feed/",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.journaldugeek.com/feed/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Presse-citron",
+      "topic": "Technologie",
+      "url": "https://www.presse-citron.net/feed/",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.presse-citron.net/feed/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Reporterre",
+      "topic": "Écologie",
+      "url": "https://reporterre.net/spip.php?page=backend",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie",
+        "Presse de gauche"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://reporterre.net/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Basta!",
+      "topic": "Écologie et société",
+      "url": "https://basta.media/spip.php?page=backend",
+      "groups": [
+        "Écologie",
+        "Enquêtes et investigations",
+        "Environnement et énergie",
+        "Société et justice"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://basta.media/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Forbidden Stories",
+      "topic": "Enquêtes",
+      "url": "https://forbiddenstories.org/fr/feed/",
+      "groups": [
+        "Enquêtes",
+        "Enquêtes et investigations",
+        "International et Europe"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://atlasflux.saynete.com/atlas_des_flux_rss_fra_media.htm",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Monde Diplo",
+      "topic": "À la une",
+      "url": "https://www.monde-diplomatique.fr/rss/",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.monde-diplomatique.fr/rss/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Courrier International",
+      "topic": "À la une",
+      "url": "https://www.courrierinternational.com/feed/all/rss.xml",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "International et Europe"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.courrierinternational.com/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Challenges",
+      "topic": "À la une",
+      "url": "https://www.challenges.fr/rss.xml",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Business et marchés"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.challenges.fr/rss.xml",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "La Tribune",
+      "topic": "À la une",
+      "url": "https://www.latribune.fr/rss/homepage",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Business et marchés"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.latribune.fr/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "L'Express",
+      "topic": "Économie",
+      "url": "https://www.lexpress.fr/rss/economie.xml",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.lexpress.fr/rss/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "BFMTV",
+      "topic": "Économie",
+      "url": "https://www.bfmtv.com/rss/economie/entreprises/",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "Médias politiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.bfmtv.com/",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Service Public",
+      "topic": "Particuliers",
+      "url": "https://www.service-public.gouv.fr/abonnements/rss/actu-actualites-particuliers.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Société et justice",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.service-public.gouv.fr/P10008",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Service Public",
+      "topic": "Professionnels",
+      "url": "https://www.service-public.gouv.fr/abonnements/rss/actu-actu-pro.rss",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Entreprises et industrie",
+        "Société et justice",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.service-public.gouv.fr/P10008",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "AMF",
+      "topic": "Publications",
+      "url": "https://www.amf-france.org/fr/flux-rss/display/21",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.amf-france.org/fr/abonnements-flux-rss",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Assemblée nationale",
+      "topic": "Documents parlementaires",
+      "url": "http://www2.assemblee-nationale.fr/feeds/detail/documents-parlementaires",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.assemblee-nationale.fr/dyn/les-fils-rss-de-l-assemblee-nationale",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Assemblée nationale",
+      "topic": "Comptes rendus",
+      "url": "http://www2.assemblee-nationale.fr/feeds/detail/crs",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Politiques publiques"
+      ],
+      "kind": "direct_rss",
+      "evidence": "https://www.assemblee-nationale.fr/dyn/les-fils-rss-de-l-assemblee-nationale",
+      "confidence": "publisher_or_directory"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alemonde.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Monde",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alemonde.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alefigaro.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Figaro",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Alefigaro.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Libération",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Aliberation.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Société et justice",
+        "Presse de gauche",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Libération",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Aliberation.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Société et justice",
+        "Presse de gauche",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Parisien",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Aleparisien.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Société et justice",
+        "Île-de-France"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Parisien",
+      "topic": "Recherche : Paris",
+      "url": "https://news.google.com/rss/search?q=site%3Aleparisien.fr%20Paris&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Société et justice",
+        "Île-de-France"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "20 Minutes",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3A20minutes.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Société et justice",
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "20 Minutes",
+      "topic": "Recherche : Société",
+      "url": "https://news.google.com/rss/search?q=site%3A20minutes.fr%20Soci%C3%A9t%C3%A9&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Société et justice",
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Franceinfo",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Afrancetvinfo.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Franceinfo",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Afrancetvinfo.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "International et Europe",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "France 24",
+      "topic": "Recherche : France",
+      "url": "https://news.google.com/rss/search?q=site%3Afrance24.com%20France&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "France 24",
+      "topic": "Recherche : International",
+      "url": "https://news.google.com/rss/search?q=site%3Afrance24.com%20International&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "RFI",
+      "topic": "Recherche : France",
+      "url": "https://news.google.com/rss/search?q=site%3Arfi.fr%20France&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "RFI",
+      "topic": "Recherche : International",
+      "url": "https://news.google.com/rss/search?q=site%3Arfi.fr%20International&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "TV5MONDE Info",
+      "topic": "Recherche : France",
+      "url": "https://news.google.com/rss/search?q=site%3Ainformation.tv5monde.com%20France&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "TV5MONDE Info",
+      "topic": "Recherche : International",
+      "url": "https://news.google.com/rss/search?q=site%3Ainformation.tv5monde.com%20International&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "BFMTV",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Abfmtv.com&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "BFMTV",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Abfmtv.com%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "CNEWS",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Acnews.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "CNEWS",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Acnews.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Europe 1",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Aeurope1.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Europe 1",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Aeurope1.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "RTL",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Artl.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "RTL",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Artl.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "France Inter",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Aradiofrance.fr%2Ffranceinter&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "France Inter",
+      "topic": "Recherche : Culture",
+      "url": "https://news.google.com/rss/search?q=site%3Aradiofrance.fr%2Ffranceinter%20Culture&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "France Culture",
+      "topic": "Recherche : Culture",
+      "url": "https://news.google.com/rss/search?q=site%3Aradiofrance.fr%2Ffranceculture%20Culture&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Santé et sciences",
+        "Société et justice",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "France Culture",
+      "topic": "Recherche : Sciences",
+      "url": "https://news.google.com/rss/search?q=site%3Aradiofrance.fr%2Ffranceculture%20Sciences&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Santé et sciences",
+        "Société et justice",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Obs",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Anouvelobs.com&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Obs",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Anouvelobs.com%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Express",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alexpress.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Express",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alexpress.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Point",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alepoint.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Point",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alepoint.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Économie et finance",
+        "Presse de droite",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le JDD",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alejdd.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le JDD",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Alejdd.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Mediapart",
+      "topic": "Recherche : Enquêtes",
+      "url": "https://news.google.com/rss/search?q=site%3Amediapart.fr%20Enqu%C3%AAtes&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Politique et institutions",
+        "Économie et finance",
+        "Enquêtes et investigations",
+        "Presse de gauche",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Mediapart",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Amediapart.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Politique et institutions",
+        "Économie et finance",
+        "Enquêtes et investigations",
+        "Presse de gauche",
+        "Médias politiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Croix",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Ala-croix.com&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "International et Europe",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Croix",
+      "topic": "Recherche : International",
+      "url": "https://news.google.com/rss/search?q=site%3Ala-croix.com%20International&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "International et Europe",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Humanité",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Ahumanite.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Société et justice",
+        "Presse de gauche"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Humanité",
+      "topic": "Recherche : Social",
+      "url": "https://news.google.com/rss/search?q=site%3Ahumanite.fr%20Social&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions",
+        "Société et justice",
+        "Presse de gauche"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Marianne",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Amarianne.net&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Marianne",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Amarianne.net%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Actualité générale",
+        "Généralistes France",
+        "Politique et institutions"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Politis",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Apolitis.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Politique",
+        "Politique et institutions",
+        "Environnement et énergie",
+        "Société et justice",
+        "Presse de gauche"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Politis",
+      "topic": "Recherche : Écologie",
+      "url": "https://news.google.com/rss/search?q=site%3Apolitis.fr%20%C3%89cologie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Politique",
+        "Politique et institutions",
+        "Environnement et énergie",
+        "Société et justice",
+        "Presse de gauche"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Blast",
+      "topic": "Recherche : Enquêtes",
+      "url": "https://news.google.com/rss/search?q=site%3Ablast-info.fr%20Enqu%C3%AAtes&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Politique et institutions",
+        "Enquêtes et investigations"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Blast",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Ablast-info.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Politique et institutions",
+        "Enquêtes et investigations"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "StreetPress",
+      "topic": "Recherche : Enquêtes",
+      "url": "https://news.google.com/rss/search?q=site%3Astreetpress.com%20Enqu%C3%AAtes&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Enquêtes et investigations",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "StreetPress",
+      "topic": "Recherche : Société",
+      "url": "https://news.google.com/rss/search?q=site%3Astreetpress.com%20Soci%C3%A9t%C3%A9&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Enquêtes et investigations",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Les Jours",
+      "topic": "Recherche : Enquêtes",
+      "url": "https://news.google.com/rss/search?q=site%3Alesjours.fr%20Enqu%C3%AAtes&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Enquêtes et investigations",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Les Jours",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alesjours.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Enquêtes et investigations",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Disclose",
+      "topic": "Recherche : Enquêtes",
+      "url": "https://news.google.com/rss/search?q=site%3Adisclose.ngo%20Enqu%C3%AAtes&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Politique et institutions",
+        "Enquêtes et investigations"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Disclose",
+      "topic": "Recherche : France",
+      "url": "https://news.google.com/rss/search?q=site%3Adisclose.ngo%20France&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Politique et institutions",
+        "Enquêtes et investigations"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Forbidden Stories",
+      "topic": "Recherche : Enquêtes",
+      "url": "https://news.google.com/rss/search?q=site%3Aforbiddenstories.org%2Ffr%20Enqu%C3%AAtes&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Enquêtes et investigations",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Forbidden Stories",
+      "topic": "Recherche : Journalisme",
+      "url": "https://news.google.com/rss/search?q=site%3Aforbiddenstories.org%2Ffr%20Journalisme&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Enquêtes et investigations",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Média",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Alemediatv.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Politique",
+        "Politique et institutions",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Média",
+      "topic": "Recherche : Social",
+      "url": "https://news.google.com/rss/search?q=site%3Alemediatv.fr%20Social&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Politique",
+        "Politique et institutions",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Contexte",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Acontexte.com%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Politique",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Contexte",
+      "topic": "Recherche : Europe",
+      "url": "https://news.google.com/rss/search?q=site%3Acontexte.com%20Europe&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Politique",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Lettre",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Alalettre.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Politique et institutions",
+        "Économie et finance",
+        "Enquêtes et investigations"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Lettre",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alalettre.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Enquêtes",
+        "Politique et institutions",
+        "Économie et finance",
+        "Enquêtes et investigations"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Arrêt sur images",
+      "topic": "Recherche : Médias",
+      "url": "https://news.google.com/rss/search?q=site%3Aarretsurimages.net%20M%C3%A9dias&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Médias",
+        "Société et justice",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Arrêt sur images",
+      "topic": "Recherche : Enquêtes",
+      "url": "https://news.google.com/rss/search?q=site%3Aarretsurimages.net%20Enqu%C3%AAtes&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Médias",
+        "Société et justice",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Courrier International",
+      "topic": "Recherche : International",
+      "url": "https://news.google.com/rss/search?q=site%3Acourrierinternational.com%20International&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Courrier International",
+      "topic": "Recherche : Europe",
+      "url": "https://news.google.com/rss/search?q=site%3Acourrierinternational.com%20Europe&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Monde Diplo",
+      "topic": "Recherche : International",
+      "url": "https://news.google.com/rss/search?q=site%3Amonde-diplomatique.fr%20International&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Monde Diplo",
+      "topic": "Recherche : Géopolitique",
+      "url": "https://news.google.com/rss/search?q=site%3Amonde-diplomatique.fr%20G%C3%A9opolitique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Contrepoints",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Acontrepoints.org%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Opinions",
+        "Économie et finance"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Contrepoints",
+      "topic": "Recherche : Opinions",
+      "url": "https://news.google.com/rss/search?q=site%3Acontrepoints.org%20Opinions&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Opinions",
+        "Économie et finance"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Revue Conflits",
+      "topic": "Recherche : Géopolitique",
+      "url": "https://news.google.com/rss/search?q=site%3Arevueconflits.com%20G%C3%A9opolitique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Revue Conflits",
+      "topic": "Recherche : International",
+      "url": "https://news.google.com/rss/search?q=site%3Arevueconflits.com%20International&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Jeune Afrique",
+      "topic": "Recherche : Afrique",
+      "url": "https://news.google.com/rss/search?q=site%3Ajeuneafrique.com%20Afrique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Économie et finance",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Jeune Afrique",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Ajeuneafrique.com%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Économie et finance",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Euronews France",
+      "topic": "Recherche : Europe",
+      "url": "https://news.google.com/rss/search?q=site%3Afr.euronews.com%20Europe&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Euronews France",
+      "topic": "Recherche : International",
+      "url": "https://news.google.com/rss/search?q=site%3Afr.euronews.com%20International&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Euractiv France",
+      "topic": "Recherche : Europe",
+      "url": "https://news.google.com/rss/search?q=site%3Aeuractiv.fr%20Europe&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Europe",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Euractiv France",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Aeuractiv.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Europe",
+        "Politique et institutions",
+        "Économie et finance",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Grand Continent",
+      "topic": "Recherche : Europe",
+      "url": "https://news.google.com/rss/search?q=site%3Alegrandcontinent.eu%20Europe&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Grand Continent",
+      "topic": "Recherche : Géopolitique",
+      "url": "https://news.google.com/rss/search?q=site%3Alegrandcontinent.eu%20G%C3%A9opolitique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "International",
+        "Politique et institutions",
+        "International et Europe"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Les Échos",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alesechos.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Les Échos",
+      "topic": "Recherche : Marchés",
+      "url": "https://news.google.com/rss/search?q=site%3Alesechos.fr%20March%C3%A9s&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Tribune",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alatribune.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Tribune",
+      "topic": "Recherche : Entreprises",
+      "url": "https://news.google.com/rss/search?q=site%3Alatribune.fr%20Entreprises&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Challenges",
+      "topic": "Recherche : Entreprises",
+      "url": "https://news.google.com/rss/search?q=site%3Achallenges.fr%20Entreprises&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Challenges",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Achallenges.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Capital",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Acapital.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Capital",
+      "topic": "Recherche : Patrimoine",
+      "url": "https://news.google.com/rss/search?q=site%3Acapital.fr%20Patrimoine&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "BFM Business",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Abfmtv.com%2Feconomie%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "BFM Business",
+      "topic": "Recherche : Bourse",
+      "url": "https://news.google.com/rss/search?q=site%3Abfmtv.com%2Feconomie%20Bourse&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Opinion",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alopinion.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Politique et institutions",
+        "Économie et finance",
+        "Presse de droite"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Opinion",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Alopinion.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Politique et institutions",
+        "Économie et finance",
+        "Presse de droite"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Revenu",
+      "topic": "Recherche : Bourse",
+      "url": "https://news.google.com/rss/search?q=site%3Alerevenu.com%20Bourse&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Revenu",
+      "topic": "Recherche : Patrimoine",
+      "url": "https://news.google.com/rss/search?q=site%3Alerevenu.com%20Patrimoine&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Boursorama",
+      "topic": "Recherche : Bourse",
+      "url": "https://news.google.com/rss/search?q=site%3Aboursorama.com%20Bourse&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Boursorama",
+      "topic": "Recherche : Marchés",
+      "url": "https://news.google.com/rss/search?q=site%3Aboursorama.com%20March%C3%A9s&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Bourse Direct",
+      "topic": "Recherche : Bourse",
+      "url": "https://news.google.com/rss/search?q=site%3Aboursedirect.fr%20Bourse&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Bourse Direct",
+      "topic": "Recherche : Finance",
+      "url": "https://news.google.com/rss/search?q=site%3Aboursedirect.fr%20Finance&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance",
+        "Business et marchés"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Investir",
+      "topic": "Recherche : Marchés",
+      "url": "https://news.google.com/rss/search?q=site%3Ainvestir.lesechos.fr%20March%C3%A9s&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Investir",
+      "topic": "Recherche : Bourse",
+      "url": "https://news.google.com/rss/search?q=site%3Ainvestir.lesechos.fr%20Bourse&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Zonebourse",
+      "topic": "Recherche : Marchés",
+      "url": "https://news.google.com/rss/search?q=site%3Azonebourse.com%20March%C3%A9s&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Zonebourse",
+      "topic": "Recherche : Résultats",
+      "url": "https://news.google.com/rss/search?q=site%3Azonebourse.com%20R%C3%A9sultats&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "MoneyVox",
+      "topic": "Recherche : Épargne",
+      "url": "https://news.google.com/rss/search?q=site%3Amoneyvox.fr%20%C3%89pargne&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "MoneyVox",
+      "topic": "Recherche : Banque",
+      "url": "https://news.google.com/rss/search?q=site%3Amoneyvox.fr%20Banque&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Xerfi",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Axerfi.com%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Entreprises et industrie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Xerfi",
+      "topic": "Recherche : Entreprises",
+      "url": "https://news.google.com/rss/search?q=site%3Axerfi.com%20Entreprises&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Entreprises et industrie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Alternatives Économiques",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Aalternatives-economiques.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Alternatives Économiques",
+      "topic": "Recherche : Social",
+      "url": "https://news.google.com/rss/search?q=site%3Aalternatives-economiques.fr%20Social&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Économie",
+        "Économie et finance",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Novethic",
+      "topic": "Recherche : Climat",
+      "url": "https://news.google.com/rss/search?q=site%3Anovethic.fr%20Climat&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Économie et finance",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Novethic",
+      "topic": "Recherche : Finance durable",
+      "url": "https://news.google.com/rss/search?q=site%3Anovethic.fr%20Finance%20durable&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Économie et finance",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Finance pour tous",
+      "topic": "Recherche : Finance",
+      "url": "https://news.google.com/rss/search?q=site%3Alafinancepourtous.com%20Finance&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Finance pour tous",
+      "topic": "Recherche : Épargne",
+      "url": "https://news.google.com/rss/search?q=site%3Alafinancepourtous.com%20%C3%89pargne&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Finance",
+        "Économie et finance",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Usine Nouvelle",
+      "topic": "Recherche : Industrie",
+      "url": "https://news.google.com/rss/search?q=site%3Ausinenouvelle.com%20Industrie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Industrie",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Usine Nouvelle",
+      "topic": "Recherche : Énergie",
+      "url": "https://news.google.com/rss/search?q=site%3Ausinenouvelle.com%20%C3%89nergie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Industrie",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Usine Digitale",
+      "topic": "Recherche : Tech",
+      "url": "https://news.google.com/rss/search?q=site%3Ausine-digitale.fr%20Tech&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Entreprises et industrie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Usine Digitale",
+      "topic": "Recherche : IA",
+      "url": "https://news.google.com/rss/search?q=site%3Ausine-digitale.fr%20IA&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Entreprises et industrie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Maddyness",
+      "topic": "Recherche : Start-up",
+      "url": "https://news.google.com/rss/search?q=site%3Amaddyness.com%20Start-up&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Entreprises et industrie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Maddyness",
+      "topic": "Recherche : Levée de fonds",
+      "url": "https://news.google.com/rss/search?q=site%3Amaddyness.com%20Lev%C3%A9e%20de%20fonds&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Entreprises et industrie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Journal du Net",
+      "topic": "Recherche : Numérique",
+      "url": "https://news.google.com/rss/search?q=site%3Ajournaldunet.com%20Num%C3%A9rique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Entreprises et industrie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Journal du Net",
+      "topic": "Recherche : IA",
+      "url": "https://news.google.com/rss/search?q=site%3Ajournaldunet.com%20IA&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Entreprises et industrie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Numerama",
+      "topic": "Recherche : Technologie",
+      "url": "https://news.google.com/rss/search?q=site%3Anumerama.com%20Technologie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA",
+        "Santé et sciences"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Numerama",
+      "topic": "Recherche : IA",
+      "url": "https://news.google.com/rss/search?q=site%3Anumerama.com%20IA&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA",
+        "Santé et sciences"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Frandroid",
+      "topic": "Recherche : Technologie",
+      "url": "https://news.google.com/rss/search?q=site%3Afrandroid.com%20Technologie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Frandroid",
+      "topic": "Recherche : Mobile",
+      "url": "https://news.google.com/rss/search?q=site%3Afrandroid.com%20Mobile&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "01net",
+      "topic": "Recherche : Technologie",
+      "url": "https://news.google.com/rss/search?q=site%3A01net.com%20Technologie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "01net",
+      "topic": "Recherche : IA",
+      "url": "https://news.google.com/rss/search?q=site%3A01net.com%20IA&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Clubic",
+      "topic": "Recherche : Technologie",
+      "url": "https://news.google.com/rss/search?q=site%3Aclubic.com%20Technologie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Clubic",
+      "topic": "Recherche : Cybersecurité",
+      "url": "https://news.google.com/rss/search?q=site%3Aclubic.com%20Cybersecurit%C3%A9&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Next",
+      "topic": "Recherche : Numérique",
+      "url": "https://news.google.com/rss/search?q=site%3Anext.ink%20Num%C3%A9rique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Next",
+      "topic": "Recherche : Cybersécurité",
+      "url": "https://news.google.com/rss/search?q=site%3Anext.ink%20Cybers%C3%A9curit%C3%A9&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Les Numériques",
+      "topic": "Recherche : Tech",
+      "url": "https://news.google.com/rss/search?q=site%3Alesnumeriques.com%20Tech&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Les Numériques",
+      "topic": "Recherche : Test",
+      "url": "https://news.google.com/rss/search?q=site%3Alesnumeriques.com%20Test&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Journal du Geek",
+      "topic": "Recherche : Tech",
+      "url": "https://news.google.com/rss/search?q=site%3Ajournaldugeek.com%20Tech&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Journal du Geek",
+      "topic": "Recherche : IA",
+      "url": "https://news.google.com/rss/search?q=site%3Ajournaldugeek.com%20IA&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Siècle Digital",
+      "topic": "Recherche : IA",
+      "url": "https://news.google.com/rss/search?q=site%3Asiecledigital.fr%20IA&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Siècle Digital",
+      "topic": "Recherche : Marketing",
+      "url": "https://news.google.com/rss/search?q=site%3Asiecledigital.fr%20Marketing&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Silicon",
+      "topic": "Recherche : Cloud",
+      "url": "https://news.google.com/rss/search?q=site%3Asilicon.fr%20Cloud&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Silicon",
+      "topic": "Recherche : Cybersécurité",
+      "url": "https://news.google.com/rss/search?q=site%3Asilicon.fr%20Cybers%C3%A9curit%C3%A9&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "ZDNet France",
+      "topic": "Recherche : Informatique",
+      "url": "https://news.google.com/rss/search?q=site%3Azdnet.fr%20Informatique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "ZDNet France",
+      "topic": "Recherche : IA",
+      "url": "https://news.google.com/rss/search?q=site%3Azdnet.fr%20IA&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Developpez.com",
+      "topic": "Recherche : Programmation",
+      "url": "https://news.google.com/rss/search?q=site%3Adeveloppez.com%20Programmation&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Developpez.com",
+      "topic": "Recherche : IA",
+      "url": "https://news.google.com/rss/search?q=site%3Adeveloppez.com%20IA&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Presse-citron",
+      "topic": "Recherche : Tech",
+      "url": "https://news.google.com/rss/search?q=site%3Apresse-citron.net%20Tech&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Presse-citron",
+      "topic": "Recherche : IA",
+      "url": "https://news.google.com/rss/search?q=site%3Apresse-citron.net%20IA&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "FrenchWeb",
+      "topic": "Recherche : Start-up",
+      "url": "https://news.google.com/rss/search?q=site%3Afrenchweb.fr%20Start-up&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Entreprises et industrie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "FrenchWeb",
+      "topic": "Recherche : IA",
+      "url": "https://news.google.com/rss/search?q=site%3Afrenchweb.fr%20IA&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Entreprises et industrie",
+        "Technologie et IA"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'ADN",
+      "topic": "Recherche : IA",
+      "url": "https://news.google.com/rss/search?q=site%3Aladn.eu%20IA&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'ADN",
+      "topic": "Recherche : Marketing",
+      "url": "https://news.google.com/rss/search?q=site%3Aladn.eu%20Marketing&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Technologie",
+        "Technologie et IA",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Reporterre",
+      "topic": "Recherche : Écologie",
+      "url": "https://news.google.com/rss/search?q=site%3Areporterre.net%20%C3%89cologie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie",
+        "Presse de gauche"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Reporterre",
+      "topic": "Recherche : Climat",
+      "url": "https://news.google.com/rss/search?q=site%3Areporterre.net%20Climat&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie",
+        "Presse de gauche"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Vert",
+      "topic": "Recherche : Climat",
+      "url": "https://news.google.com/rss/search?q=site%3Avert.eco%20Climat&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Vert",
+      "topic": "Recherche : Biodiversité",
+      "url": "https://news.google.com/rss/search?q=site%3Avert.eco%20Biodiversit%C3%A9&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Bon Pote",
+      "topic": "Recherche : Climat",
+      "url": "https://news.google.com/rss/search?q=site%3Abonpote.com%20Climat&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Bon Pote",
+      "topic": "Recherche : Écologie",
+      "url": "https://news.google.com/rss/search?q=site%3Abonpote.com%20%C3%89cologie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Basta!",
+      "topic": "Recherche : Écologie",
+      "url": "https://news.google.com/rss/search?q=site%3Abasta.media%20%C3%89cologie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Enquêtes et investigations",
+        "Environnement et énergie",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Basta!",
+      "topic": "Recherche : Enquêtes",
+      "url": "https://news.google.com/rss/search?q=site%3Abasta.media%20Enqu%C3%AAtes&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Enquêtes et investigations",
+        "Environnement et énergie",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Actu-Environnement",
+      "topic": "Recherche : Énergie",
+      "url": "https://news.google.com/rss/search?q=site%3Aactu-environnement.com%20%C3%89nergie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Entreprises et industrie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Actu-Environnement",
+      "topic": "Recherche : Environnement",
+      "url": "https://news.google.com/rss/search?q=site%3Aactu-environnement.com%20Environnement&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Entreprises et industrie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Natura Sciences",
+      "topic": "Recherche : Environnement",
+      "url": "https://news.google.com/rss/search?q=site%3Anatura-sciences.com%20Environnement&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie",
+        "Santé et sciences"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Natura Sciences",
+      "topic": "Recherche : Climat",
+      "url": "https://news.google.com/rss/search?q=site%3Anatura-sciences.com%20Climat&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie",
+        "Santé et sciences"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Réseau Action Climat",
+      "topic": "Recherche : Climat",
+      "url": "https://news.google.com/rss/search?q=site%3Areseauactionclimat.org%20Climat&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Réseau Action Climat",
+      "topic": "Recherche : Transition",
+      "url": "https://news.google.com/rss/search?q=site%3Areseauactionclimat.org%20Transition&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "WWF France",
+      "topic": "Recherche : Biodiversité",
+      "url": "https://news.google.com/rss/search?q=site%3Awwf.fr%20Biodiversit%C3%A9&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "WWF France",
+      "topic": "Recherche : Climat",
+      "url": "https://news.google.com/rss/search?q=site%3Awwf.fr%20Climat&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "France Nature Environnement",
+      "topic": "Recherche : Biodiversité",
+      "url": "https://news.google.com/rss/search?q=site%3Afne.asso.fr%20Biodiversit%C3%A9&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "France Nature Environnement",
+      "topic": "Recherche : Pollution",
+      "url": "https://news.google.com/rss/search?q=site%3Afne.asso.fr%20Pollution&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Greenpeace France",
+      "topic": "Recherche : Climat",
+      "url": "https://news.google.com/rss/search?q=site%3Agreenpeace.fr%20Climat&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Greenpeace France",
+      "topic": "Recherche : Environnement",
+      "url": "https://news.google.com/rss/search?q=site%3Agreenpeace.fr%20Environnement&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Écologie",
+        "Environnement et énergie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Ouest-France",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Aouest-france.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Bretagne et Normandie",
+        "Grand Ouest"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Ouest-France",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Aouest-france.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Bretagne et Normandie",
+        "Grand Ouest"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Sud Ouest",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Asudouest.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Nouvelle-Aquitaine"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Sud Ouest",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Asudouest.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Nouvelle-Aquitaine"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Voix du Nord",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alavoixdunord.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Hauts-de-France"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Voix du Nord",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alavoixdunord.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Hauts-de-France"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Dépêche du Midi",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Aladepeche.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Occitanie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Dépêche du Midi",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Aladepeche.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Occitanie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Télégramme",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Aletelegramme.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Bretagne et Normandie",
+        "Grand Ouest"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Télégramme",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Aletelegramme.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Bretagne et Normandie",
+        "Grand Ouest"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Progrès",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Aleprogres.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Auvergne-Rhône-Alpes"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Progrès",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Aleprogres.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Auvergne-Rhône-Alpes"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Dauphiné Libéré",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Aledauphine.com&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Auvergne-Rhône-Alpes"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Dauphiné Libéré",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Aledauphine.com%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Auvergne-Rhône-Alpes"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Dernières Nouvelles d'Alsace",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Adna.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Grand Est"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Dernières Nouvelles d'Alsace",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Adna.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Grand Est"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Alsace",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alalsace.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Grand Est"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Alsace",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alalsace.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Grand Est"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Montagne",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alamontagne.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Auvergne-Rhône-Alpes"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Montagne",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alamontagne.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Auvergne-Rhône-Alpes"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Populaire du Centre",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alepopulaire.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Nouvelle-Aquitaine"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Populaire du Centre",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alepopulaire.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Nouvelle-Aquitaine"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Midi Libre",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Amidilibre.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Occitanie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Midi Libre",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Amidilibre.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Occitanie"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Nice-Matin",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Anicematin.com&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Méditerranée"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Nice-Matin",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Anicematin.com%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Méditerranée"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Var-Matin",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Avarmatin.com&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Méditerranée"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Var-Matin",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Avarmatin.com%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Méditerranée"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Provence",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alaprovence.com&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Méditerranée"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Provence",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alaprovence.com%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Méditerranée"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Corse-Matin",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Acorsematin.com&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Méditerranée"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Corse-Matin",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Acorsematin.com%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Méditerranée"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Nouvelle République",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alanouvellerepublique.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La Nouvelle République",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alanouvellerepublique.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Paris-Normandie",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Aparis-normandie.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Bretagne et Normandie",
+        "Grand Ouest"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Paris-Normandie",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Aparis-normandie.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Bretagne et Normandie",
+        "Grand Ouest"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Républicain Lorrain",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Arepublicain-lorrain.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Grand Est"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Républicain Lorrain",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Arepublicain-lorrain.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Grand Est"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Est Républicain",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Aestrepublicain.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Grand Est"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Est Républicain",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Aestrepublicain.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Grand Est"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Vosges Matin",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Avosgesmatin.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Grand Est"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Vosges Matin",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Avosgesmatin.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Grand Est"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Journal de Saône-et-Loire",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alejsl.com&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Journal de Saône-et-Loire",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alejsl.com%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Bien Public",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Abienpublic.com&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Le Bien Public",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Abienpublic.com%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La République du Centre",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alarep.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "La République du Centre",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alarep.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Union",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Alunion.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Grand Est"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L'Union",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Alunion.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Presse régionale",
+        "Grand Est"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Actu.fr",
+      "topic": "Recherche : Actualités",
+      "url": "https://news.google.com/rss/search?q=site%3Aactu.fr&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Société et justice",
+        "Presse régionale"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Actu.fr",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Aactu.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Régions",
+        "Société et justice",
+        "Presse régionale"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L’Équipe",
+      "topic": "Recherche : Football",
+      "url": "https://news.google.com/rss/search?q=site%3Alequipe.fr%20Football&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "L’Équipe",
+      "topic": "Recherche : Sport",
+      "url": "https://news.google.com/rss/search?q=site%3Alequipe.fr%20Sport&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "RMC Sport",
+      "topic": "Recherche : Football",
+      "url": "https://news.google.com/rss/search?q=site%3Armcsport.bfmtv.com%20Football&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "RMC Sport",
+      "topic": "Recherche : Sport",
+      "url": "https://news.google.com/rss/search?q=site%3Armcsport.bfmtv.com%20Sport&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Eurosport France",
+      "topic": "Recherche : Football",
+      "url": "https://news.google.com/rss/search?q=site%3Aeurosport.fr%20Football&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Eurosport France",
+      "topic": "Recherche : Sport",
+      "url": "https://news.google.com/rss/search?q=site%3Aeurosport.fr%20Sport&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Foot Mercato",
+      "topic": "Recherche : Football",
+      "url": "https://news.google.com/rss/search?q=site%3Afootmercato.net%20Football&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Foot Mercato",
+      "topic": "Recherche : Mercato",
+      "url": "https://news.google.com/rss/search?q=site%3Afootmercato.net%20Mercato&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "So Foot",
+      "topic": "Recherche : Football",
+      "url": "https://news.google.com/rss/search?q=site%3Asofoot.com%20Football&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "So Foot",
+      "topic": "Recherche : Sport",
+      "url": "https://news.google.com/rss/search?q=site%3Asofoot.com%20Sport&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Rugbyrama",
+      "topic": "Recherche : Rugby",
+      "url": "https://news.google.com/rss/search?q=site%3Arugbyrama.fr%20Rugby&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Rugbyrama",
+      "topic": "Recherche : Top 14",
+      "url": "https://news.google.com/rss/search?q=site%3Arugbyrama.fr%20Top%2014&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sport"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Télérama",
+      "topic": "Recherche : Cinéma",
+      "url": "https://news.google.com/rss/search?q=site%3Atelerama.fr%20Cin%C3%A9ma&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Télérama",
+      "topic": "Recherche : Culture",
+      "url": "https://news.google.com/rss/search?q=site%3Atelerama.fr%20Culture&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Les Inrockuptibles",
+      "topic": "Recherche : Musique",
+      "url": "https://news.google.com/rss/search?q=site%3Alesinrocks.com%20Musique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Les Inrockuptibles",
+      "topic": "Recherche : Culture",
+      "url": "https://news.google.com/rss/search?q=site%3Alesinrocks.com%20Culture&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "France Musique",
+      "topic": "Recherche : Musique",
+      "url": "https://news.google.com/rss/search?q=site%3Aradiofrance.fr%2Ffrancemusique%20Musique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "France Musique",
+      "topic": "Recherche : Concert",
+      "url": "https://news.google.com/rss/search?q=site%3Aradiofrance.fr%2Ffrancemusique%20Concert&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Beaux Arts Magazine",
+      "topic": "Recherche : Art",
+      "url": "https://news.google.com/rss/search?q=site%3Abeauxarts.com%20Art&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Beaux Arts Magazine",
+      "topic": "Recherche : Exposition",
+      "url": "https://news.google.com/rss/search?q=site%3Abeauxarts.com%20Exposition&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Connaissance des Arts",
+      "topic": "Recherche : Art",
+      "url": "https://news.google.com/rss/search?q=site%3Aconnaissancedesarts.com%20Art&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Connaissance des Arts",
+      "topic": "Recherche : Musées",
+      "url": "https://news.google.com/rss/search?q=site%3Aconnaissancedesarts.com%20Mus%C3%A9es&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "ActuaLitté",
+      "topic": "Recherche : Livres",
+      "url": "https://news.google.com/rss/search?q=site%3Aactualitte.com%20Livres&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Société et justice",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "ActuaLitté",
+      "topic": "Recherche : Édition",
+      "url": "https://news.google.com/rss/search?q=site%3Aactualitte.com%20%C3%89dition&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Culture",
+        "Société et justice",
+        "Culture et médias"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "CNRS",
+      "topic": "Recherche : Recherche",
+      "url": "https://news.google.com/rss/search?q=site%3Acnrs.fr%20Recherche&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Politique et institutions",
+        "Santé et sciences",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "CNRS",
+      "topic": "Recherche : Sciences",
+      "url": "https://news.google.com/rss/search?q=site%3Acnrs.fr%20Sciences&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Politique et institutions",
+        "Santé et sciences",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Inria",
+      "topic": "Recherche : IA",
+      "url": "https://news.google.com/rss/search?q=site%3Ainria.fr%20IA&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Politique et institutions",
+        "Technologie et IA",
+        "Santé et sciences",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Inria",
+      "topic": "Recherche : Recherche",
+      "url": "https://news.google.com/rss/search?q=site%3Ainria.fr%20Recherche&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Politique et institutions",
+        "Technologie et IA",
+        "Santé et sciences",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Sciences et Avenir",
+      "topic": "Recherche : Sciences",
+      "url": "https://news.google.com/rss/search?q=site%3Asciencesetavenir.fr%20Sciences&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Santé et sciences"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Sciences et Avenir",
+      "topic": "Recherche : Santé",
+      "url": "https://news.google.com/rss/search?q=site%3Asciencesetavenir.fr%20Sant%C3%A9&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Santé et sciences"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Science & Vie",
+      "topic": "Recherche : Sciences",
+      "url": "https://news.google.com/rss/search?q=site%3Ascience-et-vie.com%20Sciences&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Santé et sciences"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Science & Vie",
+      "topic": "Recherche : Recherche",
+      "url": "https://news.google.com/rss/search?q=site%3Ascience-et-vie.com%20Recherche&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Santé et sciences"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Futura",
+      "topic": "Recherche : Sciences",
+      "url": "https://news.google.com/rss/search?q=site%3Afutura-sciences.com%20Sciences&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Technologie et IA",
+        "Santé et sciences"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Futura",
+      "topic": "Recherche : Espace",
+      "url": "https://news.google.com/rss/search?q=site%3Afutura-sciences.com%20Espace&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Technologie et IA",
+        "Santé et sciences"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Pour la Science",
+      "topic": "Recherche : Sciences",
+      "url": "https://news.google.com/rss/search?q=site%3Apourlascience.fr%20Sciences&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Santé et sciences"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Pour la Science",
+      "topic": "Recherche : Recherche",
+      "url": "https://news.google.com/rss/search?q=site%3Apourlascience.fr%20Recherche&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Santé et sciences"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "The Conversation France",
+      "topic": "Recherche : France",
+      "url": "https://news.google.com/rss/search?q=site%3Atheconversation.com%2Ffr%20France&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Économie et finance",
+        "Santé et sciences",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "The Conversation France",
+      "topic": "Recherche : Recherche",
+      "url": "https://news.google.com/rss/search?q=site%3Atheconversation.com%2Ffr%20Recherche&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Sciences",
+        "Économie et finance",
+        "Santé et sciences",
+        "Société et justice"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Santé publique France",
+      "topic": "Recherche : Santé",
+      "url": "https://news.google.com/rss/search?q=site%3Asantepubliquefrance.fr%20Sant%C3%A9&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Santé",
+        "Politique et institutions",
+        "Santé et sciences",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Santé publique France",
+      "topic": "Recherche : Études",
+      "url": "https://news.google.com/rss/search?q=site%3Asantepubliquefrance.fr%20%C3%89tudes&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Santé",
+        "Politique et institutions",
+        "Santé et sciences",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Service Public",
+      "topic": "Recherche : Démarches",
+      "url": "https://news.google.com/rss/search?q=site%3Aservice-public.gouv.fr%20D%C3%A9marches&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Société et justice",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Service Public",
+      "topic": "Recherche : Entreprise",
+      "url": "https://news.google.com/rss/search?q=site%3Aservice-public.gouv.fr%20Entreprise&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Société et justice",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Vie-publique",
+      "topic": "Recherche : Politique",
+      "url": "https://news.google.com/rss/search?q=site%3Avie-publique.fr%20Politique&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Vie-publique",
+      "topic": "Recherche : Lois",
+      "url": "https://news.google.com/rss/search?q=site%3Avie-publique.fr%20Lois&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Recherche : Législation",
+      "url": "https://news.google.com/rss/search?q=site%3Asenat.fr%20L%C3%A9gislation&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Sénat",
+      "topic": "Recherche : Budget",
+      "url": "https://news.google.com/rss/search?q=site%3Asenat.fr%20Budget&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Assemblée nationale",
+      "topic": "Recherche : Loi",
+      "url": "https://news.google.com/rss/search?q=site%3Aassemblee-nationale.fr%20Loi&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Assemblée nationale",
+      "topic": "Recherche : Débats",
+      "url": "https://news.google.com/rss/search?q=site%3Aassemblee-nationale.fr%20D%C3%A9bats&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "INSEE",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Ainsee.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "INSEE",
+      "topic": "Recherche : Statistiques",
+      "url": "https://news.google.com/rss/search?q=site%3Ainsee.fr%20Statistiques&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Banque de France",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Abanque-france.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Banque de France",
+      "topic": "Recherche : Taux",
+      "url": "https://news.google.com/rss/search?q=site%3Abanque-france.fr%20Taux&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Ministère de l'Économie",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Aeconomie.gouv.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Ministère de l'Économie",
+      "topic": "Recherche : Entreprises",
+      "url": "https://news.google.com/rss/search?q=site%3Aeconomie.gouv.fr%20Entreprises&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Entreprises et industrie",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Ministère de la Transition écologique",
+      "topic": "Recherche : Écologie",
+      "url": "https://news.google.com/rss/search?q=site%3Aecologie.gouv.fr%20%C3%89cologie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Environnement et énergie",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Ministère de la Transition écologique",
+      "topic": "Recherche : Transition",
+      "url": "https://news.google.com/rss/search?q=site%3Aecologie.gouv.fr%20Transition&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Environnement et énergie",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "ADEME",
+      "topic": "Recherche : Énergie",
+      "url": "https://news.google.com/rss/search?q=site%3Aademe.fr%20%C3%89nergie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Environnement et énergie",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "ADEME",
+      "topic": "Recherche : Transition",
+      "url": "https://news.google.com/rss/search?q=site%3Aademe.fr%20Transition&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Environnement et énergie",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "AMF",
+      "topic": "Recherche : Finance",
+      "url": "https://news.google.com/rss/search?q=site%3Aamf-france.org%20Finance&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "AMF",
+      "topic": "Recherche : Régulation",
+      "url": "https://news.google.com/rss/search?q=site%3Aamf-france.org%20R%C3%A9gulation&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Arcep",
+      "topic": "Recherche : Télécoms",
+      "url": "https://news.google.com/rss/search?q=site%3Aarcep.fr%20T%C3%A9l%C3%A9coms&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Technologie et IA",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Arcep",
+      "topic": "Recherche : Régulation",
+      "url": "https://news.google.com/rss/search?q=site%3Aarcep.fr%20R%C3%A9gulation&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Technologie et IA",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "CNIL",
+      "topic": "Recherche : Données",
+      "url": "https://news.google.com/rss/search?q=site%3Acnil.fr%20Donn%C3%A9es&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Technologie et IA",
+        "Société et justice",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "CNIL",
+      "topic": "Recherche : RGPD",
+      "url": "https://news.google.com/rss/search?q=site%3Acnil.fr%20RGPD&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Technologie et IA",
+        "Société et justice",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Cour des comptes",
+      "topic": "Recherche : Rapports",
+      "url": "https://news.google.com/rss/search?q=site%3Accomptes.fr%20Rapports&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Cour des comptes",
+      "topic": "Recherche : Dépenses",
+      "url": "https://news.google.com/rss/search?q=site%3Accomptes.fr%20D%C3%A9penses&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "France Stratégie",
+      "topic": "Recherche : Études",
+      "url": "https://news.google.com/rss/search?q=site%3Astrategie.gouv.fr%20%C3%89tudes&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "France Stratégie",
+      "topic": "Recherche : Économie",
+      "url": "https://news.google.com/rss/search?q=site%3Astrategie.gouv.fr%20%C3%89conomie&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Économie et finance",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Météo-France",
+      "topic": "Recherche : Climat",
+      "url": "https://news.google.com/rss/search?q=site%3Ameteofrance.com%20Climat&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Environnement et énergie",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Météo-France",
+      "topic": "Recherche : Prévisions",
+      "url": "https://news.google.com/rss/search?q=site%3Ameteofrance.com%20Pr%C3%A9visions&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Environnement et énergie",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Défenseur des droits",
+      "topic": "Recherche : Droits",
+      "url": "https://news.google.com/rss/search?q=site%3Adefenseurdesdroits.fr%20Droits&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Société et justice",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    },
+    {
+      "media": "Défenseur des droits",
+      "topic": "Recherche : Rapports",
+      "url": "https://news.google.com/rss/search?q=site%3Adefenseurdesdroits.fr%20Rapports&hl=fr&gl=FR&ceid=FR%3Afr",
+      "groups": [
+        "Institution",
+        "Politique et institutions",
+        "Société et justice",
+        "Politiques publiques"
+      ],
+      "kind": "google_news_query",
+      "evidence": "https://news.google.com/",
+      "confidence": "generated_unchecked"
+    }
+  ],
+  "taxonomy": "Groupes de médias (presets et groupes personnalisés) ; aucune catégorie séparée."
+}
