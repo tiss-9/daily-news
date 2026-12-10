@@ -24,8 +24,8 @@ from dataclasses import dataclass
 logger = logging.getLogger("daily_briefing")
 
 RETRY_DELAY = 10          # secondes avant le 2e essai d'une entrée en panne passagère
-PASSES = 4                # séries complètes de la chaîne si les modèles sont saturés (503, quota)
-PASS_DELAYS = (45, 90, 180)   # secondes d'attente avant les séries 2, 3 et 4
+PASSES = 6                # séries complètes de la chaîne si les modèles sont saturés (503, quota)
+PASS_DELAYS = (45, 90, 180, 600, 1200)   # secondes d'attente avant les séries 2 à 6 (une surcharge dure souvent 10 à 30 min)
 PASS_DELAY = PASS_DELAYS[0]
 PROVIDER_DOWN_AFTER = 2   # échecs passagers d'un même fournisseur dans une série avant d'ignorer ses autres modèles
 TEST_TIMEOUT = 45         # secondes pour un test depuis Paramètres
@@ -506,7 +506,7 @@ def run_chain(make_prompt, *, validate=None, progress=None, cancel_event=None, g
     if not usable:
         raise ValueError("Aucune clé API IA configurée : renseigne GEMINI_API_KEY (ou une autre clé de la "
                          "chaîne) dans Paramètres > Environnement.")
-    total_timeout = total_timeout or float(getenv("LLM_TOTAL_TIMEOUT") or 1200)
+    total_timeout = total_timeout or float(getenv("LLM_TOTAL_TIMEOUT") or 3000)
     started = time.monotonic()
 
     def report(message):
