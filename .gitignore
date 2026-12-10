@@ -15,3 +15,13 @@ artwork_history.json
 /artwork_history/
 /email_activity.log
 *.log
+
+client_secret*.json
+*.zip
+*.tgz
+.mail_key
+.session_secret
+.heartbeat
+*.enc
+.env.*
+

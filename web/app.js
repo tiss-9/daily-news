@@ -321,7 +321,7 @@ function refreshCampaignSourceCounts(){
     label.textContent=`${mediaCount} média(s) · ${linkCount} lien(s)`;
   });
 }
-function campaignCard(c){const {mediaCount,linkCount}=campaignSourceCounts(c);const status=c.last_status||'Aucun test effectué';return `<article class="campaign-card glass"><div class="campaign-card-head"><div class="campaign-icon">✦</div><div><h3>${escapeHtml(c.name)}</h3><div class="campaign-card-sub">${escapeHtml((emailTemplates.find(t=>t.id===c.template_id)||{}).name||c.template_id)}</div></div><span class="campaign-state ${c.enabled?'enabled':''}">${c.enabled?'Activée':'Désactivée'}</span></div><div class="campaign-meta"><div><span>Fréquence</span><strong>${({daily:'Tous les jours',weekdays:'Jours ouvrés',weekly:'Chaque semaine',custom:'Jours choisis'})[c.frequency]||c.frequency}</strong></div><div><span>Heure</span><strong>${escapeHtml(c.send_time)}</strong></div><div><span>Sources sélectionnées</span><strong data-campaign-source-count="${c.id}">${mediaCount} média(s) · ${linkCount} lien(s)</strong></div><div><span>Destinataires</span><strong>${(c.recipients||'').split(',').filter(x=>x.trim()).length||0}</strong></div></div><div class="campaign-last-status">${escapeHtml(status)}<br><small>Échecs d’envoi enregistrés : ${Number(c.failure_count||0)}</small></div><div class="campaign-actions"><button class="button button-secondary campaign-edit" data-id="${c.id}">Configurer</button><button class="button button-primary campaign-send" data-id="${c.id}">▶ Lancer manuellement</button><button class="button button-ghost campaign-delete" data-id="${c.id}" aria-label="Supprimer">Supprimer</button></div><div class="campaign-send-progress" data-send-progress="${c.id}" aria-live="polite"><div class="campaign-send-progress-inner"></div></div></article>`}
+function campaignCard(c){const {mediaCount,linkCount}=campaignSourceCounts(c);const rawStatus=c.last_status||'Aucun test effectué';const status=/^Échec/.test(rawStatus)?'Dernier envoi en échec · détails dans Configurer, section logs':rawStatus;return `<article class="campaign-card glass"><div class="campaign-card-head"><div class="campaign-icon">✦</div><div><h3>${escapeHtml(c.name)}</h3><div class="campaign-card-sub">${escapeHtml((emailTemplates.find(t=>t.id===c.template_id)||{}).name||c.template_id)}</div></div><span class="campaign-state ${c.enabled?'enabled':''}">${c.enabled?'Activée':'Désactivée'}</span></div><div class="campaign-meta"><div><span>Fréquence</span><strong>${({daily:'Tous les jours',weekdays:'Jours ouvrés',weekly:'Chaque semaine',custom:'Jours choisis'})[c.frequency]||c.frequency}</strong></div><div><span>Heure</span><strong>${escapeHtml(c.send_time)}</strong></div><div><span>Sources sélectionnées</span><strong data-campaign-source-count="${c.id}">${mediaCount} média(s) · ${linkCount} lien(s)</strong></div><div><span>Destinataires</span><strong>${(c.recipients||'').split(',').filter(x=>x.trim()).length||0}</strong></div></div><div class="campaign-last-status">${escapeHtml(status)}<br><small>Échecs d’envoi enregistrés : ${Number(c.failure_count||0)}</small></div><div class="campaign-actions"><button class="button button-secondary campaign-edit" data-id="${c.id}">Configurer</button><button class="button button-secondary campaign-preview" data-id="${c.id}">Aperçu</button><button class="button button-primary campaign-send" data-id="${c.id}">▶ Lancer manuellement</button><button class="button button-ghost campaign-delete" data-id="${c.id}" aria-label="Supprimer">Supprimer</button></div><div class="campaign-send-progress" data-send-progress="${c.id}" aria-live="polite"><div class="campaign-send-progress-inner"></div></div></article>`}
 // Maçonnerie : chaque campagne reste dans sa colonne indépendante.
 // Une carte allongée ne réserve jamais une ligne vide sous sa voisine.
 const campaignMobileLayout = window.matchMedia('(max-width: 760px)');
@@ -596,9 +596,65 @@ loadTemplates().then(()=>{loadCampaigns();});
 
 showPage('sources');refresh();
 
+// Aperçu : génère la newsletter sans l'envoyer (même chaîne IA qu'un vrai envoi, aucun e-mail, aucune œuvre consommée).
+function openPreviewDialog(campaignId,name){
+ let dlg=document.getElementById('preview-dialog');
+ if(!dlg){dlg=document.createElement('dialog');dlg.id='preview-dialog';dlg.style.cssText='width:min(900px,96vw);height:90vh;padding:14px;border-radius:14px;box-sizing:border-box;overflow:hidden';document.body.appendChild(dlg);}
+ dlg.innerHTML='<div style="display:grid;grid-template-rows:auto auto 1fr;gap:10px;height:100%;min-height:0"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong class="pv-title"></strong><button type="button" class="button button-secondary pv-close">Fermer</button></div><div class="pv-status"><small class="pv-stage"></small><div style="height:6px;border-radius:4px;background:rgba(128,128,128,.3);margin-top:6px"><i class="pv-bar" style="display:block;height:100%;width:3%;border-radius:4px;background:#4aa3ff"></i></div></div><iframe class="pv-frame" sandbox="" style="width:100%;height:100%;border:0;border-radius:8px;background:#fff;min-height:0"></iframe></div>';
+ dlg.querySelector('.pv-title').textContent='Aperçu : '+name;
+ let alive=true;dlg.querySelector('.pv-close').onclick=()=>{alive=false;dlg.close();};dlg.addEventListener('close',()=>{alive=false;},{once:true});
+ const stage=dlg.querySelector('.pv-stage'),bar=dlg.querySelector('.pv-bar'),frame=dlg.querySelector('.pv-frame');
+ dlg.addEventListener('click',ev=>{if(ev.target===dlg){alive=false;dlg.close();}});
+ dlg.showModal();
+ (async()=>{try{await api(`/api/campaigns/${campaignId}/preview`,{method:'POST'});
+  while(alive){const j=await api(`/api/campaigns/${campaignId}/preview`);stage.textContent=j.error||j.stage||'Préparation…';bar.style.width=Math.max(3,Number(j.progress||0))+'%';
+   if(j.done){if(j.html){frame.srcdoc=j.html;stage.textContent='Aperçu avec des données fictives : seule la mise en page est réelle. Rien n’a été envoyé.';}break;}
+   await new Promise(r=>setTimeout(r,2000));}
+ }catch(e){stage.textContent=e.message;}})();
+}
+$('#campaign-grid')?.addEventListener('click',e=>{const b=e.target.closest('.campaign-preview');if(!b)return;const c=campaignItems.find(x=>x.id===Number(b.dataset.id));if(c)openPreviewDialog(c.id,c.name);});
+
 // Configuration des variables d'environnement (les secrets ne sont jamais renvoyés au navigateur).
-async function loadEnvSettings(){const host=$('#env-fields');if(!host)return;try{const data=await api('/api/env');host.innerHTML=Object.entries(data.fields).map(([key,f])=>`<label class="field env-field"><span>${escapeHtml(f.label)} <small>${escapeHtml(key)}</small></span>${f.type==='boolean'?`<input type="checkbox" name="${key}" ${String(f.value).toLowerCase()==='true'?'checked':''}>`: `<input name="${key}" type="${f.type==='secret'?'password':f.type==='number'?'number':'text'}" value="${escapeHtml(f.value||'')}" placeholder="${f.type==='secret'?(f.configured?'Déjà configuré — vide pour conserver':'Saisir une clé'):'Valeur'}" ${f.type==='secret'?'autocomplete="new-password"':''}>`}</label>`).join('');}catch(e){host.textContent=e.message;}}
+async function renderBackupTools(host){
+ const box=document.createElement('div');box.className='backup-tools';box.style.cssText='grid-column:1/-1;display:grid;gap:8px;padding:12px;border:1px solid rgba(128,128,128,.35);border-radius:10px';
+ box.innerHTML='<strong>Sauvegarde automatique</strong><small class="bk-info">Chargement…</small><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="button button-secondary bk-run">Sauvegarder maintenant</button></div><small>Chaque nuit, une copie complète (base, comptes, clés, historiques) est gardée sur le serveur. Pour qu\u2019une copie existe aussi hors du serveur, renseigne ci-dessous l\u2019adresse de réception et une phrase secrète : la copie part alors chiffrée par mail. Note la phrase secrète ailleurs, sans elle la copie est illisible.</small>';
+ host.appendChild(box);
+ const info=box.querySelector('.bk-info');
+ const show=async()=>{try{const d=await api('/api/backup/auto/status');const st=d.status||{};
+  info.textContent=(st.at?`Dernière sauvegarde : ${st.at.replace('T',' ')} · ${st.message||''}`:'Aucune sauvegarde automatique pour l\u2019instant.')+` Prochaine : chaque nuit à ${d.time} (${d.keep} copies gardées).`+(d.email_ready?` Envoi chiffré vers ${d.email_to}.`:' Pas d\u2019envoi hors serveur configuré.');}catch(e){info.textContent=e.message;}};
+ box.querySelector('.bk-run').onclick=async(ev)=>{const b=ev.currentTarget;b.disabled=true;info.textContent='Sauvegarde en cours…';try{const r=await api('/api/backup/auto',{method:'POST'});toast(r.local_ok?'Sauvegarde terminée.':(r.message||'Échec de la sauvegarde.'),!r.local_ok);}catch(e){toast(e.message,true);}b.disabled=false;show();};
+ show();
+}
+async function loadEnvSettings(){const host=$('#env-fields');if(!host)return;try{const data=await api('/api/env');host.innerHTML=Object.entries(data.fields).map(([key,f])=>`<label class="field env-field"><span>${escapeHtml(f.label)} <small>${escapeHtml(key)}</small></span>${f.type==='boolean'?`<input type="checkbox" name="${key}" ${String(f.value).toLowerCase()==='true'?'checked':''}>`: f.type==='chain'?`<textarea name="${key}" rows="8" spellcheck="false" placeholder="Une entrée par ligne : fournisseur:modèle. Vide = chaîne gratuite par défaut.">${escapeHtml(String(f.value||'').split(',').join('\n'))}</textarea>`: `<input name="${key}" type="${f.type==='secret'?'password':f.type==='number'?'number':'text'}" value="${escapeHtml(f.value||'')}" placeholder="${f.type==='secret'?(f.configured?'Déjà configuré — vide pour conserver':'Saisir une clé'):'Valeur'}" ${f.type==='secret'?'autocomplete="new-password"':''}>`}</label>`).join('');renderLlmTools(host);renderBackupTools(host);}catch(e){host.textContent=e.message;}}
 $('#env-form')?.addEventListener('submit',async e=>{e.preventDefault();const values={};$('#env-fields').querySelectorAll('[name]').forEach(el=>values[el.name]=el.type==='checkbox'?el.checked:el.value);try{const r=await api('/api/env',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({values})});$('#env-note').textContent=r.message;toast('Environnement enregistré.');}catch(err){$('#env-note').textContent=err.message;toast(err.message,true)}});
+// Outils IA : presets, test de chaîne, liste des modèles disponibles (routes réservées à l'admin).
+async function saveEnvForm(){const values={};$('#env-fields').querySelectorAll('[name]').forEach(el=>values[el.name]=el.type==='checkbox'?el.checked:el.value);return api('/api/env',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({values})});}
+async function renderLlmTools(host){
+ const box=document.createElement('div');box.className='llm-tools';box.style.cssText='grid-column:1/-1;display:grid;gap:10px;padding:12px;border:1px solid rgba(128,128,128,.35);border-radius:10px';
+ host.prepend(box);
+ let presets;try{presets=await api('/api/env/llm/presets');}catch(e){box.textContent=e.message;return;}
+ const chainEl=host.querySelector('[name="LLM_CHAIN"]');
+ box.innerHTML='<strong>IA : fournisseurs gratuits avec repli automatique</strong><small>Les modèles sont essayés dans l\'ordre. Si l\'un échoue (quota, modèle retiré, panne), le suivant prend le relais. Une entrée sans clé API est ignorée.</small><div class="llm-presets" style="display:flex;flex-wrap:wrap;gap:8px"></div><small class="llm-preset-note"></small><div class="llm-keys" style="display:grid;gap:4px"></div><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="button llm-test">Tester la chaîne</button><button type="button" class="button button-secondary llm-models">Voir les modèles disponibles</button></div><div class="llm-result" style="display:grid;gap:4px"></div>';
+ const note=box.querySelector('.llm-preset-note'),res=box.querySelector('.llm-result');
+ box.querySelector('.llm-keys').innerHTML=Object.entries(presets.providers).filter(([k])=>k!=='custom').map(([k,p])=>`<small>${escapeHtml(p.label)} : clé ${escapeHtml(p.key_env)}${p.key_url?` · <a href="${escapeHtml(p.key_url)}" target="_blank" rel="noopener">obtenir une clé</a>`:''}</small>`).join('');
+ presets.presets.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='button button-secondary';b.textContent=p.label;b.onclick=()=>{if(chainEl)chainEl.value=p.chain.join('\n');note.textContent=p.note+' Pense à enregistrer.';};box.querySelector('.llm-presets').appendChild(b);});
+ box.querySelector('.llm-test').onclick=async ev=>{const btn=ev.target;btn.disabled=true;res.innerHTML='';
+  try{await saveEnvForm();const chain=await api('/api/env/llm/chain');
+   if(chain.errors.length)res.insertAdjacentHTML('beforeend',`<small>⚠ ${escapeHtml(chain.errors.join(' | '))}</small>`);
+   for(const row of chain.entries){const line=document.createElement('small');line.textContent=`… ${row.label}`;res.appendChild(line);
+    if(!row.configured){line.textContent=`– ${row.label} : ignoré (${row.reason})`;continue;}
+    try{const r=await api('/api/env/llm/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({index:row.index})});line.textContent=`${r.status==='ok'?'✓':'✗'} ${row.label} : ${r.detail} (${r.ms} ms)`;}catch(err){line.textContent=`✗ ${row.label} : ${err.message}`;}}
+   toast('Test terminé.');
+  }catch(err){res.textContent=err.message;toast(err.message,true);}finally{btn.disabled=false;}};
+ box.querySelector('.llm-models').onclick=async ev=>{const btn=ev.target;btn.disabled=true;res.innerHTML='';
+  try{await saveEnvForm();
+   for(const prov of Object.keys(presets.providers)){const k=presets.providers[prov].key_env;
+    try{const r=await api('/api/env/llm/models?provider='+encodeURIComponent(prov));const wrap=document.createElement('div');wrap.innerHTML=`<small><strong>${escapeHtml(presets.providers[prov].label)}</strong> (clic = ajouter à la chaîne)</small>`;
+     const list=document.createElement('div');list.style.cssText='display:flex;flex-wrap:wrap;gap:4px';
+     r.models.forEach(m=>{const c=document.createElement('button');c.type='button';c.className='button button-secondary';c.style.cssText='font-size:11px;padding:2px 6px';c.textContent=m;c.onclick=()=>{if(chainEl)chainEl.value=(chainEl.value.trim()?chainEl.value.trim()+'\n':'')+prov+':'+m;};list.appendChild(c);});
+     wrap.appendChild(list);res.appendChild(wrap);}catch(err){if(!/absente/.test(err.message))res.insertAdjacentHTML('beforeend',`<small>${escapeHtml(prov)} : ${escapeHtml(err.message)}</small>`);}}
+  }catch(err){res.textContent=err.message;}finally{btn.disabled=false;}};
+}
 loadEnvSettings();
 
 // Suivi global : la tâche continue sur le serveur lors des changements d’onglet.
@@ -634,7 +690,7 @@ function renderSendJob(){
    panel.dataset.runState=running?'running':'finished';
    const pct=Math.max(0,Math.min(100,Number(job.progress||0)));
    const state=job.cancelled?'Annulé':job.cancel_requested&&running?'Annulation demandée':running?'En cours':job.error?'Échec':'Terminé';
-   const stage=job.error||job.stage||'Préparation…';
+   const stage=job.error?'Échec de l’envoi · détails dans Configurer, section logs':(job.stage||'Préparation…');
    const runTime=job.started_at?new Date(job.started_at).toLocaleString('fr-FR'):'Date inconnue';
    const origin=job.origin==='scheduled'?'Automatique':'Manuel';
    const glyph=running?'✦':job.cancelled?'−':job.error?'×':'✓';
@@ -655,7 +711,7 @@ function renderSendJob(){
  });
  const widget=$('#send-job-widget');const active=jobs.filter(isCampaignJobRunning);
  if(widget){widget.classList.toggle('hidden',!active.length);if(active.length){widget.innerHTML=`<button class="send-job-chip" type="button">◈ ${active.length} envoi${active.length>1?'s':''} en cours · ${escapeHtml(active.map(j=>j.name).join(', '))}</button>`;widget.querySelector('button').onclick=()=>{document.querySelector('[data-page="automation"]')?.click();};}}
- for(const job of jobs){if(sendJobsInitialized&&job.done&&!job._notified){job._notified=true;if(job.error)toast(`Échec de ${job.name} : ${job.error}`,true);else if(job.cancelled)toast(`Envoi annulé : ${job.name}`);else toast(job.result?.message||`Envoi terminé : ${job.name}`);loadCampaigns();}}
+ for(const job of jobs){if(sendJobsInitialized&&job.done&&!job._notified){job._notified=true;if(job.error)toast(`Échec de ${job.name} : voir les logs dans Configurer`,true);else if(job.cancelled)toast(`Envoi annulé : ${job.name}`);else toast(job.result?.message||`Envoi terminé : ${job.name}`);loadCampaigns();}}
 }
 // Event delegation : les panneaux sont reconstruits apres certains rafraichissements.
 $('#campaign-grid')?.addEventListener('click',e=>{

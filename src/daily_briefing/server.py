@@ -14,7 +14,7 @@ from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from . import source_store as store, automation, update_preset_groups, classic_design, storage
+from . import source_store as store, automation, update_preset_groups, classic_design, storage, llm_service, user_mail, backup_service
 
 ROOT = storage.PROJECT_ROOT
 WEB = ROOT / "web"
@@ -38,12 +38,31 @@ class EnvPayload(BaseModel):
     values: dict[str, str | bool]
 
 ENV_FIELDS = {
-    "LLM_PROVIDER": ("Fournisseur IA", "text"), "GEMINI_API_KEY": ("Clé API Gemini", "secret"),
-    "GEMINI_MODEL": ("Modèle Gemini", "text"), "ANTHROPIC_API_KEY": ("Clé API Anthropic", "secret"),
+    "LLM_CHAIN": ("Chaîne de modèles IA (ordre de repli)", "chain"),
+    "GEMINI_API_KEY": ("Clé API Gemini (gratuite)", "secret"),
+    "GOOGLE_CLIENT_ID": ("Connexion Google : identifiant client OAuth", "text"),
+    "GOOGLE_CLIENT_SECRET": ("Connexion Google : secret client OAuth", "secret"),
+    "OPENROUTER_API_KEY": ("Clé API OpenRouter (gratuite)", "secret"),
+    "NVIDIA_API_KEY": ("Clé API NVIDIA NIM (gratuite)", "secret"),
+    "COHERE_API_KEY": ("Clé API Cohere (essai gratuit)", "secret"),
+    "CLOUDFLARE_API_TOKEN": ("Jeton API Cloudflare Workers AI (gratuit)", "secret"),
+    "CLOUDFLARE_ACCOUNT_ID": ("Identifiant de compte Cloudflare", "text"),
+    "GROQ_API_KEY": ("Clé API Groq (gratuite)", "secret"),
+    "ANTHROPIC_API_KEY": ("Clé API Anthropic (payante, optionnelle)", "secret"),
+    "CUSTOM_LLM_BASE_URL": ("Autre service IA : adresse de l'API (compatible OpenAI)", "text"),
+    "CUSTOM_LLM_API_KEY": ("Autre service IA : clé API", "secret"),
+    "GEMINI_API_VERSION": ("Version de l'API Gemini (v1beta par défaut)", "text"),
+    "LLM_PROVIDER": ("Ancien réglage : fournisseur (ignoré si la chaîne est remplie)", "text"),
+    "GEMINI_MODEL": ("Ancien réglage : modèle Gemini (ignoré si la chaîne est remplie)", "text"),
     "EMAIL_SENDER": ("Adresse expéditeur", "text"), "EMAIL_PASSWORD": ("Mot de passe e-mail", "secret"),
     "SMTP_HOST": ("Serveur SMTP", "text"), "SMTP_PORT": ("Port SMTP", "number"),
     "SMTP_USE_SSL": ("Utiliser SSL", "boolean"), "SMTP_USE_TLS": ("Utiliser STARTTLS", "boolean"),
-    "TEST_EMAIL_TO": ("Destinataire des e-mails de test", "text"), "REQUEST_TIMEOUT": ("Délai réseau (secondes)", "number")
+    "TEST_EMAIL_TO": ("Destinataire des e-mails de test", "text"), "REQUEST_TIMEOUT": ("Délai réseau (secondes)", "number"),
+    "BACKUP_EMAIL_TO": ("Sauvegarde nocturne : envoyer une copie chiffrée à cette adresse", "text"),
+    "BACKUP_PASSPHRASE": ("Sauvegarde nocturne : phrase secrète de chiffrement (à noter ailleurs !)", "secret"),
+    "BACKUP_TIME": ("Sauvegarde nocturne : heure (HH:MM, 03:30 par défaut)", "text"),
+    "BACKUP_KEEP": ("Sauvegarde nocturne : nombre de copies gardées sur la VM (14 par défaut)", "number"),
+    "CATCHUP_MINUTES": ("Rattrapage d'un envoi manqué : délai maximal en minutes (360 par défaut)", "number")
 }
 
 _activity_log_lock = threading.Lock()
@@ -224,6 +243,37 @@ def get_env():
         out[key]={"label":label,"type":kind,"configured":bool(value) if kind=="secret" else None,"value":"" if kind=="secret" else value}
     return {"fields":out}
 
+def _llm_getenv():
+    values=_read_env()
+    return lambda key, default=None: values.get(key, default) or default
+
+@app.get("/api/env/llm/presets")
+def llm_presets():
+    return {"presets":[{**p,"chain":list(p["chain"])} for p in llm_service.PRESETS],
+            "providers":{k:{"label":v["label"],"key_env":v["key_env"],"key_url":v["key_url"]} for k,v in llm_service.PROVIDERS.items()}}
+
+@app.get("/api/env/llm/chain")
+def llm_chain():
+    return llm_service.chain_overview(_llm_getenv())
+
+class LlmTestPayload(BaseModel):
+    index: int
+
+@app.post("/api/env/llm/test")
+def llm_test(payload: LlmTestPayload):
+    getenv=_llm_getenv()
+    entries,_,_=llm_service.effective_chain(getenv)
+    if not 0<=payload.index<len(entries): raise HTTPException(status_code=404,detail="Entrée introuvable dans la chaîne.")
+    return llm_service.test_entry(entries[payload.index],getenv)
+
+@app.get("/api/env/llm/models")
+def llm_models(provider: str):
+    if provider not in llm_service.PROVIDERS: raise HTTPException(status_code=404,detail="Fournisseur inconnu.")
+    getenv=_llm_getenv()
+    try: return {"provider":provider,"models":llm_service.list_models(provider,getenv)}
+    except Exception as exc:
+        raise HTTPException(status_code=502,detail=llm_service.classify_exception(exc,getenv).describe()) from exc
+
 @app.put("/api/env")
 def put_env(payload: EnvPayload):
     values=_read_env()
@@ -231,6 +281,8 @@ def put_env(payload: EnvPayload):
         if key not in ENV_FIELDS: continue
         if ENV_FIELDS[key][1]=="secret" and not str(value).strip(): continue
         values[key]=str(value).lower() if isinstance(value,bool) else str(value).strip()
+        if key=="LLM_CHAIN": values[key]=",".join(p.strip() for p in re.split(r"[\n,;]+",values[key]) if p.strip())
+        else: values[key]=values[key].replace("\n"," ").replace("\r"," ")
     _env_path().write_text("# Variables The Daily Briefing — géré depuis Paramètres\n"+"\n".join(f"{k}={v}" for k,v in values.items())+"\n",encoding="utf-8")
     return {"ok":True,"message":"Variables enregistrées. Redémarre le serveur pour appliquer les changements de processus."}
 
@@ -551,19 +603,98 @@ _send_cancel_events = {}
 class CampaignSendCancelled(Exception):
     """Annulation coopérative demandée par l’utilisateur."""
 
+_FRIENDLY_STAGES = (
+    ("Collecte", "Lecture des sources d’actualité"),
+    ("Génération éditoriale", "Rédaction de la newsletter par l’IA"),
+    ("Gemini", "Rédaction de la newsletter par l’IA"),
+    ("IA :", "Rédaction de la newsletter par l’IA"),
+    ("Vérification de la génération", "Contrôle de la newsletter"),
+    ("Recherche des images", "Recherche des illustrations"),
+    ("Sélection de l", "Choix de l’œuvre du jour"),
+    ("Envoi SMTP", "Envoi des e-mails"),
+    ("Vérification avant transmission", "Envoi des e-mails"),
+)
+
+def _friendly_stage(name):
+    """Texte lisible pour la barre de progression. Le détail technique reste dans les logs de la campagne."""
+    for prefix, label in _FRIENDLY_STAGES:
+        if str(name).startswith(prefix): return label
+    return name
+
+# Envoi planifié : si toute la chaîne IA échoue (pannes passagères), on retente plus tard plutôt que de rater la journée.
+AUTO_RETRY_DELAYS = (20 * 60, 40 * 60, 60 * 60)
+_auto_retries = {}
+
+def _schedule_auto_retry(campaign_id, exc):
+    if not isinstance(exc, llm_service.LLMChainError): return False
+    if _send_jobs.get(campaign_id, {}).get('origin') != 'scheduled': return False
+    today = datetime.now().astimezone().date().isoformat()
+    day, attempt = _auto_retries.get(campaign_id, (today, 0))
+    if day != today: attempt = 0
+    if attempt >= len(AUTO_RETRY_DELAYS): return False
+    _auto_retries[campaign_id] = (today, attempt + 1)
+    delay = AUTO_RETRY_DELAYS[attempt]
+    _log_event('auto-retry', f"IA indisponible : nouvelle tentative automatique dans {delay // 60} min ({attempt + 1}/{len(AUTO_RETRY_DELAYS)})", {'campaign_id': campaign_id})
+    def go():
+        try: _start_campaign_job(campaign_id, 'scheduled')
+        except Exception as err: _log_event('error-scheduled-send', f"Nouvelle tentative impossible : {err}", {'campaign_id': campaign_id})
+    timer = threading.Timer(delay, go); timer.daemon = True; timer.start()
+    return True
+
+_preview_jobs = {}
+_preview_lock = threading.Lock()
+
+def _run_preview(campaign_id, campaign, chosen, template):
+    def step(name, progress):
+        with _preview_lock:
+            _preview_jobs[campaign_id].update(stage=_friendly_stage(name), progress=progress)
+    try:
+        step("Préparation de l’aperçu", 12)
+        result = automation.preview_campaign(campaign, chosen, template, progress_callback=step)
+        _log_event("preview", f"Aperçu généré. {result.get('message','')}", {"campaign_id": campaign_id})
+        with _preview_lock:
+            _preview_jobs[campaign_id].update(running=False, done=True, progress=100, stage="Aperçu prêt", html=result["preview_html"], ia=result.get("ia"))
+    except Exception as exc:
+        _log_event("error-preview", f"Échec de l’aperçu : {type(exc).__name__}: {exc}", {"campaign_id": campaign_id, "exception_type": type(exc).__name__, "traceback": traceback.format_exc()})
+        with _preview_lock:
+            _preview_jobs[campaign_id].update(running=False, done=True, stage="Échec de l’aperçu", error="L’aperçu a échoué. Détails dans Configurer, section logs.")
+
+@app.post("/api/campaigns/{campaign_id}/preview")
+def start_preview(campaign_id: int):
+    campaign = next((x for x in automation.campaigns() if x['id'] == campaign_id), None)
+    if not campaign: raise HTTPException(404, 'Automatisation introuvable.')
+    selected_links, selected_media = set(campaign['link_ids']), set(campaign['media_ids'])
+    chosen = [link for item in store.get_media() for link in item['links'] if link['id'] in selected_links or item['id'] in selected_media]
+    if not chosen: raise HTTPException(400, 'Sélectionne au moins un média ou un lien RSS.')
+    template = next((t for t in automation.templates() if t['id'] == campaign['template_id']), None)
+    if not template: raise HTTPException(400, 'Le template sélectionné n’existe plus.')
+    with _preview_lock:
+        if _preview_jobs.get(campaign_id, {}).get('running'):
+            return {'ok': True, 'started': False}
+        _preview_jobs[campaign_id] = {'running': True, 'done': False, 'stage': 'Initialisation', 'progress': 3, 'error': None, 'html': None, 'ia': None}
+    threading.Thread(target=_run_preview, args=(campaign_id, campaign, chosen, template), daemon=True, name=f'preview-{campaign_id}').start()
+    return {'ok': True, 'started': True}
+
+@app.get("/api/campaigns/{campaign_id}/preview")
+def get_preview(campaign_id: int):
+    with _preview_lock:
+        job = _preview_jobs.get(campaign_id)
+        return dict(job) if job else {'running': False, 'done': False, 'stage': '', 'progress': 0, 'error': None, 'html': None}
+
 def _run_campaign_send(campaign_id, campaign, chosen, template):
     def step(name, progress):
         if _send_cancel_events[campaign_id].is_set():
             raise CampaignSendCancelled("Envoi arrêté à la demande de l’utilisateur.")
-        if name.startswith('Gemini :'):
+        if name.startswith(('Gemini :','IA :')):
             _log_event('gemini', name, {'campaign_id': campaign_id})
         with _send_jobs_lock:
-            _send_jobs[campaign_id].update(stage=name, progress=progress)
+            _send_jobs[campaign_id].update(stage=_friendly_stage(name), progress=progress)
         _save_run_state(campaign_id)
     try:
         step("Collecte RSS et préparation de la newsletter", 12)
         result = automation.send_campaign_now(campaign, chosen, template, progress_callback=step,
                                               cancel_event=_send_cancel_events[campaign_id])
+        _auto_retries.pop(campaign_id, None)
         _log_event("manual-send", result.get("message", "Envoi manuel terminé"), {"campaign_id": campaign_id, "recipients": result.get("recipients"), "articles": result.get("articles")})
         with _send_jobs_lock:
             _send_jobs[campaign_id].update(running=False, done=True, progress=100, stage="Envoi terminé", result=result)
@@ -577,6 +708,10 @@ def _run_campaign_send(campaign_id, campaign, chosen, template):
         automation.mark_campaign_test(campaign_id, f"Échec de l’envoi manuel : {exc}")
         _log_event("error-manual-send", f"Échec de l’envoi manuel : {type(exc).__name__}: {exc}", {"campaign_id": campaign_id, "exception_type": type(exc).__name__, "traceback": trace})
         logger.error("Échec d’envoi manuel campagne %s — traceback complet :\n%s", campaign_id, trace)
+        # Alerte sur l'adresse du propriétaire de la campagne (sans bloquer ni faire échouer le suivi).
+        # Pour un envoi planifié dont toute la chaîne IA est tombée, on retente d'abord plusieurs fois avant d'alerter.
+        if not _schedule_auto_retry(campaign_id, exc):
+            threading.Thread(target=user_mail.send_alert,args=(campaign_id,campaign.get('name',''),f"{type(exc).__name__}: {exc}"),daemon=True,name=f'alert-{campaign_id}').start()
         with _send_jobs_lock:
             _send_jobs[campaign_id].update(running=False, done=True, stage="Échec de l’envoi", error=f"{type(exc).__name__}: {exc}")
 
@@ -699,6 +834,18 @@ def backup():
     path.write_bytes(data)
     return FileResponse(path, filename="daily_briefing_sources_backup.db", media_type="application/x-sqlite3", background=None)
 
+@app.get("/api/backup/auto/status")
+def backup_auto_status():
+    cfg = backup_service.settings(_llm_getenv())
+    return {"status": backup_service.read_status(), "time": cfg["time"], "keep": cfg["keep"],
+            "email_to": cfg["email_to"], "email_ready": bool(cfg["email_to"] and cfg["passphrase"])}
+
+@app.post("/api/backup/auto")
+def backup_auto_run():
+    result = backup_service.run_backup(_llm_getenv())
+    _log_event("backup" if result.get("local_ok") else "error-backup", result.get("message", ""), {"manual": True})
+    return result
+
 @app.post("/api/restore")
 async def restore(file: UploadFile = File(...)):
     data = await file.read()
@@ -711,12 +858,60 @@ async def restore(file: UploadFile = File(...)):
     except Exception as exc:
         raise safe_error(exc)
 
+def _run_due(camp, now, previous, attempted, prev_tick=None, catchup_minutes=360) -> bool:
+    """Faut-il lancer cette campagne maintenant ?
+
+    Oui si l'heure d'envoi est tombée depuis le dernier passage de la boucle (heure exacte, ou serveur coupé /
+    boucle bloquée à ce moment : rattrapage), dans la limite de catchup_minutes. Une campagne créée ou modifiée
+    après son heure du jour ne part pas : la boucle tournait déjà à ce moment-là.
+    """
+    if not camp.get('enabled'): return False
+    day = now.weekday()
+    frequency = camp.get('frequency','daily')
+    days = camp.get('weekdays') or []
+    if frequency == 'weekdays' and day >= 5: return False
+    if frequency in ('weekly','custom') and day not in days: return False
+    try:
+        hour,minute = (int(x) for x in str(camp.get('send_time','')).split(':'))
+    except ValueError:
+        return False
+    sched = now.replace(hour=hour,minute=minute,second=0,microsecond=0)
+    late = (now - sched).total_seconds() / 60
+    window = max(1, catchup_minutes)
+    if late < 0 or late > window: return False
+    today = now.date().isoformat()
+    if (camp['id'],today) in attempted or previous.get('running'): return False
+    if str(previous.get('started_at',''))[:10] == today:
+        if str(previous.get('error') or '').startswith('Serveur redémarré'):
+            return True      # envoi interrompu par un redémarrage : on le relance une fois
+        # Déjà traité aujourd'hui. Seule exception historique : un envoi manuel n'empêche pas l'envoi programmé à l'heure pile.
+        if not (late < 1 and previous.get('origin') != 'scheduled'): return False
+    if prev_tick is None: return late < 1
+    return prev_tick < sched
+
 _worker_started = False
+
+_HEARTBEAT = storage.DATA_DIR / ".heartbeat"
+
+def _read_heartbeat():
+    try: return datetime.fromisoformat(_HEARTBEAT.read_text(encoding="utf-8").strip())
+    except (OSError, ValueError): return None
+
+def _write_heartbeat(moment):
+    if moment is None: return
+    try: _HEARTBEAT.write_text(moment.isoformat(),encoding="utf-8")
+    except OSError: pass
+
+def _run_backup_job():
+    result = backup_service.run_backup(_llm_getenv())
+    _log_event("backup" if result.get("local_ok") else "error-backup", result.get("message", ""), {"emailed": result.get("emailed", False)})
 
 def _background_worker():
     last_run_day = None
     last_rss_day = None
+    last_backup_day = None
     scheduled_attempts = set()
+    prev_tick = _read_heartbeat()
     # Processus local : doit rester actif pour déclencher les tâches programmées.
     while True:
         try:
@@ -728,23 +923,28 @@ def _background_worker():
                 except Exception as exc: _log_event("error-automatic-rss",f"Échec du contrôle RSS automatique : {exc}")
                 last_rss_day = now.date()
             # Chaque campagne active suit sa propre programmation.
+            try: catchup=int(_llm_getenv()('CATCHUP_MINUTES','360') or 360)
+            except ValueError: catchup=360
+            runs = _stored_runs()
             for camp in automation.campaigns():
-                if not camp.get('enabled'): continue
-                day = now.weekday()
-                frequency = camp.get('frequency','daily')
-                days = camp.get('weekdays') or []
-                if frequency == 'weekdays' and day >= 5: continue
-                if frequency in ('weekly','custom') and day not in days: continue
-                if camp.get('send_time') != now.strftime('%H:%M'): continue
-                attempt_key=(camp['id'],now.date().isoformat())
-                if attempt_key in scheduled_attempts: continue
-                previous = _stored_runs().get(str(camp['id']),{})
-                if previous.get('origin') == 'scheduled' and previous.get('started_at','')[:10] == now.date().isoformat(): continue
-                scheduled_attempts.add(attempt_key)
+                previous = runs.get(str(camp['id']),{})
+                if not _run_due(camp,now,previous,scheduled_attempts,prev_tick,catchup): continue
+                scheduled_attempts.add((camp['id'],now.date().isoformat()))
+                late = (now - now.replace(hour=int(camp['send_time'][:2]),minute=int(camp['send_time'][3:5]),second=0,microsecond=0)).total_seconds()/60
+                if late >= 1: _log_event('catchup-send',f"Rattrapage de {camp['name']} : envoi manqué à {camp['send_time']}, lancé avec {int(late)} min de retard.",{'campaign_id':camp['id']})
                 try:
                     _start_campaign_job(camp['id'],'scheduled')
                 except Exception as exc:
                     _log_event('error-scheduled-send',f"Programmation {camp['name']} : {exc}",{'campaign_id':camp['id']})
+            # Sauvegarde nocturne : à l'heure prévue, ou dès que possible si le serveur était coupé à ce moment.
+            try:
+                bcfg = backup_service.settings(_llm_getenv())
+                if last_backup_day != now.date() and now.strftime('%H:%M') >= bcfg['time'] and not backup_service.done_today(now):
+                    last_backup_day = now.date()
+                    threading.Thread(target=_run_backup_job,daemon=True,name='nightly-backup').start()
+                elif backup_service.done_today(now): last_backup_day = now.date()
+            except Exception as exc:
+                _log_event('error-backup',f"Planification de la sauvegarde : {exc}")
             config = automation.settings()
             if config.get("schedule_enabled") == "true" and config.get("schedule_time") == now.strftime("%H:%M") and last_run_day != now.date():
                 script = ROOT / "daily_briefing_script.py"
@@ -754,6 +954,8 @@ def _background_worker():
                     last_run_day = now.date()
         except Exception:
             pass
+        prev_tick = now if 'now' in locals() else prev_tick
+        _write_heartbeat(prev_tick)
         time.sleep(30)
 
 @app.on_event("startup")

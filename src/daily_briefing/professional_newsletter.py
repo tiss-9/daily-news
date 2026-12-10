@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.mime.image import MIMEImage
-from . import storage
+from . import storage, llm_service, user_mail, user_ai
 ROOT = storage.PROJECT_ROOT
 load_dotenv(ROOT / '.env', override=True)
 ANTHROPIC_API_KEY = os.getenv('ANTHROPIC_API_KEY')
@@ -257,6 +257,7 @@ def call_gemini(prompt, progress_callback=None, cancel_event=None):
     # Empêche les tentatives cachées du SDK : les trois essais ci-dessous sont
     # visibles dans le suivi, avec une limite de temps par requête.
     client = genai.Client(api_key=GEMINI_API_KEY, http_options=types.HttpOptions(
+        api_version=os.getenv('GEMINI_API_VERSION') or 'v1beta',
         timeout=300000, retry_options=types.HttpRetryOptions(attempts=1)))
     def report(message):
         if progress_callback: progress_callback(message, 39)
@@ -291,7 +292,8 @@ def call_gemini(prompt, progress_callback=None, cancel_event=None):
         return response.text or ""
     raise last_error
 
-def generate_newsletter_json(news_data, scope, progress_callback=None, cancel_event=None, editorial_emphasis=False):
+def generate_newsletter_json(news_data, scope, progress_callback=None, cancel_event=None, editorial_emphasis=False,
+                             articles=None, extra='', validate=None, llm_info=None, getenv=None):
     """Envoie la collecte brute au LLM (Gemini ou Claude) pour extraire un JSON structuré avec un ton purement journalistique."""
     print(f"Traitement et structuration JSON par {LLM_PROVIDER} (Édition {scope})...")
 
@@ -373,28 +375,16 @@ DONNÉES BRUTES COLLECTÉES ({scope}) :
 {news_data}
 """
 
-    if LLM_PROVIDER == "gemini":
-        full_text = call_gemini(prompt, progress_callback=progress_callback, cancel_event=cancel_event)
-    else:
-        client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
-        response = client.messages.create(
-            model="claude-sonnet-5-5",
-            max_tokens=8192,
-            messages=[{"role": "user", "content": prompt}]
-        )
-
-        full_text = ""
-        for block in response.content:
-            if hasattr(block, "text"):
-                full_text += block.text
-
-    full_text = full_text.strip()
-    if full_text.startswith("```json"):
-        full_text = full_text[7:]
-    if full_text.endswith("```"):
-        full_text = full_text[:-3]
-    
-    return json.loads(full_text.strip())
+    # Chaîne de modèles avec repli (Paramètres > LLM_CHAIN). Le prompt est reconstruit pour chaque modèle,
+    # avec des articles réduits à son budget d'entrée.
+    marker = f"DONNÉES BRUTES COLLECTÉES ({scope}) :\n"
+    head = prompt.split(marker)[0] + marker
+    def make_prompt(budget):
+        if articles is None:
+            return prompt
+        return head + json.dumps(llm_service.shrink_articles(articles, budget), ensure_ascii=False) + extra + "\n"
+    return llm_service.run_chain(make_prompt, validate=validate, progress=progress_callback,
+                                 cancel_event=cancel_event, info=llm_info, getenv=getenv or os.getenv)
 
 def build_html_email(data, scope, campaign_name="THE DAILY BRIEFING", campaign_subtitle=""):
     """Génère l'e-mail complet avec une typographie agrandie, lisible et un footer interactif."""
@@ -752,54 +742,19 @@ def _save_history(path,history):
     tmp.write_text(json.dumps(history,ensure_ascii=False,indent=2),encoding='utf-8')
     tmp.replace(path)
 
-def send_professional_campaign(campaign,chosen_links,progress_callback=None,cancel_event=None,template=None):
-    def report(stage, pct):
-        if progress_callback: progress_callback(stage,pct)
-    # Les paramètres sont rechargés pour chaque envoi.
-    global ANTHROPIC_API_KEY,GEMINI_API_KEY,GEMINI_MODEL,LLM_PROVIDER
-    load_dotenv(ROOT/'.env',override=True)
-    ANTHROPIC_API_KEY=os.getenv('ANTHROPIC_API_KEY')
-    GEMINI_API_KEY=os.getenv('GEMINI_API_KEY')
-    GEMINI_MODEL=os.getenv('GEMINI_MODEL','gemini-flash-latest')
-    LLM_PROVIDER=os.getenv('LLM_PROVIDER','gemini').lower().strip()
-    if LLM_PROVIDER=='gemini' and not GEMINI_API_KEY:raise ValueError('GEMINI_API_KEY manquante.')
-    if LLM_PROVIDER=='anthropic' and not ANTHROPIC_API_KEY:raise ValueError('ANTHROPIC_API_KEY manquante.')
-    if LLM_PROVIDER not in ('gemini','anthropic'):raise ValueError('LLM_PROVIDER invalide.')
-    recipients=[r.strip() for r in (campaign.get('recipients') or '').split(',') if r.strip()]
-    if not recipients:raise ValueError('Aucun destinataire configuré.')
-    sender=os.getenv('EMAIL_SENDER','').strip(); password=os.getenv('EMAIL_PASSWORD','').strip()
-    if not sender or not password:raise ValueError('EMAIL_SENDER ou EMAIL_PASSWORD manquant.')
-    report("Collecte des articles RSS", 15)
-    articles=_collect_selected(chosen_links)
-    report("Génération éditoriale Gemini", 38)
-    history_path=_history_path(campaign['id']); history=_read_history(history_path)
-    excluded=[f"{h.get('title','')} — {h.get('artist','')}" for h in history]
-    scope='INTERNATIONAL' if str(campaign.get('edition','')).upper().startswith('INTER') else 'FRANCE'
-    # La liste d'exclusion est passée au modèle, puis vérifiée côté serveur.
-    payload=json.dumps(articles,ensure_ascii=False)
-    for attempt in range(3):
-        report("Vérification de la génération Gemini", 39)
-        excluded_text=json.dumps(excluded,ensure_ascii=False)
-        data=generate_newsletter_json(payload+'\nŒUVRES STRICTEMENT INTERDITES (déjà utilisées par cette campagne): '+excluded_text,scope,progress_callback=progress_callback,cancel_event=cancel_event,editorial_emphasis=bool(template and template.get('id')=='classic-design'))
-        if len(data.get('metrics',[]))!=3 or len(data.get('top_5',[]))!=5 or len(data.get('flashs',[]))!=15:
-            raise ValueError('Gemini doit fournir exactement 3 chiffres, 5 analyses et 15 brèves.')
-        artwork=data.get('artwork') or {}
-        title=artwork.get('title',''); artist=artwork.get('artist','')
-        if not title or not artist:raise ValueError('Œuvre du jour incomplète dans le JSON Gemini.')
-        key=(_norm(title),_norm(artist))
-        if key not in {(_norm(h.get('title')),_norm(h.get('artist'))) for h in history}:break
-        excluded.append(f'{title} — {artist}')
-    else:raise ValueError('Gemini propose uniquement des œuvres déjà utilisées; aucun e-mail envoyé.')
-    allowed={a['link'] for a in articles}
-    for item in data['top_5']+data['flashs']:
-        if item.get('url') not in allowed:raise ValueError('Gemini a proposé un lien absent des sources RSS collectées.')
-    report("Recherche des images des cinq analyses", 60)
-    for item in data['top_5']:
-        report("Recherche des images des cinq analyses", 60)
-        item['image']=get_article_image(item['url']) or search_fallback_image(f"{item['title']} {item['media']}")
-    report("Sélection de l’œuvre du jour", 74)
-    data['photo']=get_artwork_image(artwork) or get_photo_of_the_day()
-    if not data['photo']:raise ValueError('Impossible de trouver une image pour l’œuvre ou la photo du jour.')
+def _repair_url(url,allowed,allowed_list=None):
+    """Les petits modèles recopient parfois mal un lien (barre finale, http/https, paramètres de suivi).
+    On ne corrige que ces variantes exactes : jamais de rapprochement approximatif, qui pourrait
+    associer un titre au mauvais article."""
+    if url in allowed:return url
+    if not isinstance(url,str) or not url.strip():return None
+    clean=url.strip()
+    for cand in (clean,clean.rstrip('/'),clean.rstrip('/')+'/',clean.split('?')[0],clean.split('#')[0],clean.replace('http://','https://',1),clean.replace('https://','http://',1)):
+        if cand in allowed:return cand
+    return None
+
+def _render_body(data,scope,campaign,template):
+    """Rend l'e-mail HTML (modèle Classic Design ou modèle standard). Renvoie (html, images à joindre)."""
     inline_images=[]
     if template and template.get('id')=='classic-design':
         from . import classic_design
@@ -811,19 +766,107 @@ def send_professional_campaign(campaign,chosen_links,progress_callback=None,canc
                 inline_images.append((cid,filename,path.read_bytes()))
     else:
         body=build_html_email(data,scope,campaign.get("name","THE DAILY BRIEFING"),campaign.get("subtitle",""))
+    return body,inline_images
+
+def _placeholder_image(label):
+    from urllib.parse import quote
+    svg=('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="100%" height="100%" fill="#d9d2c5"/>'
+         f'<text x="50%" y="50%" font-family="Arial" font-size="26" fill="#6b5f4d" text-anchor="middle">{label}</text></svg>')
+    return 'data:image/svg+xml;utf8,'+quote(svg)
+
+def mock_newsletter(scope):
+    """Données fictives pour l'aperçu des modèles : aucun appel IA, aucun accès réseau."""
+    topics=['Économie','Politique','Entreprises','Tech','Énergie']
+    top=[{'media':f'Média exemple {i+1}','topic':topics[i],'title':f'Titre d’exemple n°{i+1} : une analyse factuelle et incisive',
+          'summary':'Résumé d’exemple en deux ou trois phrases : les faits, la cause ou le chiffre clé, puis l’impact direct sur les marchés ou les institutions. Texte fictif pour juger la mise en page.',
+          'url':f'https://exemple.test/analyse-{i+1}','image':f'https://exemple.test/img/illustration-{i+1}'} for i in range(5)]
+    flashs=[{'media':f'Média exemple {i%5+1}','text':f'Brève d’exemple n°{i+1}, rédigée en une seule phrase percutante pour tester la mise en page.',
+             'url':f'https://exemple.test/breve-{i+1}'} for i in range(15)]
+    return {'metrics':[{'number':'+3,7%','label':'CROISSANCE ATTENDUE'},{'number':'1,4 Md€','label':'INVESTISSEMENT ANNONCÉ'},{'number':'12 %','label':'TAUX DE RÉFÉRENCE'}],
+            'top_5':top,'flashs':flashs,'artwork':{'title':'Œuvre d’exemple','artist':'Artiste exemple','year':'1900'},
+            'photo':{'link':'https://exemple.test/oeuvre','image':'https://exemple.test/img/oeuvre-du-jour','caption':'Œuvre d’exemple, Artiste exemple, 1900'}}
+
+def preview_campaign_html(campaign,template,progress_callback=None):
+    """Aperçu : rendu du vrai modèle avec des données fictives. Ni IA, ni RSS, ni e-mail, ni historique."""
+    import base64
+    if progress_callback:progress_callback('Préparation de l’aperçu',50)
+    scope='INTERNATIONAL' if str(campaign.get('edition','')).upper().startswith('INTER') else 'FRANCE'
+    body,inline_images=_render_body(mock_newsletter(scope),scope,campaign,template)
+    for cid,_filename,image_bytes in inline_images:
+        body=body.replace(f'cid:{cid}','data:image/jpeg;base64,'+base64.b64encode(image_bytes).decode('ascii'))
+    # Les modèles n'acceptent que des URL http(s) : on remplace les images fictives par des vignettes locales après le rendu.
+    body=re.sub(r'https://exemple\.test/img/([a-z0-9-]+)',lambda m:html.escape(_placeholder_image(m.group(1).replace('-',' ').capitalize()),quote=True),body)
+    return {'preview_html':body,'articles':0,'ia':None,'message':'Aperçu avec données fictives.'}
+
+def send_professional_campaign(campaign,chosen_links,progress_callback=None,cancel_event=None,template=None,preview=False):
+    def report(stage, pct):
+        if progress_callback: progress_callback(stage,pct)
+    if preview:return preview_campaign_html(campaign,template,progress_callback)
+    # Les paramètres sont rechargés pour chaque envoi.
+    global ANTHROPIC_API_KEY,GEMINI_API_KEY,GEMINI_MODEL,LLM_PROVIDER
+    load_dotenv(ROOT/'.env',override=True)
+    ANTHROPIC_API_KEY=os.getenv('ANTHROPIC_API_KEY')
+    GEMINI_API_KEY=os.getenv('GEMINI_API_KEY')
+    GEMINI_MODEL=os.getenv('GEMINI_MODEL','gemini-flash-latest')
+    LLM_PROVIDER=os.getenv('LLM_PROVIDER','gemini').lower().strip()
+    # Les clés IA de l'utilisateur propriétaire de la campagne passent avant celles du serveur (voir user_ai.py).
+    llm_getenv=user_ai.getenv_for_campaign(campaign.get('id'))
+    if not llm_service.has_usable_entry(llm_getenv):raise ValueError(user_ai.NO_KEY)
+    recipients=[r.strip() for r in (campaign.get('recipients') or '').split(',') if r.strip()]
+    mail=None
+    if not preview:
+        # L'expéditeur est l'adresse du propriétaire de la campagne (voir user_mail.py).
+        if not recipients:raise ValueError('Aucun destinataire configuré.')
+        mail=user_mail.credentials_for_campaign(campaign.get('id'))
+    report("Collecte des articles RSS", 15)
+    articles=_collect_selected(chosen_links)
+    report("Génération éditoriale par IA", 38)
+    history_path=_history_path(campaign['id']); history=_read_history(history_path)
+    excluded=[f"{h.get('title','')} — {h.get('artist','')}" for h in history]
+    scope='INTERNATIONAL' if str(campaign.get('edition','')).upper().startswith('INTER') else 'FRANCE'
+    # La liste d'exclusion est passée au modèle, puis vérifiée côté serveur.
+    allowed={a['link'] for a in articles}; allowed_list=sorted(allowed)
+    def _validate(d):
+        if not isinstance(d,dict):raise ValueError('JSON inattendu')
+        if len(d.get('metrics',[]))!=3 or len(d.get('top_5',[]))!=5 or len(d.get('flashs',[]))!=15:raise ValueError('3 chiffres, 5 analyses et 15 brèves attendus')
+        # Les clés lues par les modèles d'e-mail : un modèle de repli qui les renomme ferait planter le rendu.
+        for key,fields in (('metrics',('number','label')),('top_5',('media','topic','title','summary','url')),('flashs',('media','text','url'))):
+            for i in d[key]:
+                if not isinstance(i,dict) or any(not str(i.get(f,'')).strip() for f in fields):raise ValueError(f'champs manquants dans {key}')
+        aw=d.get('artwork') or {}
+        if not aw.get('title') or not aw.get('artist'):raise ValueError('œuvre du jour incomplète')
+        for i in d['top_5']+d['flashs']:
+            fixed=_repair_url(i.get('url'),allowed,allowed_list)
+            if not fixed:raise ValueError('lien absent des sources RSS')
+            i['url']=fixed
+    llm_info={}
+    for attempt in range(3):
+        report("Vérification de la génération IA", 39)
+        excluded_text=json.dumps(excluded,ensure_ascii=False)
+        data=generate_newsletter_json('',scope,progress_callback=progress_callback,cancel_event=cancel_event,editorial_emphasis=bool(template and template.get('id')=='classic-design'),articles=articles,extra='\nŒUVRES STRICTEMENT INTERDITES (déjà utilisées par cette campagne): '+excluded_text,validate=_validate,llm_info=llm_info,getenv=llm_getenv)
+        if len(data.get('metrics',[]))!=3 or len(data.get('top_5',[]))!=5 or len(data.get('flashs',[]))!=15:
+            raise ValueError('L’IA doit fournir exactement 3 chiffres, 5 analyses et 15 brèves.')
+        artwork=data.get('artwork') or {}
+        title=artwork.get('title',''); artist=artwork.get('artist','')
+        if not title or not artist:raise ValueError('Œuvre du jour incomplète dans le JSON de l’IA.')
+        key=(_norm(title),_norm(artist))
+        if key not in {(_norm(h.get('title')),_norm(h.get('artist'))) for h in history}:break
+        excluded.append(f'{title} — {artist}')
+    else:raise ValueError('L’IA propose uniquement des œuvres déjà utilisées; aucun e-mail envoyé.')
+    for item in data['top_5']+data['flashs']:
+        if item.get('url') not in allowed:raise ValueError('L’IA a proposé un lien absent des sources RSS collectées.')
+    report("Recherche des images des cinq analyses", 60)
+    for item in data['top_5']:
+        report("Recherche des images des cinq analyses", 60)
+        item['image']=get_article_image(item['url']) or search_fallback_image(f"{item['title']} {item['media']}")
+    report("Sélection de l’œuvre du jour", 74)
+    data['photo']=get_artwork_image(artwork) or get_photo_of_the_day()
+    if not data['photo']:raise ValueError('Impossible de trouver une image pour l’œuvre ou la photo du jour.')
+    body,inline_images=_render_body(data,scope,campaign,template)
     report("Envoi SMTP sécurisé", 90)
-    host=os.getenv('SMTP_HOST','smtp.gmail.com').strip() or 'smtp.gmail.com'
-    port=int(os.getenv('SMTP_PORT','587') or '587')
-    use_ssl=os.getenv('SMTP_USE_SSL','false').lower()=='true'
-    use_tls=os.getenv('SMTP_USE_TLS','true').lower()=='true' or (port==587 and not use_ssl)
-    if use_ssl and use_tls:raise ValueError('SSL et STARTTLS activés simultanément.')
-    if not use_ssl and not use_tls:raise ValueError('SMTP non chiffré refusé.')
-    cls=smtplib.SMTP_SSL if use_ssl else smtplib.SMTP
+    sender=mail['sender']
     sent=0
-    with cls(host,port,timeout=30) as server:
-        if use_tls and not use_ssl:
-            server.ehlo();server.starttls(context=ssl.create_default_context());server.ehlo()
-        server.login(sender,password)
+    with user_mail.open_smtp(mail) as server:
         for recipient in recipients:
             report("Vérification avant transmission SMTP", 95)
             if inline_images:
@@ -845,4 +888,4 @@ def send_professional_campaign(campaign,chosen_links,progress_callback=None,canc
     if sent:
         history.append({'title':title,'artist':artist,'year':artwork.get('year',''),'sent_at':datetime.now(timezone.utc).isoformat()})
         _save_history(history_path,history)
-    return {'recipients':sent,'articles':len(articles),'message':f'Newsletter complète envoyée : {sent} destinataire(s), 5 analyses, 15 brèves, 1 œuvre du jour.'}
+    return {'recipients':sent,'articles':len(articles),'message':f'Newsletter complète envoyée : {sent} destinataire(s), 5 analyses, 15 brèves, 1 œuvre du jour.'+(f" IA : {llm_info['entry']}." if llm_info.get('entry') else '')}

@@ -6,6 +6,7 @@ import logging
 import os
 import shutil
 import sqlite3
+from contextlib import closing
 import tempfile
 import time
 from contextlib import contextmanager
@@ -75,7 +76,9 @@ def prepare_database() -> Path:
             return target
         temp = _temporary_file(target.parent, ".db")
         try:
-            with sqlite3.connect(LEGACY_DATABASE, timeout=15) as source, sqlite3.connect(temp) as destination:
+            # closing() ferme réellement les connexions : `with sqlite3.connect()` ne fait que valider, et sous Windows
+            # un fichier SQLite resté ouvert ne peut pas être remplacé par os.replace.
+            with closing(sqlite3.connect(LEGACY_DATABASE, timeout=15)) as source, closing(sqlite3.connect(temp)) as destination:
                 source.backup(destination)
                 result = destination.execute("PRAGMA integrity_check").fetchone()[0]
                 tables = {row[0] for row in destination.execute("SELECT name FROM sqlite_master WHERE type='table'")}

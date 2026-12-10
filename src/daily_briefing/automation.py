@@ -121,6 +121,15 @@ def mark_campaign_test(campaign_id, status):
  if campaign:_sync_campaign_folder(campaign)
 
 
+def preview_campaign(campaign, chosen_links, template, progress_callback=None, cancel_event=None):
+    """Génère la newsletter comme un vrai envoi, sans e-mail, sans historique d'œuvres, sans toucher à la base."""
+    from .professional_newsletter import send_professional_campaign
+    media_by_link = {link["id"]: media["media"] for media in store.get_media() for link in media["links"]}
+    selected = [{**link, "_media": media_by_link.get(link["id"], "Média")} for link in chosen_links]
+    return send_professional_campaign(campaign, selected, progress_callback=progress_callback, cancel_event=cancel_event,
+                                      template=template, preview=True)
+
+
 def send_campaign_now(campaign, chosen_links, template, progress_callback=None, cancel_event=None):
     """Envoi éditorial complet, avec historique d’œuvres par campagne."""
     from .professional_newsletter import send_professional_campaign

@@ -4,5 +4,6 @@ beautifulsoup4
 anthropic
 python-dotenv
 ddgs
-google-genai
+google-genai<4
 streamlit>=1.38,<2.0
+cryptography>=42
