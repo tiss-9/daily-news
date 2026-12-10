@@ -412,3 +412,40 @@ class GeminiMultiModelTest(unittest.TestCase):
         res, calls = self._run({})
         self.assertEqual(res["status"], "error")
         self.assertEqual(calls, ["m1", "m2", "m3"])
+
+
+class SharedGeminiLastTest(unittest.TestCase):
+    def test_order(self):
+        from unittest import mock
+        from src.daily_briefing import user_ai, llm_service, auth
+        chain = "gemini:a,openrouter:b,gemini:c,groq:d"
+
+        def build(users, rec_keys=None):
+            env = {"LLM_CHAIN": chain, "GEMINI_API_KEY": "AIza" + "x" * 30}
+            with mock.patch.object(auth, "load_users", return_value=users), \
+                    mock.patch.object(user_ai, "_record", return_value={"keys": rec_keys or {}, "use_shared": True}), \
+                    mock.patch.dict(os.environ, env):
+                g = user_ai.getenv_for_user("bob")
+                return [e.label for e in llm_service.effective_chain(g)[0]]
+
+        self.assertEqual(build({"bob": {"admin": False}}),
+                         ["openrouter:b", "groq:d", "gemini:a", "gemini:c"])
+        self.assertEqual(build({"bob": {"admin": True}}),
+                         ["gemini:a", "openrouter:b", "gemini:c", "groq:d"])
+        self.assertEqual(build({"bob": {"admin": False}}, {"GEMINI_API_KEY": "tok"}),
+                         ["gemini:a", "openrouter:b", "gemini:c", "groq:d"])
+
+
+class AdminKeyAsSharedTest(unittest.TestCase):
+    def test_admin_personal_key_is_shared_fallback(self):
+        from unittest import mock
+        from src.daily_briefing import user_ai, auth, user_mail
+        users = {"root": {"admin": True}, "bob": {"admin": False}}
+        recs = {"root": {"keys": {"GEMINI_API_KEY": "tok"}}, "bob": {"keys": {}, "use_shared": True}}
+        with mock.patch.object(auth, "load_users", return_value=users), \
+                mock.patch.object(user_ai, "_record", side_effect=lambda u: recs.get(u, {})), \
+                mock.patch.object(user_mail, "_decrypt", return_value="ADMINKEY"), \
+                mock.patch.dict(os.environ, {"GEMINI_API_KEY": "OLDENV"}):
+            self.assertEqual(user_ai.getenv_for_user("bob")("GEMINI_API_KEY"), "ADMINKEY")
+            recs["root"] = {"keys": {}}
+            self.assertEqual(user_ai.getenv_for_user("bob")("GEMINI_API_KEY"), "OLDENV")

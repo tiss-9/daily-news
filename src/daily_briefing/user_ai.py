@@ -30,6 +30,20 @@ def _record(user: str) -> dict:
     return rec if isinstance(rec, dict) else {}
 
 
+def _shared_value(name: str, default=None):
+    """Clé partagée par l'admin : sa clé personnelle (Mon compte) d'abord, sinon celle des réglages serveur."""
+    try:
+        admin = auth.first_admin()
+        token = ((_record(admin).get("keys") or {}).get(name)) if admin else None
+        if token:
+            value = user_mail._decrypt(token)
+            if value:
+                return value
+    except Exception:
+        pass                              # clé de chiffrement changée : repli sur les réglages serveur
+    return os.getenv(name, default)
+
+
 def public_ai(user: str) -> dict:
     """Ce que l'interface peut afficher : jamais les clés elles-mêmes."""
     rec = _record(user)
@@ -39,7 +53,7 @@ def public_ai(user: str) -> dict:
         provider = llm_service.PROVIDERS[_provider_of(name)]
         rows[name] = {"label": provider["label"], "configured": bool(keys.get(name)), "key_url": provider["key_url"]}
     return {"use_shared": bool(rec.get("use_shared", True)), "keys": rows,
-            "shared_available": {n: bool((os.getenv(n) or "").strip()) for n in USER_KEYS}}
+            "shared_available": {n: bool((_shared_value(n) or "").strip()) for n in USER_KEYS}}
 
 
 def set_ai(user: str, keys: dict | None = None, clear: list | None = None, use_shared: bool | None = None) -> None:
@@ -83,9 +97,13 @@ def getenv_for_user(user: str | None):
                     return user_mail._decrypt(token)
                 except Exception:
                     pass                  # clé de chiffrement changée : on retombe sur le partage
-            return os.getenv(name, default) if use_shared else default
+            return _shared_value(name, default) if use_shared else default
         return os.getenv(name, default)
 
+    # Invité sans clé Gemini perso : les fournisseurs de repli passent d'abord, la clé Gemini de l'admin en dernier.
+    admin = bool((auth.load_users().get(user.strip().lower()) or {}).get("admin"))
+    if use_shared and not keys.get("GEMINI_API_KEY") and not admin:
+        getenv.shared_last = {"gemini"}
     return getenv
 
 

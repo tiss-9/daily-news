@@ -230,7 +230,16 @@ def parse_chain(text: str) -> tuple[list[Entry], list[str]]:
 
 
 def effective_chain(getenv=os.getenv) -> tuple[list[Entry], list[str], str]:
-    """Chaîne réellement utilisée : LLM_CHAIN si renseignée, sinon l'ancien réglage suivi du repli par défaut."""
+    """Chaîne réellement utilisée, avec les fournisseurs « en dernier recours » reculés en fin de liste."""
+    entries, errors, source = _base_chain(getenv)
+    last = set(getattr(getenv, "shared_last", None) or ())
+    if last:
+        entries = [e for e in entries if e.provider not in last] + [e for e in entries if e.provider in last]
+    return entries, errors, source
+
+
+def _base_chain(getenv=os.getenv) -> tuple[list[Entry], list[str], str]:
+    """Chaîne de base : LLM_CHAIN si renseignée, sinon l'ancien réglage suivi du repli par défaut."""
     raw = (getenv("LLM_CHAIN") or "").strip()
     if raw:
         entries, errors = parse_chain(raw)
